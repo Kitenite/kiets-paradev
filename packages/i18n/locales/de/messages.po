@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Dein Konto ist deaktiviert und wird in # Ta
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} is waiting"
+msgstr "{devName} wartet"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} beginnt jetzt und erinnert dich dann"
 
@@ -3039,6 +3042,12 @@ msgstr "ein anderes Gerät"
 
 msgid "Another row already uses this name."
 msgstr "Eine andere Zeile verwendet diesen Namen bereits."
+
+msgid "Answer “{part}”"
+msgstr "Beantworte „{part}“"
+
+msgid "Answer all {count} questions"
+msgstr "Beantworte alle {count} Fragen"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Beantworte Fragen im Terminal unten, zum Beispiel nach einem Passwort."
@@ -15390,6 +15399,9 @@ msgstr "Diesen Link öffnen?"
 msgid "Open this run's workspace"
 msgstr "Arbeitsbereich dieser Ausführung öffnen"
 
+msgid "Open until {until}"
+msgstr "Offen bis {until}"
+
 msgid "Open workspace"
 msgstr "Arbeitsbereich öffnen"
 
@@ -16259,6 +16271,12 @@ msgstr "Beliebige auswählen"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Wähle eins in der Paradev-App. Es wird in deinem Konto gespeichert."
+
+msgid "Pick one of the options for “{part}”"
+msgstr "Wähle eine der Optionen für „{part}“"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "Wähle nur eine Antwort für „{part}“"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Wähle Repositorys. Ein Agent installiert sie dann und bringt sie in der Cloud zum Laufen."
@@ -21741,6 +21759,9 @@ msgstr "Diese Host-ID ist für Cloud-Arbeitsbereiche reserviert."
 msgid "That invitation is no longer pending"
 msgstr "Diese Einladung ist nicht mehr offen"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "Das ist keine der Optionen für „{part}“"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "Dieses Linear-Issue existiert nicht oder du kannst es nicht sehen."
 
@@ -23263,6 +23284,9 @@ msgstr "{displayName} einschalten"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Schalte Design ein und klicke auf den Teil der Seite, den du ändern willst."
+
+msgid "Turn on Sentry"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Mach aus Slack-Unterhaltungen Aufgaben, starte Agenten aus deinem Arbeitsbereich und halte dein Team dort auf dem Laufenden, wo die Arbeit beginnt."
@@ -25165,6 +25189,9 @@ msgstr "Deine Agenten-Abos und Schlüssel"
 
 msgid "Your answer"
 msgstr "Deine Antwort"
+
+msgid "Your answer will start a new reply"
+msgstr "Deine Antwort startet eine neue Antwort"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Dein AWS Marketplace-Abonnement ist aktiv"

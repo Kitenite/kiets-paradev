@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Váš účet je deaktivovaný a za # den bu
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} is waiting"
+msgstr "{devName} čeká"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} začne hned a pak vám to připomene"
 
@@ -3039,6 +3042,12 @@ msgstr "jiné zařízení"
 
 msgid "Another row already uses this name."
 msgstr "Tento název už používá jiný řádek."
+
+msgid "Answer “{part}”"
+msgstr "Odpovězte na „{part}“"
+
+msgid "Answer all {count} questions"
+msgstr "Odpovězte na všech {count} otázek"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Odpovězte na dotazy v terminálu níže, například heslo."
@@ -15390,6 +15399,9 @@ msgstr "Otevřít tento odkaz?"
 msgid "Open this run's workspace"
 msgstr "Otevřít pracovní prostor tohoto běhu"
 
+msgid "Open until {until}"
+msgstr "Otevřeno do {until}"
+
 msgid "Open workspace"
 msgstr "Otevřít pracovní prostor"
 
@@ -16259,6 +16271,12 @@ msgstr "Vyberte libovolné"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Vyberte si jeden v aplikaci Paradev. Uloží se k vašemu účtu."
+
+msgid "Pick one of the options for “{part}”"
+msgstr "Vyberte jednu z možností pro „{part}“"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "Vyberte jen jednu odpověď pro „{part}“"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Vyberte repozitáře. Agent je pak v cloudu nainstaluje a spustí."
@@ -21741,6 +21759,9 @@ msgstr "Toto ID hostitele je vyhrazeno pro cloudové pracovní prostory."
 msgid "That invitation is no longer pending"
 msgstr "Tato pozvánka už nečeká na přijetí"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "To není jedna z možností pro „{part}“"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "Tento úkol v Linearu neexistuje nebo k němu nemáte přístup."
 
@@ -23263,6 +23284,9 @@ msgstr "Zapnout {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zapněte Design a klikněte na část stránky, kterou chcete změnit."
+
+msgid "Turn on Sentry"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Proměňte konverzace ve Slacku v úkoly, spouštějte agenty ze svého pracovního prostoru a držte kolegy v obraze tam, kde práce začíná."
@@ -25165,6 +25189,9 @@ msgstr "Vaše předplatná agentů a klíče"
 
 msgid "Your answer"
 msgstr "Vaše odpověď"
+
+msgid "Your answer will start a new reply"
+msgstr "Vaše odpověď spustí novou odpověď"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Vaše předplatné AWS Marketplace je aktivní"

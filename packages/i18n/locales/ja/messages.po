@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {アカウントは無効化されており�
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} is waiting"
+msgstr "{devName} が待っています"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} は今すぐ開始し、その時刻にリマインドします"
 
@@ -3039,6 +3042,12 @@ msgstr "別のデバイス"
 
 msgid "Another row already uses this name."
 msgstr "この名前はほかの行で使われています。"
+
+msgid "Answer “{part}”"
+msgstr "「{part}」に回答してください"
+
+msgid "Answer all {count} questions"
+msgstr "{count} 件すべての質問に回答してください"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "パスワードなど、下のターミナルでの質問に答えてください。"
@@ -15390,6 +15399,9 @@ msgstr "このリンクを開きますか？"
 msgid "Open this run's workspace"
 msgstr "この実行のワークスペースを開く"
 
+msgid "Open until {until}"
+msgstr "{until} まで受付中"
+
 msgid "Open workspace"
 msgstr "ワークスペースを開く"
 
@@ -16259,6 +16271,12 @@ msgstr "いくつでも選択"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Paradevアプリで選ぶだけ。アカウントに保存されます。"
+
+msgid "Pick one of the options for “{part}”"
+msgstr "「{part}」の選択肢から 1 つ選んでください"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "「{part}」の回答は 1 つだけ選んでください"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "リポジトリを選択してください。エージェントがクラウドでインストールして実行できる状態にします。"
@@ -21741,6 +21759,9 @@ msgstr "このホストIDはクラウドワークスペース用に予約され�
 msgid "That invitation is no longer pending"
 msgstr "その招待はすでに保留中ではありません"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "それは「{part}」の選択肢にありません"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "その Linear の課題は存在しないか、表示する権限がありません。"
 
@@ -23263,6 +23284,9 @@ msgstr "{displayName} をオンにする"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "デザインをオンにして、変更したいページの部分をクリックします。"
+
+msgid "Turn on Sentry"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slackの会話をタスクに変え、ワークスペースからエージェントを実行し、仕事が始まる場所でチームと共有できます。"
@@ -25165,6 +25189,9 @@ msgstr "エージェントのサブスクリプションとキー"
 
 msgid "Your answer"
 msgstr "あなたの回答"
+
+msgid "Your answer will start a new reply"
+msgstr "回答すると新しい返信が始まります"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "AWS Marketplace のサブスクリプションは有効です"

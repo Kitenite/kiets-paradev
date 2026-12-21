@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {你的账户已停用，将在#天后被永
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} is waiting"
+msgstr "{devName} 正在等待"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} 现在开始,并在那时提醒你"
 
@@ -3039,6 +3042,12 @@ msgstr "另一台设备"
 
 msgid "Another row already uses this name."
 msgstr "其他行已使用此名称。"
+
+msgid "Answer “{part}”"
+msgstr "请回答“{part}”"
+
+msgid "Answer all {count} questions"
+msgstr "请回答全部 {count} 个问题"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "请在下方终端中回答提问，例如输入密码。"
@@ -15390,6 +15399,9 @@ msgstr "打开此链接？"
 msgid "Open this run's workspace"
 msgstr "打开此次运行的工作区"
 
+msgid "Open until {until}"
+msgstr "开放至 {until}"
+
 msgid "Open workspace"
 msgstr "打开工作区"
 
@@ -16259,6 +16271,12 @@ msgstr "可多选"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "在 Paradev 应用中选一个，它会保存到你的账号。"
+
+msgid "Pick one of the options for “{part}”"
+msgstr "请从“{part}”的选项中选择一项"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "“{part}”只能选择一个答案"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "选择仓库。智能体随后会在云端完成安装并运行起来。"
@@ -21741,6 +21759,9 @@ msgstr "该主机 ID 已保留给云端工作区。"
 msgid "That invitation is no longer pending"
 msgstr "该邀请已不再处于待处理状态"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "这不是“{part}”的选项"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "该 Linear 问题不存在，或你无权查看。"
 
@@ -23263,6 +23284,9 @@ msgstr "开启 {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "开启“设计”，然后点击页面上想修改的部分。"
+
+msgid "Turn on Sentry"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack对话变成任务，从工作区运行智能体，让队友在工作开始的地方保持同步。"
@@ -25165,6 +25189,9 @@ msgstr "你的智能体订阅和密钥"
 
 msgid "Your answer"
 msgstr "你的回答"
+
+msgid "Your answer will start a new reply"
+msgstr "你的回答将开始新的回复"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "你的 AWS Marketplace 订阅已生效"

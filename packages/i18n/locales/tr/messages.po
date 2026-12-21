@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Hesabınız devre dışı bırakıldı ve #
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} is waiting"
+msgstr "{devName} bekliyor"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} şimdi başlar ve o zaman size hatırlatır"
 
@@ -3039,6 +3042,12 @@ msgstr "başka bir cihaz"
 
 msgid "Another row already uses this name."
 msgstr "Bu adı başka bir satır zaten kullanıyor."
+
+msgid "Answer “{part}”"
+msgstr "“{part}” sorusunu yanıtlayın"
+
+msgid "Answer all {count} questions"
+msgstr "{count} sorunun tümünü yanıtlayın"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Aşağıdaki terminalde parola gibi soruları yanıtla."
@@ -15390,6 +15399,9 @@ msgstr "Bu bağlantı açılsın mı?"
 msgid "Open this run's workspace"
 msgstr "Bu çalıştırmanın çalışma alanını aç"
 
+msgid "Open until {until}"
+msgstr "{until} saatine kadar açık"
+
 msgid "Open workspace"
 msgstr "Çalışma alanını aç"
 
@@ -16259,6 +16271,12 @@ msgstr "İstediğiniz kadar seçin"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Paradev uygulamasında birini seçin. Hesabınıza kaydedilir."
+
+msgid "Pick one of the options for “{part}”"
+msgstr "“{part}” için seçeneklerden birini seçin"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "“{part}” için yalnızca bir yanıt seçin"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Depoları seçin. Ardından bir ajan bunları bulutta kurup çalışır hâle getirir."
@@ -21741,6 +21759,9 @@ msgstr "Bu ana bilgisayar kimliği bulut çalışma alanları için ayrılmışt
 msgid "That invitation is no longer pending"
 msgstr "Bu davet artık beklemede değil"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "Bu, “{part}” seçeneklerinden biri değil"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "Bu Linear kaydı yok ya da onu göremiyorsunuz."
 
@@ -23263,6 +23284,9 @@ msgstr "{displayName} aç"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Tasarım'ı açın ve sayfada değiştirmek istediğiniz bölüme tıklayın."
+
+msgid "Turn on Sentry"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack konuşmalarını göreve dönüştürün, çalışma alanınızdan ajan çalıştırın ve takım arkadaşlarınızı işin başladığı yerde haberdar edin."
@@ -25165,6 +25189,9 @@ msgstr "Ajan abonelikleriniz ve anahtarlarınız"
 
 msgid "Your answer"
 msgstr "Yanıtınız"
+
+msgid "Your answer will start a new reply"
+msgstr "Yanıtınız yeni bir yanıt başlatacak"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "AWS Marketplace aboneliğiniz etkin"

@@ -47,6 +47,7 @@ export interface MessageActions {
 	jumpTo: (messageId: string) => void;
 	answerQuestion: (questionId: string, answer: string, typed: boolean) => void;
 	answerForm: (questionId: string, answers: QuestionPartAnswer[]) => void;
+	skipQuestion: (questionId: string) => void;
 	/** Shows what the Dev did to write the message. */
 	details: (message: Message) => void;
 	turnIntoTask: (message: Message) => void;
@@ -208,6 +209,7 @@ export const MessageItem = memo(function MessageItem({
 							question={message.question}
 							onAnswer={actions.answerQuestion}
 							onAnswerForm={actions.answerForm}
+							onSkip={actions.skipQuestion}
 						/>
 					)}
 					{card}

@@ -78,6 +78,13 @@ export const toGroupAgent = (
 	addedBy: link.addedBy,
 });
 
+/** A skip is stored as an empty list of answers, which no real answer has. */
+export const isSkipped = (question: QuestionRow) =>
+	question.answers?.length === 0;
+
+/** The answer text of a skipped question, for the Dev and for clients that predate `skipped`. */
+export const SKIPPED_ANSWER = "skipped";
+
 export const toQuestion = (question: QuestionRow): ApiQuestion => ({
 	id: question.id,
 	devId: question.agentId,
@@ -92,11 +99,13 @@ export const toQuestion = (question: QuestionRow): ApiQuestion => ({
 	forUserId: question.forUserId,
 	status: question.status,
 	answer: question.answer,
-	answers: question.answers,
+	answers: isSkipped(question) ? null : question.answers,
 	typed: question.typed,
 	answeredBy: question.answeredBy,
 	answeredAt: question.answeredAt?.toISOString() ?? null,
 	expiresAt: question.expiresAt.toISOString(),
+	turnWaiting: question.turnWaiting,
+	...(isSkipped(question) ? { skipped: true } : {}),
 });
 
 const toSharedFile = (message: MessageRow, file: FileRow): SharedFile => ({

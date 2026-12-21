@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Tài khoản của bạn đã bị vô hi�
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} is waiting"
+msgstr "{devName} đang chờ"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} bắt đầu ngay và nhắc bạn vào lúc đó"
 
@@ -3039,6 +3042,12 @@ msgstr "thiết bị khác"
 
 msgid "Another row already uses this name."
 msgstr "Một hàng khác đã dùng tên này."
+
+msgid "Answer “{part}”"
+msgstr "Hãy trả lời “{part}”"
+
+msgid "Answer all {count} questions"
+msgstr "Hãy trả lời cả {count} câu hỏi"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Trả lời các câu hỏi trong terminal bên dưới, chẳng hạn mật khẩu."
@@ -15390,6 +15399,9 @@ msgstr "Mở liên kết này?"
 msgid "Open this run's workspace"
 msgstr "Mở workspace của lần chạy này"
 
+msgid "Open until {until}"
+msgstr "Mở đến {until}"
+
 msgid "Open workspace"
 msgstr "Mở workspace"
 
@@ -16259,6 +16271,12 @@ msgstr "Chọn bao nhiêu tùy ý"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Chọn một plugin trong ứng dụng Paradev. Plugin được lưu vào tài khoản của bạn."
+
+msgid "Pick one of the options for “{part}”"
+msgstr "Chọn một trong các lựa chọn cho “{part}”"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "Chỉ chọn một câu trả lời cho “{part}”"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Chọn repository. Sau đó agent sẽ cài đặt và chạy chúng trên cloud."
@@ -21741,6 +21759,9 @@ msgstr "ID host này được dành riêng cho workspace cloud."
 msgid "That invitation is no longer pending"
 msgstr "Lời mời đó không còn đang chờ"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "Đó không phải là một lựa chọn cho “{part}”"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "Issue Linear đó không tồn tại hoặc bạn không thể xem."
 
@@ -23263,6 +23284,9 @@ msgstr "Bật {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Bật Thiết kế và nhấp vào phần của trang mà bạn muốn thay đổi."
+
+msgid "Turn on Sentry"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Biến hội thoại Slack thành tác vụ, chạy agent từ workspace của bạn và giữ đồng đội nắm thông tin ngay nơi công việc bắt đầu."
@@ -25165,6 +25189,9 @@ msgstr "Gói đăng ký và khóa agent của bạn"
 
 msgid "Your answer"
 msgstr "Câu trả lời của bạn"
+
+msgid "Your answer will start a new reply"
+msgstr "Câu trả lời của bạn sẽ bắt đầu một phản hồi mới"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Gói đăng ký AWS Marketplace của bạn đang hoạt động"

@@ -284,6 +284,10 @@ export interface Question {
 	answeredBy: string | null;
 	answeredAt: string | null;
 	expiresAt: string;
+	/** The person skipped it: `answer` is `skipped`. */
+	skipped?: boolean;
+	/** False once the asking turn stopped waiting: an answer then starts a new turn. Absent from older APIs. */
+	turnWaiting?: boolean;
 }
 
 /**

@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Je account is gedeactiveerd en wordt over #
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} is waiting"
+msgstr "{devName} wacht"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} begint nu en herinnert je er dan aan"
 
@@ -3039,6 +3042,12 @@ msgstr "een ander apparaat"
 
 msgid "Another row already uses this name."
 msgstr "Een andere rij gebruikt deze naam al."
+
+msgid "Answer “{part}”"
+msgstr "Beantwoord ‘{part}’"
+
+msgid "Answer all {count} questions"
+msgstr "Beantwoord alle {count} vragen"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Beantwoord vragen in de terminal hieronder, zoals een wachtwoord."
@@ -15390,6 +15399,9 @@ msgstr "Deze link openen?"
 msgid "Open this run's workspace"
 msgstr "Werkruimte van deze run openen"
 
+msgid "Open until {until}"
+msgstr "Open tot {until}"
+
 msgid "Open workspace"
 msgstr "Werkruimte openen"
 
@@ -16259,6 +16271,12 @@ msgstr "Kies er zoveel als je wilt"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Kies er een in de Paradev-app. Hij wordt in je account opgeslagen."
+
+msgid "Pick one of the options for “{part}”"
+msgstr "Kies een van de opties voor ‘{part}’"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "Kies maar één antwoord voor ‘{part}’"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Kies repository's. Een agent installeert ze daarna en laat ze draaien in de cloud."
@@ -21741,6 +21759,9 @@ msgstr "Deze host-ID is gereserveerd voor cloudwerkruimtes."
 msgid "That invitation is no longer pending"
 msgstr "Die uitnodiging staat niet meer open"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "Dat is geen van de opties voor ‘{part}’"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "Die Linear-issue bestaat niet of je kunt hem niet zien."
 
@@ -23263,6 +23284,9 @@ msgstr "{displayName} aanzetten"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zet Design aan en klik op het deel van de pagina dat je wilt wijzigen."
+
+msgid "Turn on Sentry"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Zet Slack-gesprekken om in taken, laat agents draaien vanuit je werkruimte en houd teamgenoten op de hoogte waar het werk begint."
@@ -25165,6 +25189,9 @@ msgstr "Je agentabonnementen en sleutels"
 
 msgid "Your answer"
 msgstr "Jouw antwoord"
+
+msgid "Your answer will start a new reply"
+msgstr "Je antwoord start een nieuw antwoord"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Je AWS Marketplace-abonnement is actief"
