@@ -1434,6 +1434,9 @@ msgstr "{plugin} için bu dağıtımda henüz bir OAuth istemcisi yapılandırı
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} artık yüklü değil."
 
+msgid "{position} of {total}"
+msgstr "{position} / {total}"
+
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
 msgstr "{previewSize}px · {0} satır yüksekliği"
@@ -2878,8 +2881,14 @@ msgstr "Tüm çalışma alanları"
 msgid "Allow"
 msgstr "İzin ver"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "{devName} için {appLabel} içinde {action} izni verilsin mi?"
+
 msgid "Allow access through the relay"
 msgstr "Röle üzerinden erişime izin verin"
+
+msgid "Allow all"
+msgstr "Tümüne izin ver"
 
 msgid "Allow for session"
 msgstr "Oturum boyunca izin ver"
@@ -2955,6 +2964,15 @@ msgstr "Ayrıca: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Ayrıca: @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "Her zaman izin ver"
+
+msgid "Always allow for {appLabel}"
+msgstr "{appLabel} için her zaman izin ver"
+
+msgid "Always allowed"
+msgstr "Her zaman izinli"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Doğrudan engellenen ajana bağlanan bildirimlerle, hangi ajanın size ihtiyacı olduğunu her zaman bilin."
@@ -3427,6 +3445,9 @@ msgstr "Bir ajandan masaüstü uygulamasından bir tane yayımlamasını isteyin
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "İçinde hâlâ çalışan bir işlem olan bir terminali, sekmeyi veya portu kapatmadan önce sor"
+
+msgid "Ask first"
+msgstr "Önce sor"
 
 msgid "Ask for approval"
 msgstr "Onay iste"
@@ -4521,6 +4542,9 @@ msgstr "Değişiklik günlüğü"
 
 msgid "Changes"
 msgstr "Değişiklikler"
+
+msgid "Changes in {appLabel}"
+msgstr "{appLabel} içindeki değişiklikler"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Değişiklikler, çalışma alanı uyandığında yüklenir"
@@ -6845,6 +6869,9 @@ msgstr "Yanıt gönderilemedi"
 
 msgid "Couldn't send to agent"
 msgstr "Ajana gönderilemedi"
+
+msgid "Couldn't send your answer"
+msgstr "Yanıtınız gönderilemedi"
 
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "Mesajınız gönderilemedi. Yazma alanına geri kondu."
@@ -10575,6 +10602,9 @@ msgstr "Terminali gizle"
 msgid "Hide text"
 msgstr "Metni gizle"
 
+msgid "Hide the full request"
+msgstr "Tam isteği gizle"
+
 msgid "Hide workspace activity"
 msgstr "Çalışma alanı etkinliğini gizle"
 
@@ -11583,6 +11613,9 @@ msgstr "Notları burada henüz okunamıyor."
 
 msgid "Its own branch and copy of the files"
 msgstr "Kendi dalı ve dosyaların kendi kopyası"
+
+msgid "its owner"
+msgstr "sahibi"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Eklentileri eşitleme bitince görünür."
@@ -13611,6 +13644,9 @@ msgstr "Sonraki sayfa"
 msgid "Next question"
 msgstr "Sonraki soru"
 
+msgid "Next request"
+msgstr "Sonraki istek"
+
 msgid "Next Right Sidebar Tab"
 msgstr "Sağ kenar çubuğunda sonraki sekme"
 
@@ -14546,6 +14582,9 @@ msgstr "Yeniden denenecek bir şey yok"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Son 30 günde henüz hiçbir şey yayınlanmadı. Bu makinedeki kullanım eşitlendiğinde sıralamanız görünür; <0>{handle}</0> olarak yayınlanıyor."
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "Siz yanıtlayana kadar hiçbir şey çalışmaz. {devName}, {waitsUntil} saatine kadar bekler."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Bağlanacak bir şey yok: kendi başına çalışır."
 
@@ -14772,6 +14811,9 @@ msgstr "Şu an çevrimiçi"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Yeni kişileri yalnızca {organizationName} yöneticileri davet edebilir"
+
+msgid "Only {ownerName} can answer this"
+msgstr "Yalnızca {ownerName} yanıtlayabilir"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Planı yalnızca kuruluş sahibi değiştirebilir."
@@ -16630,6 +16672,9 @@ msgstr "Önceki istemler"
 msgid "Previous question"
 msgstr "Önceki soru"
 
+msgid "Previous request"
+msgstr "Önceki istek"
+
 msgid "Previous Right Sidebar Tab"
 msgstr "Sağ kenar çubuğunda önceki sekme"
 
@@ -17229,6 +17274,9 @@ msgstr "Telefonunuzda okuyun"
 
 msgid "Read MCP servers again"
 msgstr "MCP sunucularını yeniden oku"
+
+msgid "Read only"
+msgstr "Salt okunur"
 
 msgctxt "Paradev tool"
 msgid "Read page"
@@ -23264,6 +23312,9 @@ msgstr "{displayName} aç"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Tasarım'ı açın ve sayfada değiştirmek istediğiniz bölüme tıklayın."
 
+msgid "Turn on Sentry"
+msgstr "Sentry'yi aç"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack konuşmalarını göreve dönüştürün, çalışma alanınızdan ajan çalıştırın ve takım arkadaşlarınızı işin başladığı yerde haberdar edin."
 
@@ -24131,6 +24182,9 @@ msgstr "Yığın {stackNumber} görüntüle, pull request {position} / {size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "Yığını görüntüle, pull request {position} / {size}"
 
+msgid "View the full request"
+msgstr "Tam isteği görüntüle"
+
 msgid "View usage"
 msgstr "Kullanımı görüntüle"
 
@@ -24196,6 +24250,9 @@ msgstr "{account} bekleniyor"
 
 msgid "Waiting for {name}…"
 msgstr "{name} bekleniyor…"
+
+msgid "Waiting for {ownerName} to answer"
+msgstr "{ownerName} yanıtı bekleniyor"
 
 msgid "Waiting for a free slot…"
 msgstr "Boş yer bekleniyor…"
@@ -25183,6 +25240,9 @@ msgstr "Bulut kullanımınız"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "Bulut çalışma alanlarınız artık bu host'a erişemeyecek."
+
+msgid "Your Dev"
+msgstr "Dev'iniz"
 
 msgid "Your download starts automatically."
 msgstr "İndirmen otomatik olarak başlar."

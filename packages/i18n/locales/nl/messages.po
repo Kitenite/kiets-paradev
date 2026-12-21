@@ -1434,6 +1434,9 @@ msgstr "Voor {plugin} is op deze deployment nog geen OAuth-client geconfigureerd
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} is niet meer geïnstalleerd."
 
+msgid "{position} of {total}"
+msgstr "{position} van {total}"
+
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
 msgstr "{previewSize}px · regelhoogte {0}"
@@ -2878,8 +2881,14 @@ msgstr "Alle werkruimtes"
 msgid "Allow"
 msgstr "Toestaan"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "{devName} toestaan om {action} in {appLabel}?"
+
 msgid "Allow access through the relay"
 msgstr "Toegang via de relay toestaan"
+
+msgid "Allow all"
+msgstr "Alles toestaan"
 
 msgid "Allow for session"
 msgstr "Toestaan voor deze sessie"
@@ -2955,6 +2964,15 @@ msgstr "Ook: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Ook: @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "Altijd toestaan"
+
+msgid "Always allow for {appLabel}"
+msgstr "Altijd toestaan voor {appLabel}"
+
+msgid "Always allowed"
+msgstr "Altijd toegestaan"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Weet altijd welke agent jou nodig heeft, met meldingen die rechtstreeks naar de vastgelopen agent linken."
@@ -3427,6 +3445,9 @@ msgstr "Vraag een agent om er een te publiceren vanuit de desktop-app."
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Vragen voordat je een terminal, tabblad of poort sluit waarin nog een proces draait"
+
+msgid "Ask first"
+msgstr "Eerst vragen"
 
 msgid "Ask for approval"
 msgstr "Om goedkeuring vragen"
@@ -4521,6 +4542,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Wijzigingen"
+
+msgid "Changes in {appLabel}"
+msgstr "Wijzigingen in {appLabel}"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Wijzigingen laden zodra de werkruimte gewekt is"
@@ -6845,6 +6869,9 @@ msgstr "Kan antwoord niet versturen"
 
 msgid "Couldn't send to agent"
 msgstr "Kan niet naar de agent sturen"
+
+msgid "Couldn't send your answer"
+msgstr "Je antwoord kon niet worden verzonden"
 
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "Je bericht kon niet worden verzonden. Het staat weer in het invoerveld."
@@ -10575,6 +10602,9 @@ msgstr "Terminal verbergen"
 msgid "Hide text"
 msgstr "Tekst verbergen"
 
+msgid "Hide the full request"
+msgstr "Volledig verzoek verbergen"
+
 msgid "Hide workspace activity"
 msgstr "Werkruimteactiviteit verbergen"
 
@@ -11583,6 +11613,9 @@ msgstr "De notities kunnen hier nog niet worden gelezen."
 
 msgid "Its own branch and copy of the files"
 msgstr "Een eigen branch en een eigen kopie van de bestanden"
+
+msgid "its owner"
+msgstr "de eigenaar"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "De plugins verschijnen zodra de synchronisatie klaar is."
@@ -13611,6 +13644,9 @@ msgstr "Volgende pagina"
 msgid "Next question"
 msgstr "Volgende vraag"
 
+msgid "Next request"
+msgstr "Volgend verzoek"
+
 msgid "Next Right Sidebar Tab"
 msgstr "Volgend tabblad in de rechterzijbalk"
 
@@ -14546,6 +14582,9 @@ msgstr "Niets hoeft opnieuw te worden geprobeerd"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Nog niets gepubliceerd in de laatste 30 dagen. Je positie verschijnt zodra het gebruik van deze machine is gesynchroniseerd, gepubliceerd als <0>{handle}</0>."
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "Er wordt niets uitgevoerd tot je antwoordt. {devName} wacht tot {waitsUntil}."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Niets te koppelen: hij werkt op zichzelf."
 
@@ -14772,6 +14811,9 @@ msgstr "Nu online"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Alleen beheerders van {organizationName} kunnen nieuwe personen uitnodigen"
+
+msgid "Only {ownerName} can answer this"
+msgstr "Alleen {ownerName} kan dit beantwoorden"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Alleen een eigenaar van de organisatie kan het plan wijzigen."
@@ -16630,6 +16672,9 @@ msgstr "Eerdere prompts"
 msgid "Previous question"
 msgstr "Vorige vraag"
 
+msgid "Previous request"
+msgstr "Vorig verzoek"
+
 msgid "Previous Right Sidebar Tab"
 msgstr "Vorig tabblad in de rechterzijbalk"
 
@@ -17229,6 +17274,9 @@ msgstr "Lees het op je telefoon"
 
 msgid "Read MCP servers again"
 msgstr "MCP-servers opnieuw lezen"
+
+msgid "Read only"
+msgstr "Alleen lezen"
 
 msgctxt "Paradev tool"
 msgid "Read page"
@@ -23264,6 +23312,9 @@ msgstr "{displayName} aanzetten"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zet Design aan en klik op het deel van de pagina dat je wilt wijzigen."
 
+msgid "Turn on Sentry"
+msgstr "Sentry inschakelen"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Zet Slack-gesprekken om in taken, laat agents draaien vanuit je werkruimte en houd teamgenoten op de hoogte waar het werk begint."
 
@@ -24131,6 +24182,9 @@ msgstr "Stack {stackNumber} bekijken, pull request {position} van {size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "Stack bekijken, pull request {position} van {size}"
 
+msgid "View the full request"
+msgstr "Volledig verzoek bekijken"
+
 msgid "View usage"
 msgstr "Gebruik bekijken"
 
@@ -24196,6 +24250,9 @@ msgstr "Wachten op {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Wachten op {name}…"
+
+msgid "Waiting for {ownerName} to answer"
+msgstr "Wachten op antwoord van {ownerName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Wachten op een vrije plek…"
@@ -25183,6 +25240,9 @@ msgstr "Jouw cloudgebruik"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "Je cloudwerkruimtes hebben geen toegang meer tot deze host."
+
+msgid "Your Dev"
+msgstr "Je Dev"
 
 msgid "Your download starts automatically."
 msgstr "Je download start automatisch."

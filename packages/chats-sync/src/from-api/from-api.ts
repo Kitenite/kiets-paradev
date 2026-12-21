@@ -48,6 +48,7 @@ export const toDev = (m: ApiDev): Dev => ({
 		: {}),
 	...(m.paradevAccess !== undefined ? { paradevAccess: m.paradevAccess } : {}),
 	...(m.plugins !== undefined ? { plugins: m.plugins } : {}),
+	...(m.pluginLevels !== undefined ? { pluginLevels: m.pluginLevels } : {}),
 });
 
 export function toChat(g: ApiGroup, links: ApiGroupDev[]): Chat {

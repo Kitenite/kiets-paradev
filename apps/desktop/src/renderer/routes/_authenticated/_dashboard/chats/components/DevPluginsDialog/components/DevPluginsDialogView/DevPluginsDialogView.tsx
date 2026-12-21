@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Dev } from "@superset/chats-core";
+import type { Dev, PluginLevel } from "@superset/chats-core";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Button } from "@superset/ui/button";
 import { Checkbox } from "@superset/ui/checkbox";
@@ -11,9 +11,10 @@ import {
 	DialogTitle,
 } from "@superset/ui/dialog";
 import { Switch } from "@superset/ui/switch";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { LuLoader } from "react-icons/lu";
 import { PluginIcon } from "renderer/components/PluginIcon";
+import { PluginLevelSelect } from "./components/PluginLevelSelect";
 
 interface InstalledPlugin {
 	name: string;
@@ -33,6 +34,7 @@ interface DevPluginsDialogViewProps {
 	onSave: (patch: {
 		paradevAccess: boolean;
 		plugins: string[];
+		pluginLevels: Record<string, PluginLevel>;
 	}) => Promise<boolean>;
 }
 
@@ -50,6 +52,7 @@ export function DevPluginsDialogView({
 		dev.paradevAccess ?? false,
 	);
 	const [plugins, setPlugins] = useState(dev.plugins ?? []);
+	const [pluginLevels, setPluginLevels] = useState(dev.pluginLevels ?? {});
 	const [isBusy, setBusy] = useState(false);
 	const installedNames = installed?.map((plugin) => plugin.name) ?? [];
 	const isAllOn =
@@ -68,7 +71,7 @@ export function DevPluginsDialogView({
 	const save = async () => {
 		if (isBusy) return;
 		setBusy(true);
-		const isSaved = await onSave({ paradevAccess, plugins });
+		const isSaved = await onSave({ paradevAccess, plugins, pluginLevels });
 		setBusy(false);
 		if (isSaved) onOpenChange(false);
 	};
@@ -79,6 +82,7 @@ export function DevPluginsDialogView({
 		detail: string | null,
 		isOn: boolean,
 		onChange: (isOn: boolean) => void,
+		level?: ReactNode,
 	) => (
 		<label
 			key={key}
@@ -94,6 +98,7 @@ export function DevPluginsDialogView({
 					</span>
 				)}
 			</span>
+			{isOn && level}
 			<Switch
 				id={`dev-plugin-${key}`}
 				checked={isOn}
@@ -154,6 +159,16 @@ export function DevPluginsDialogView({
 											? [...current, plugin.name]
 											: current.filter((name) => name !== plugin.name),
 									),
+								<PluginLevelSelect
+									appLabel={plugin.displayName}
+									level={pluginLevels[plugin.name] ?? "ask"}
+									onChange={(level) =>
+										setPluginLevels((current) => ({
+											...current,
+											[plugin.name]: level,
+										}))
+									}
+								/>,
 							),
 						)}
 						{!installed && (

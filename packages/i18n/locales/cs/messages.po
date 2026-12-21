@@ -1434,6 +1434,9 @@ msgstr "{plugin} zatím nemá v tomto nasazení nakonfigurovaného klienta OAuth
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} už není nainstalován."
 
+msgid "{position} of {total}"
+msgstr "{position} z {total}"
+
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
 msgstr "{previewSize} px · výška řádku {0}"
@@ -2878,8 +2881,14 @@ msgstr "Všechny pracovní prostory"
 msgid "Allow"
 msgstr "Povolit"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "Povolit {devName} akci „{action}“ v {appLabel}?"
+
 msgid "Allow access through the relay"
 msgstr "Povolte přístup přes relay"
+
+msgid "Allow all"
+msgstr "Povolit vše"
 
 msgid "Allow for session"
 msgstr "Povolit pro relaci"
@@ -2955,6 +2964,15 @@ msgstr "Také: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Také: @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "Vždy povolit"
+
+msgid "Always allow for {appLabel}"
+msgstr "Vždy povolit v {appLabel}"
+
+msgid "Always allowed"
+msgstr "Vždy povoleno"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Vždy víte, který agent vás potřebuje — oznámení vedou přímo na zablokovaného agenta."
@@ -3427,6 +3445,9 @@ msgstr "Požádejte agenta, aby nějakou publikoval z desktopové aplikace."
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Zeptat se před zavřením terminálu, karty nebo portu, ve kterém stále běží proces"
+
+msgid "Ask first"
+msgstr "Nejdřív se zeptat"
 
 msgid "Ask for approval"
 msgstr "Žádat o schválení"
@@ -4521,6 +4542,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Změny"
+
+msgid "Changes in {appLabel}"
+msgstr "Změny v {appLabel}"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Změny se načtou, až se pracovní prostor probudí"
@@ -6845,6 +6869,9 @@ msgstr "Nepodařilo se odeslat odpověď"
 
 msgid "Couldn't send to agent"
 msgstr "Nepodařilo se odeslat agentovi"
+
+msgid "Couldn't send your answer"
+msgstr "Odpověď se nepodařilo odeslat"
 
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "Zprávu se nepodařilo odeslat. Je zpět v poli pro psaní."
@@ -10575,6 +10602,9 @@ msgstr "Skrýt terminál"
 msgid "Hide text"
 msgstr "Skrýt text"
 
+msgid "Hide the full request"
+msgstr "Skrýt celý požadavek"
+
 msgid "Hide workspace activity"
 msgstr "Skrýt aktivitu pracovního prostoru"
 
@@ -11583,6 +11613,9 @@ msgstr "Jeho poznámky zde zatím nelze číst."
 
 msgid "Its own branch and copy of the files"
 msgstr "Vlastní větev a vlastní kopie souborů"
+
+msgid "its owner"
+msgstr "jeho vlastník"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Jeho pluginy se objeví po dokončení synchronizace."
@@ -13611,6 +13644,9 @@ msgstr "Další stránka"
 msgid "Next question"
 msgstr "Další otázka"
 
+msgid "Next request"
+msgstr "Další požadavek"
+
 msgid "Next Right Sidebar Tab"
 msgstr "Další karta pravého postranního panelu"
 
@@ -14546,6 +14582,9 @@ msgstr "Není co opakovat"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Za posledních 30 dní zatím nebylo nic publikováno. Vaše pozice se objeví, jakmile se synchronizuje využití z tohoto počítače; publikujete jako <0>{handle}</0>."
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "Dokud neodpovíte, nic se nespustí. {devName} čeká do {waitsUntil}."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Není co připojovat: funguje sám."
 
@@ -14772,6 +14811,9 @@ msgstr "Právě online"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Nové lidi mohou zvát jen správci {organizationName}"
+
+msgid "Only {ownerName} can answer this"
+msgstr "Odpovědět může jen {ownerName}"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Tarif může změnit jen vlastník organizace."
@@ -16630,6 +16672,9 @@ msgstr "Předchozí prompty"
 msgid "Previous question"
 msgstr "Předchozí otázka"
 
+msgid "Previous request"
+msgstr "Předchozí požadavek"
+
 msgid "Previous Right Sidebar Tab"
 msgstr "Předchozí karta pravého postranního panelu"
 
@@ -17229,6 +17274,9 @@ msgstr "Čtěte na telefonu"
 
 msgid "Read MCP servers again"
 msgstr "Znovu načíst MCP servery"
+
+msgid "Read only"
+msgstr "Jen pro čtení"
 
 msgctxt "Paradev tool"
 msgid "Read page"
@@ -23264,6 +23312,9 @@ msgstr "Zapnout {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zapněte Design a klikněte na část stránky, kterou chcete změnit."
 
+msgid "Turn on Sentry"
+msgstr "Zapnout Sentry"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Proměňte konverzace ve Slacku v úkoly, spouštějte agenty ze svého pracovního prostoru a držte kolegy v obraze tam, kde práce začíná."
 
@@ -24131,6 +24182,9 @@ msgstr "Zobrazit stack {stackNumber}, pull request {position} z {size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "Zobrazit stack, pull request {position} z {size}"
 
+msgid "View the full request"
+msgstr "Zobrazit celý požadavek"
+
 msgid "View usage"
 msgstr "Zobrazit využití"
 
@@ -24196,6 +24250,9 @@ msgstr "Čeká se na {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Čeká se na {name}…"
+
+msgid "Waiting for {ownerName} to answer"
+msgstr "Čeká se na odpověď od {ownerName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Čeká se na volné místo…"
@@ -25183,6 +25240,9 @@ msgstr "Vaše využití cloudu"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "Vaše cloudové pracovní prostory už k tomuto hostu nebudou mít přístup."
+
+msgid "Your Dev"
+msgstr "Váš Dev"
 
 msgid "Your download starts automatically."
 msgstr "Stahování začne automaticky."

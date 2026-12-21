@@ -1,4 +1,4 @@
-import type { Dev } from "@superset/chats-core";
+import type { Dev, PluginLevel } from "@superset/chats-core";
 import { useNavigate } from "@tanstack/react-router";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { DevPluginsDialogView } from "./components/DevPluginsDialogView";
@@ -10,6 +10,7 @@ interface DevPluginsDialogProps {
 	onSave: (patch: {
 		paradevAccess: boolean;
 		plugins: string[];
+		pluginLevels: Record<string, PluginLevel>;
 	}) => Promise<boolean>;
 }
 

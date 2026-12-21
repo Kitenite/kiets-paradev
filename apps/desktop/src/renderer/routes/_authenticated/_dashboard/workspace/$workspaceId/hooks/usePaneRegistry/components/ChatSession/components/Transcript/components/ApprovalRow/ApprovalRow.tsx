@@ -11,6 +11,7 @@ import { Badge } from "@superset/ui/badge";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import { ShieldQuestion, SquareTerminal } from "lucide-react";
+import { ApprovalCard } from "renderer/components/ApprovalCard";
 import { isUnrestrictedMode } from "renderer/routes/_authenticated/utils/isUnrestrictedMode";
 import { useSessionMode } from "../../providers/SessionModeProvider";
 import { DetailScroll } from "../DetailScroll";
@@ -83,24 +84,19 @@ export function ApprovalRow({
 			url={item.link.url}
 		/>
 	) : (
-		<div
-			className={cn(
-				"flex flex-col gap-2.5",
-				pending
-					? "rounded-xl border border-warning/30 bg-warning/[0.04] p-3"
-					: afterTarget
-						? "px-1 py-0.5"
-						: "rounded-xl border border-border/60 bg-muted/20 px-3 py-2",
-			)}
-		>
-			<div className="flex min-w-0 items-center gap-2 text-sm">
+		<ApprovalCard
+			isPending={pending}
+			isFlush={afterTarget}
+			icon={
 				<Icon
 					className={cn(
 						"size-4 shrink-0",
 						pending ? "text-warning" : "text-muted-foreground",
 					)}
 				/>
-				{pending ? (
+			}
+			title={
+				pending ? (
 					<span className="font-medium">
 						{command ? (
 							<Trans>Run this command?</Trans>
@@ -114,27 +110,31 @@ export function ApprovalRow({
 							{item.title}
 						</span>
 					)
-				)}
-				{item.status === "stale" && (
+				)
+			}
+			badge={
+				item.status === "stale" ? (
 					<Badge className={cn(!afterTarget && "ml-auto")} variant="outline">
 						<Trans>Expired</Trans>
 					</Badge>
-				)}
-				{item.status === "answered" && (
-					<Badge
-						className={cn(
-							"min-w-0 max-w-[50%] shrink",
-							!afterTarget && "ml-auto",
-						)}
-						title={decisionLabel(item.decision, options)}
-						variant="secondary"
-					>
-						<span className="min-w-0 truncate">
-							{decisionLabel(item.decision, options)}
-						</span>
-					</Badge>
-				)}
-			</div>
+				) : (
+					item.status === "answered" && (
+						<Badge
+							className={cn(
+								"min-w-0 max-w-[50%] shrink",
+								!afterTarget && "ml-auto",
+							)}
+							title={decisionLabel(item.decision, options)}
+							variant="secondary"
+						>
+							<span className="min-w-0 truncate">
+								{decisionLabel(item.decision, options)}
+							</span>
+						</Badge>
+					)
+				)
+			}
+		>
 			{pending &&
 				(command ? (
 					<DetailScroll
@@ -186,7 +186,7 @@ export function ApprovalRow({
 						</Button>
 					</div>
 				))}
-		</div>
+		</ApprovalCard>
 	);
 	if (!asker) return card;
 	return (

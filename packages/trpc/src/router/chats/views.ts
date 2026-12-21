@@ -1,4 +1,5 @@
 import {
+	type AppApproval,
 	describeDev,
 	ownedByGroup,
 	parseMentionTokens,
@@ -17,6 +18,7 @@ import type {
 import { db } from "@superset/db/client";
 import {
 	chatsAgents,
+	type chatsAppApprovals,
 	type chatsGroupAgents,
 	chatsMessages,
 	chatsQuestions,
@@ -31,6 +33,7 @@ type AgentRow = typeof chatsAgents.$inferSelect;
 type MessageRow = typeof chatsMessages.$inferSelect;
 type FileRow = typeof files.$inferSelect;
 type QuestionRow = typeof chatsQuestions.$inferSelect;
+type ApprovalRow = typeof chatsAppApprovals.$inferSelect;
 
 export const toUser = (user: UserRow): ApiUser => ({
 	id: user.id,
@@ -65,7 +68,11 @@ export function agentView(
 			? { descriptionText: agent.description }
 			: {}),
 		...(reader.owner && agent.ownerUserId
-			? { paradevAccess: agent.paradevAccess, plugins: agent.plugins }
+			? {
+					paradevAccess: agent.paradevAccess,
+					plugins: agent.plugins,
+					pluginLevels: agent.pluginLevels,
+				}
 			: {}),
 	};
 }
@@ -78,7 +85,24 @@ export const toGroupAgent = (
 	addedBy: link.addedBy,
 });
 
-export const toQuestion = (question: QuestionRow): ApiQuestion => ({
+export const toApproval = (approval: ApprovalRow): AppApproval => ({
+	id: approval.id,
+	app: approval.app,
+	tool: approval.tool,
+	toolTitle: approval.toolTitle,
+	arguments: approval.arguments,
+	status: approval.status,
+	always: approval.always,
+	ownerUserId: approval.ownerUserId,
+	decidedBy: approval.decidedBy,
+	decidedAt: approval.decidedAt?.toISOString() ?? null,
+	expiresAt: approval.expiresAt.toISOString(),
+});
+
+export const toQuestion = (
+	question: QuestionRow,
+	approval?: ApprovalRow | null,
+): ApiQuestion => ({
 	id: question.id,
 	devId: question.agentId,
 	taskId: question.taskId,
@@ -97,6 +121,7 @@ export const toQuestion = (question: QuestionRow): ApiQuestion => ({
 	answeredBy: question.answeredBy,
 	answeredAt: question.answeredAt?.toISOString() ?? null,
 	expiresAt: question.expiresAt.toISOString(),
+	...(approval ? { approval: toApproval(approval) } : {}),
 });
 
 const toSharedFile = (message: MessageRow, file: FileRow): SharedFile => ({
@@ -130,6 +155,7 @@ export const toMessage = (
 	question?: QuestionRow | null,
 	quote?: ReplyQuote,
 	file?: FileRow,
+	approval?: ApprovalRow | null,
 ): ApiMessage => ({
 	id: message.id,
 	groupId: message.groupId,
@@ -138,7 +164,7 @@ export const toMessage = (
 	text: message.text,
 	taskId: message.taskId,
 	turnId: message.turnId,
-	...(question ? { question: toQuestion(question) } : {}),
+	...(question ? { question: toQuestion(question, approval) } : {}),
 	...(message.replyToId ? { replyTo: quote ?? null } : {}),
 	...(file ? { file: toSharedFile(message, file) } : {}),
 	...(message.editedAt ? { editedAt: message.editedAt.toISOString() } : {}),

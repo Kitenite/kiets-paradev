@@ -80,6 +80,7 @@ export const SelectsAllFromSome: Story = {
 			expect(args.onSave).toHaveBeenCalledWith({
 				paradevAccess: true,
 				plugins: ALL_NAMES,
+				pluginLevels: {},
 			}),
 		);
 	},
@@ -94,6 +95,31 @@ export const ClearsAllWhenAllOn: Story = {
 			expect(args.onSave).toHaveBeenCalledWith({
 				paradevAccess: false,
 				plugins: [],
+				pluginLevels: {},
+			}),
+		);
+	},
+};
+
+export const SetsHowChangesRun: Story = {
+	args: { dev: { ...DEV, pluginLevels: { github: "always" } } },
+	play: async ({ args }) => {
+		const dialog = within(await within(document.body).findByRole("dialog"));
+		await expect(
+			dialog.getByRole("combobox", { name: "Changes in GitHub" }),
+		).toHaveTextContent("Always allow");
+		await userEvent.click(
+			dialog.getByRole("combobox", { name: "Changes in Linear" }),
+		);
+		await userEvent.click(
+			await within(document.body).findByRole("option", { name: "Read only" }),
+		);
+		await save();
+		await waitFor(() =>
+			expect(args.onSave).toHaveBeenCalledWith({
+				paradevAccess: true,
+				plugins: ["github", "linear"],
+				pluginLevels: { github: "always", linear: "never" },
 			}),
 		);
 	},

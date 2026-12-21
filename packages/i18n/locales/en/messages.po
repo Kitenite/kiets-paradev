@@ -1434,6 +1434,9 @@ msgstr "{plugin} has no OAuth client configured on this deployment yet."
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} is no longer installed."
 
+msgid "{position} of {total}"
+msgstr "{position} of {total}"
+
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
 msgstr "{previewSize}px · {0} line height"
@@ -2878,8 +2881,14 @@ msgstr "All workspaces"
 msgid "Allow"
 msgstr "Allow"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "Allow {devName} to {action} in {appLabel}?"
+
 msgid "Allow access through the relay"
 msgstr "Allow access through the relay"
+
+msgid "Allow all"
+msgstr "Allow all"
 
 msgid "Allow for session"
 msgstr "Allow for session"
@@ -2955,6 +2964,15 @@ msgstr "Also: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Also: @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "Always allow"
+
+msgid "Always allow for {appLabel}"
+msgstr "Always allow for {appLabel}"
+
+msgid "Always allowed"
+msgstr "Always allowed"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
@@ -3427,6 +3445,9 @@ msgstr "Ask an agent to publish one from the desktop app."
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Ask before you close a terminal, tab, or port that still has a process running in it"
+
+msgid "Ask first"
+msgstr "Ask first"
 
 msgid "Ask for approval"
 msgstr "Ask for approval"
@@ -4521,6 +4542,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Changes"
+
+msgid "Changes in {appLabel}"
+msgstr "Changes in {appLabel}"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Changes load when the workspace wakes up"
@@ -6845,6 +6869,9 @@ msgstr "Couldn't send reply"
 
 msgid "Couldn't send to agent"
 msgstr "Couldn't send to agent"
+
+msgid "Couldn't send your answer"
+msgstr "Couldn't send your answer"
 
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "Couldn't send your message. It's back in the composer."
@@ -10575,6 +10602,9 @@ msgstr "Hide terminal"
 msgid "Hide text"
 msgstr "Hide text"
 
+msgid "Hide the full request"
+msgstr "Hide the full request"
+
 msgid "Hide workspace activity"
 msgstr "Hide workspace activity"
 
@@ -11583,6 +11613,9 @@ msgstr "Its notes can't be read here yet."
 
 msgid "Its own branch and copy of the files"
 msgstr "Its own branch and copy of the files"
+
+msgid "its owner"
+msgstr "its owner"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Its plugins appear when the sync finishes."
@@ -13611,6 +13644,9 @@ msgstr "Next page"
 msgid "Next question"
 msgstr "Next question"
 
+msgid "Next request"
+msgstr "Next request"
+
 msgid "Next Right Sidebar Tab"
 msgstr "Next Right Sidebar Tab"
 
@@ -14546,6 +14582,9 @@ msgstr "Nothing needs a retry"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Nothing to connect: it works on its own."
 
@@ -14772,6 +14811,9 @@ msgstr "Online Now"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Only {organizationName} admins can invite new people"
+
+msgid "Only {ownerName} can answer this"
+msgstr "Only {ownerName} can answer this"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Only an organization owner can change the plan."
@@ -16630,6 +16672,9 @@ msgstr "Previous prompts"
 msgid "Previous question"
 msgstr "Previous question"
 
+msgid "Previous request"
+msgstr "Previous request"
+
 msgid "Previous Right Sidebar Tab"
 msgstr "Previous Right Sidebar Tab"
 
@@ -17229,6 +17274,9 @@ msgstr "Read it on your phone"
 
 msgid "Read MCP servers again"
 msgstr "Read MCP servers again"
+
+msgid "Read only"
+msgstr "Read only"
 
 msgctxt "Paradev tool"
 msgid "Read page"
@@ -23264,6 +23312,9 @@ msgstr "Turn on {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Turn on Design and click the part of the page you want to change."
 
+msgid "Turn on Sentry"
+msgstr "Turn on Sentry"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 
@@ -24131,6 +24182,9 @@ msgstr "View stack {stackNumber}, pull request {position} of {size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "View stack, pull request {position} of {size}"
 
+msgid "View the full request"
+msgstr "View the full request"
+
 msgid "View usage"
 msgstr "View usage"
 
@@ -24196,6 +24250,9 @@ msgstr "Waiting for {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Waiting for {name}…"
+
+msgid "Waiting for {ownerName} to answer"
+msgstr "Waiting for {ownerName} to answer"
 
 msgid "Waiting for a free slot…"
 msgstr "Waiting for a free slot…"
@@ -25183,6 +25240,9 @@ msgstr "Your cloud usage"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "Your cloud workspaces will no longer be able to reach this host."
+
+msgid "Your Dev"
+msgstr "Your Dev"
 
 msgid "Your download starts automatically."
 msgstr "Your download starts automatically."

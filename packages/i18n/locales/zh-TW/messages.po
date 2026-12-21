@@ -1434,6 +1434,9 @@ msgstr "此部署尚未為 {plugin} 設定 OAuth 用戶端。"
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} 已不再安裝。"
 
+msgid "{position} of {total}"
+msgstr "第 {position} 個，共 {total} 個"
+
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
 msgstr "{previewSize}px · 行高{0}"
@@ -2878,8 +2881,14 @@ msgstr "全部工作區"
 msgid "Allow"
 msgstr "允許"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "允許 {devName} 在 {appLabel} 中{action}嗎？"
+
 msgid "Allow access through the relay"
 msgstr "允許通過中繼存取"
+
+msgid "Allow all"
+msgstr "全部允許"
 
 msgid "Allow for session"
 msgstr "本次會話內允許"
@@ -2955,6 +2964,15 @@ msgstr "另有：@superset/ui/radio-group、@superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "另有：@superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "一律允許"
+
+msgid "Always allow for {appLabel}"
+msgstr "在 {appLabel} 中一律允許"
+
+msgid "Always allowed"
+msgstr "已一律允許"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "隨時知道哪個代理程式需要你，通知可直接跳轉到被阻塞的代理程式。"
@@ -3427,6 +3445,9 @@ msgstr "請代理程式從桌面應用程式發佈一個頁面。"
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "關閉仍有程序在執行的終端機、分頁或連接埠前先詢問"
+
+msgid "Ask first"
+msgstr "每次詢問"
 
 msgid "Ask for approval"
 msgstr "要求批准"
@@ -4521,6 +4542,9 @@ msgstr "更新日誌"
 
 msgid "Changes"
 msgstr "更改"
+
+msgid "Changes in {appLabel}"
+msgstr "{appLabel} 中的變更"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "工作區喚醒後將載入更改"
@@ -6845,6 +6869,9 @@ msgstr "無法傳送回覆"
 
 msgid "Couldn't send to agent"
 msgstr "無法傳送給代理程式"
+
+msgid "Couldn't send your answer"
+msgstr "無法傳送你的回答"
 
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "無法傳送你的訊息。訊息已放回輸入框。"
@@ -10575,6 +10602,9 @@ msgstr "隱藏終端"
 msgid "Hide text"
 msgstr "隱藏文字"
 
+msgid "Hide the full request"
+msgstr "隱藏完整請求"
+
 msgid "Hide workspace activity"
 msgstr "隱藏工作區動態"
 
@@ -11583,6 +11613,9 @@ msgstr "暫時無法在此讀取它的筆記。"
 
 msgid "Its own branch and copy of the files"
 msgstr "獨立的分支和檔案副本"
+
+msgid "its owner"
+msgstr "其擁有者"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "同步完成後，其外掛會顯示出來。"
@@ -13611,6 +13644,9 @@ msgstr "下一頁"
 msgid "Next question"
 msgstr "下一個問題"
 
+msgid "Next request"
+msgstr "下一個請求"
+
 msgid "Next Right Sidebar Tab"
 msgstr "右側邊欄下一個分頁"
 
@@ -14546,6 +14582,9 @@ msgstr "沒有需要重試的執行"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "最近 30 天尚未發佈任何資料。這台機器的用量同步後即會顯示你的排名，將以 <0>{handle}</0> 發佈。"
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "在你回答之前不會執行任何動作。{devName} 會等到 {waitsUntil}。"
+
 msgid "Nothing to connect: it works on its own."
 msgstr "不需要連接任何項目：它可以獨立運作。"
 
@@ -14772,6 +14811,9 @@ msgstr "目前線上"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "只有 {organizationName} 的管理員可以邀請新成員"
+
+msgid "Only {ownerName} can answer this"
+msgstr "只有 {ownerName} 可以回答"
 
 msgid "Only an organization owner can change the plan."
 msgstr "只有組織擁有者才能變更方案。"
@@ -16630,6 +16672,9 @@ msgstr "歷史提示詞"
 msgid "Previous question"
 msgstr "上一個問題"
 
+msgid "Previous request"
+msgstr "上一個請求"
+
 msgid "Previous Right Sidebar Tab"
 msgstr "右側邊欄上一個分頁"
 
@@ -17229,6 +17274,9 @@ msgstr "在手機上閱讀"
 
 msgid "Read MCP servers again"
 msgstr "重新讀取MCP伺服器"
+
+msgid "Read only"
+msgstr "唯讀"
 
 msgctxt "Paradev tool"
 msgid "Read page"
@@ -23264,6 +23312,9 @@ msgstr "開啟 {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "開啟「設計」，然後點擊頁面上想修改的部分。"
 
+msgid "Turn on Sentry"
+msgstr "開啟 Sentry"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack對話變成任務，從工作區執行代理程式，讓隊友在工作開始的地方保持同步。"
 
@@ -24131,6 +24182,9 @@ msgstr "檢視堆疊 {stackNumber}，拉取請求 {position}/{size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "檢視堆疊，拉取請求 {position}/{size}"
 
+msgid "View the full request"
+msgstr "檢視完整請求"
+
 msgid "View usage"
 msgstr "檢視用量"
 
@@ -24196,6 +24250,9 @@ msgstr "正在等待 {account}"
 
 msgid "Waiting for {name}…"
 msgstr "正在等待 {name}…"
+
+msgid "Waiting for {ownerName} to answer"
+msgstr "正在等待 {ownerName} 回答"
 
 msgid "Waiting for a free slot…"
 msgstr "正在等待空位…"
@@ -25183,6 +25240,9 @@ msgstr "你的雲端用量"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "你的雲端工作區將無法再存取此主機。"
+
+msgid "Your Dev"
+msgstr "你的 Dev"
 
 msgid "Your download starts automatically."
 msgstr "下載會自動開始。"
