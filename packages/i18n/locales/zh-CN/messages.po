@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {你的账户已停用，将在#天后被永
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} 无法完成这条回复。"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} 现在开始,并在那时提醒你"
 
@@ -3285,6 +3288,10 @@ msgstr "审查已批准"
 msgid "Apps"
 msgstr "应用"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "应用"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "问问智能体在做什么，或者告诉它下一步该做什么。"
 
 msgid "Asked <0>{name}</0>"
 msgstr "已询问 <0>{name}</0>"
+
+msgid "Asked again"
+msgstr "已重新请求"
 
 msgid "Asked for a code?"
 msgstr "需要输入代码？"
@@ -4704,6 +4714,9 @@ msgstr "正在检查 {what} 的拉取请求"
 msgid "Checking the download…"
 msgstr "正在校验下载…"
 
+msgid "Checking with {asked}…"
+msgstr "正在向 {asked} 确认…"
+
 msgid "Checking with the provider."
 msgstr "正在向提供商核验。"
 
@@ -5794,6 +5807,10 @@ msgstr "正在连接 {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "正在连接桌面…"
 
+msgid "Connecting…"
+msgstr "正在连接…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "正在连接…"
 
@@ -6888,6 +6905,9 @@ msgstr "无法启动工作区"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "无法停止转发端口 {portNumber}"
 
+msgid "Couldn't stop it"
+msgstr "无法停止"
+
 msgid "Couldn't stop the background task"
 msgstr "无法停止后台任务"
 
@@ -6908,6 +6928,9 @@ msgstr "无法将标签页名称同步到其他设备"
 
 msgid "Couldn't take a screenshot"
 msgstr "无法截图"
+
+msgid "Couldn't try again"
+msgstr "无法重试"
 
 msgid "Couldn't try the move again"
 msgstr "无法重试移动"
@@ -7866,6 +7889,10 @@ msgstr "危险"
 msgid "Detached"
 msgstr "已分离"
 
+msgid "Details"
+msgstr "详情"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "详情"
 
@@ -9585,6 +9612,10 @@ msgstr "文件已在磁盘上被删除。你仍有未保存的更改。"
 msgid "Files"
 msgstr "文件"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "文件"
+
 msgid "Files & Editor"
 msgstr "文件与编辑器"
 
@@ -9701,6 +9732,9 @@ msgstr "在此聊天中查找"
 
 msgid "Find is not available for this page"
 msgstr "此页面无法使用查找"
+
+msgid "find the right tool"
+msgstr "查找合适的工具"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "只需几分钟，试用期间可以保留已安装的 T3 Code。"
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "只需几分钟。在用 Conductor Cloud？请先看<0>云端指南</0>。"
 
+msgid "It took too long and was stopped."
+msgstr "耗时过长，已停止。"
+
+msgid "It was busy with other work for too long."
+msgstr "忙于其他工作的时间过长。"
+
 msgid "It will open once the connection is back."
 msgstr "网络恢复后会自动打开。"
 
@@ -11568,6 +11608,9 @@ msgstr "它的聊天没有移动，仍在原工作区中。打开新工作区查
 
 msgid "Its comments and history go with it."
 msgstr "其评论和历史记录也会一并删除。"
+
+msgid "Its computer didn't start."
+msgstr "它的计算机未能启动。"
 
 msgid "Its connected accounts were disconnected."
 msgstr "其已连接的账户已断开。"
@@ -14649,6 +14692,10 @@ msgstr "官方配额 · 每5分钟刷新"
 msgid "offline"
 msgstr "离线"
 
+msgid "Offline"
+msgstr "离线"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "离线"
 
@@ -18632,6 +18679,9 @@ msgstr "在您的设备上并行运行 10 多个编程代理"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "在你的机器上并行运行10个以上的编码智能体。"
 
+msgid "run a command"
+msgstr "运行命令"
+
 msgid "Run again"
 msgstr "重新运行"
 
@@ -19034,6 +19084,9 @@ msgstr "滚动到底部"
 
 msgid "SDK & public API"
 msgstr "SDK与公开API"
+
+msgid "search"
+msgstr "搜索"
 
 msgid "Search"
 msgstr "搜索"
@@ -20424,6 +20477,10 @@ msgstr "大小"
 msgid "Skeleton"
 msgstr "骨架屏"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "草图"
+
 msgid "Skill"
 msgstr "技能"
 
@@ -20598,6 +20655,9 @@ msgstr "出了点问题"
 
 msgid "Something went wrong during the move."
 msgstr "移动过程中出现问题。"
+
+msgid "Something went wrong on its side."
+msgstr "它那边出了问题。"
 
 msgid "Something went wrong."
 msgstr "出了点问题。"
@@ -21047,6 +21107,10 @@ msgstr "仍在处理 — 大仓库可能需要几分钟。你可以离开；工�
 msgid "Stop"
 msgstr "停止"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "停止"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "停止{0}"
@@ -21117,6 +21181,9 @@ msgstr "正在停止关注页面"
 
 msgid "Stopping the agent in {what}"
 msgstr "正在停止 {what} 中的智能体"
+
+msgid "Stopping…"
+msgstr "正在停止…"
 
 msgid "Stops the agent and sends this now"
 msgstr "停止智能体并立即发送此消息"
@@ -21615,6 +21682,10 @@ msgstr "十条并行工作流同时运行，各自交付已合并的成果"
 msgid "terminal"
 msgstr "终端"
 
+msgid "Terminal"
+msgstr "终端"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "终端"
 
@@ -22885,6 +22956,9 @@ msgstr "深入的推理投入"
 msgid "Thought for a few seconds"
 msgstr "思考了几秒"
 
+msgid "Thought for a moment"
+msgstr "思考了片刻"
+
 msgid "Thread not found"
 msgstr "未找到讨论串"
 
@@ -23237,6 +23311,9 @@ msgstr "立即试用"
 msgid "Try saying"
 msgstr "试着说"
 
+msgid "Trying again…"
+msgstr "正在重试…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "开启 {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "开启“设计”，然后点击页面上想修改的部分。"
+
+msgid "Turn on Sentry"
+msgstr "开启 Sentry"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack对话变成任务，从工作区运行智能体，让队友在工作开始的地方保持同步。"
@@ -23762,6 +23842,10 @@ msgstr "正在更新工作区"
 msgid "Updating…"
 msgstr "正在更新…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "正在更新…"
+
 msgid "Upgrade"
 msgstr "升级"
 
@@ -23982,6 +24066,9 @@ msgstr "使用你的 ChatGPT 套餐。你只需批准一个短代码。"
 
 msgid "Uses your plan's limits."
 msgstr "使用你的套餐额度。"
+
+msgid "Using {app}…"
+msgstr "正在使用 {app}…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId与该工作区的项目不匹配"
@@ -24206,6 +24293,9 @@ msgstr "正在等待活动数据"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "正在等待智能体"
+
+msgid "Waiting for an answer…"
+msgstr "正在等待回答…"
 
 msgid "Waiting for approval…"
 msgstr "正在等待批准…"
@@ -24857,6 +24947,9 @@ msgstr "编写一次，在每个智能体中运行。"
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "写入中"
+
+msgid "Writing a reply…"
+msgstr "正在撰写回复…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "工程师的时间不再花在写代码上，而是花在读代码上。2025年就用上并行智能体的团队最先撞墙：十个智能体在午饭前产出的差异，一个团队到周五也认真审不完。"

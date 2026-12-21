@@ -11,7 +11,7 @@ import {
 	tasksOf,
 	typingLabel,
 } from "@superset/chats-core";
-import { chatTurns } from "@superset/chats-sync";
+import { chatTurns, type LiveTurn } from "@superset/chats-sync";
 import {
 	MAX_ATTACHMENT_BYTES,
 	MAX_ATTACHMENTS,
@@ -28,6 +28,8 @@ import {
 import { LuChevronRight, LuPlug, LuSquareCheck } from "react-icons/lu";
 import { useCopyToClipboard } from "renderer/hooks/useCopyToClipboard";
 import { useNow } from "renderer/hooks/useNow";
+import { useOnlineStatus } from "renderer/hooks/useOnlineStatus";
+import { apiTrpcClient } from "renderer/lib/api-trpc-client";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
@@ -48,6 +50,7 @@ import { NewTaskDialog } from "../NewTaskDialog";
 import { PagePanel } from "../PagePanel";
 import { TaskPanel } from "../TaskPanel";
 import { WorkspaceChatPanel } from "../WorkspaceChatPanel";
+import { SyncStatusLabel } from "./components/SyncStatusLabel";
 
 /** What is open beside the thread; one thing at a time. */
 type Panel =
@@ -74,6 +77,7 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 	const chats = useChats();
 	const now = useNow(NOW_TICK_MS);
 	const { copyToClipboard } = useCopyToClipboard();
+	const isOnline = useOnlineStatus();
 	const [replyTo, setReplyTo] = useState<Message | null>(null);
 	const [editing, setEditing] = useState<Message | null>(null);
 	const [panel, setPanel] = useState<Panel | null>(
@@ -175,6 +179,17 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 			},
 			openTask: (id) => setPanel({ kind: "task", id }),
 			toggleTask: (taskId) => dispatch?.({ type: "toggle-task", taskId }),
+			retryTurn: async (message) => {
+				if (!message.failure) return;
+				try {
+					await apiTrpcClient.chats.retryTurn.mutate({
+						turnId: message.failure.turnId,
+					});
+				} catch (error) {
+					toast.error(t({ message: "Couldn't try again" }));
+					throw error;
+				}
+			},
 			retry: (message) =>
 				message.file
 					? live?.files.retry(message.id)
@@ -196,6 +211,21 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 			},
 		}),
 		[dispatch, live, copyToClipboard, jumpTo, t],
+	);
+
+	const stopTurn = useCallback(
+		async (turn: LiveTurn) => {
+			try {
+				await apiTrpcClient.chats.stopTurn.mutate({
+					groupId: turn.groupId,
+					devId: turn.devId,
+				});
+			} catch (error) {
+				toast.error(t({ message: "Couldn't stop it" }));
+				throw error;
+			}
+		},
+		[t],
 	);
 
 	const loadOlder = useCallback(
@@ -320,6 +350,7 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 						</span>
 						<LuChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
 					</button>
+					<SyncStatusLabel status={chats.syncStatus} isOnline={isOnline} />
 					<div className="drag flex h-full flex-1 basis-0 items-center justify-end gap-1 pr-2">
 						<button
 							type="button"
@@ -364,6 +395,7 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 						onLoadOlder={loadOlder}
 						working={working}
 						live={chats.turns}
+						onStop={stopTurn}
 						intro={
 							<div className="flex flex-col items-center gap-2 px-8 pt-12 pb-4 text-center">
 								<ChatFace chat={chat} size={60} />

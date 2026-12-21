@@ -6,6 +6,7 @@ import {
 	type ReplyQuote,
 	renderMentions,
 	type SharedFile,
+	type TurnFailure,
 } from "@superset/chats-core";
 import type {
 	ApiDev,
@@ -20,11 +21,12 @@ import {
 	type chatsGroupAgents,
 	chatsMessages,
 	chatsQuestions,
+	chatsTurns,
 	files,
 	tasks,
 	users,
 } from "@superset/db/schema";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNotNull } from "drizzle-orm";
 
 type UserRow = Pick<typeof users.$inferSelect, "id" | "email" | "name">;
 type AgentRow = typeof chatsAgents.$inferSelect;
@@ -125,11 +127,43 @@ export async function sharedFiles(
 	return new Map(found.map((file) => [file.id, file]));
 }
 
+/** The failed turn each note names, by the note's turn id. Only a note (no author) about an ended turn with an error. */
+export async function turnFailures(
+	rows: Pick<MessageRow, "authorId" | "authorAgentId" | "turnId">[],
+): Promise<Map<string, TurnFailure>> {
+	const ids = rows.flatMap((row) =>
+		row.turnId && !row.authorId && !row.authorAgentId ? [row.turnId] : [],
+	);
+	if (ids.length === 0) return new Map();
+	const failed = await db
+		.select({
+			id: chatsTurns.id,
+			agentId: chatsTurns.agentId,
+			error: chatsTurns.error,
+			messageId: chatsTurns.messageId,
+			parentTurnId: chatsTurns.parentTurnId,
+		})
+		.from(chatsTurns)
+		.where(and(inArray(chatsTurns.id, ids), isNotNull(chatsTurns.error)));
+	return new Map(
+		failed.map((turn) => [
+			turn.id,
+			{
+				devId: turn.agentId,
+				turnId: turn.id,
+				error: turn.error ?? "",
+				canRetry: turn.messageId !== null && turn.parentTurnId === null,
+			},
+		]),
+	);
+}
+
 export const toMessage = (
 	message: MessageRow,
 	question?: QuestionRow | null,
 	quote?: ReplyQuote,
 	file?: FileRow,
+	failure?: TurnFailure,
 ): ApiMessage => ({
 	id: message.id,
 	groupId: message.groupId,
@@ -139,6 +173,7 @@ export const toMessage = (
 	taskId: message.taskId,
 	turnId: message.turnId,
 	...(question ? { question: toQuestion(question) } : {}),
+	...(failure ? { failure } : {}),
 	...(message.replyToId ? { replyTo: quote ?? null } : {}),
 	...(file ? { file: toSharedFile(message, file) } : {}),
 	...(message.editedAt ? { editedAt: message.editedAt.toISOString() } : {}),
@@ -238,6 +273,15 @@ export async function messageView(message: MessageRow): Promise<ApiMessage> {
 	const quote = message.replyToId
 		? (await replyQuotes([message.replyToId])).get(message.replyToId)
 		: undefined;
-	const file = (await sharedFiles([message])).get(message.fileId ?? "");
-	return toMessage(message, null, quote, file);
+	const [files, failures] = await Promise.all([
+		sharedFiles([message]),
+		turnFailures([message]),
+	]);
+	return toMessage(
+		message,
+		null,
+		quote,
+		files.get(message.fileId ?? ""),
+		failures.get(message.turnId ?? ""),
+	);
 }

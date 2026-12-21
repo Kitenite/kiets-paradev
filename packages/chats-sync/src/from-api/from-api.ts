@@ -80,6 +80,7 @@ export const toMessage = (m: ApiMessage): Message => ({
 		: {}),
 	...(m.turnId ? { turnId: m.turnId } : {}),
 	...(m.question ? { question: m.question } : {}),
+	...(m.failure ? { failure: m.failure } : {}),
 	...(m.file ? { file: m.file } : {}),
 	...(m.replyTo ? { replyTo: m.replyTo } : {}),
 	...(m.voice ? { voice: m.voice } : {}),

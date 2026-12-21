@@ -27,6 +27,7 @@ import { MessageFile } from "./components/MessageFile";
 import { MessageLink } from "./components/MessageLink";
 import { QuestionCard } from "./components/QuestionCard";
 import { TaskCard } from "./components/TaskCard";
+import { TurnFailureRow } from "./components/TurnFailureRow";
 import { MessageAuthorDevProvider } from "./providers/MessageAuthorDevProvider";
 import { mentionMarkdown } from "./utils/mentionMarkdown";
 
@@ -34,6 +35,8 @@ const MINE =
 	"bg-[color-mix(in_oklab,var(--color-highlight)_22%,var(--color-background))] rounded-br-md";
 const THEIRS = "bg-fill-selected rounded-bl-md";
 const MARKDOWN_COMPONENTS = { a: MessageLink };
+/** A table row or a code fence: a Dev's message with one gets the thread's width. */
+const WIDE_CONTENT = /^\s*(```|\|.*\|\s*$)/m;
 const ACTION =
 	"flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-fill-hover hover:text-foreground";
 
@@ -43,6 +46,8 @@ export interface MessageActions {
 	copy: (message: Message) => void;
 	remove: (message: Message) => void;
 	retry: (message: Message) => void;
+	/** Runs a Dev's failed reply again, from the note about it. */
+	retryTurn: (message: Message) => Promise<unknown>;
 	discard: (message: Message) => void;
 	jumpTo: (messageId: string) => void;
 	answerQuestion: (questionId: string, answer: string, typed: boolean) => void;
@@ -106,6 +111,18 @@ export const MessageItem = memo(function MessageItem({
 	);
 
 	if (message.authorId === null && !message.authorDevId) {
+		if (message.failure) {
+			return (
+				<TurnFailureRow
+					failure={message.failure}
+					devName={
+						state.devs[message.failure.devId]?.name ?? t({ message: "The Dev" })
+					}
+					isGroup={isGroup}
+					onRetry={() => actions.retryTurn(message)}
+				/>
+			);
+		}
 		if (card) {
 			return (
 				<div className="flex justify-center px-4 py-1.5">
@@ -135,6 +152,7 @@ export const MessageItem = memo(function MessageItem({
 	const sentAt = new Date(message.at);
 	const failed = message.upload?.error;
 	const isSending = message.id.startsWith("local-") && !failed;
+	const isWide = Boolean(agent) && WIDE_CONTENT.test(message.text);
 
 	return (
 		<div
@@ -157,7 +175,8 @@ export const MessageItem = memo(function MessageItem({
 			)}
 			<div
 				className={cn(
-					"relative flex max-w-[70%] min-w-0 flex-col",
+					"relative flex min-w-0 flex-col",
+					isWide ? "max-w-[calc(100%-2rem)]" : "max-w-[70%]",
 					mine ? "items-end" : "items-start",
 				)}
 			>

@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Votre compte est désactivé et sera défin
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} n'a pas pu terminer cette réponse."
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} commence maintenant et vous le rappelle à ce moment-là"
 
@@ -3285,6 +3288,10 @@ msgstr "Revue approuvée"
 msgid "Apps"
 msgstr "Applications"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "Apps"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "Demandez ce que font vos agents, ou dites à l'un d'eux quoi faire ensui
 
 msgid "Asked <0>{name}</0>"
 msgstr "A demandé à <0>{name}</0>"
+
+msgid "Asked again"
+msgstr "Redemandé"
 
 msgid "Asked for a code?"
 msgstr "Un code vous est demandé ?"
@@ -4704,6 +4714,9 @@ msgstr "Vérification des pull requests de {what}"
 msgid "Checking the download…"
 msgstr "Vérification du téléchargement…"
 
+msgid "Checking with {asked}…"
+msgstr "Vérifie avec {asked}…"
+
 msgid "Checking with the provider."
 msgstr "Vérification auprès du fournisseur."
 
@@ -5794,6 +5807,10 @@ msgstr "Connexion à {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Connexion au bureau…"
 
+msgid "Connecting…"
+msgstr "Connexion…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "Connexion…"
 
@@ -6888,6 +6905,9 @@ msgstr "Impossible de démarrer l'espace de travail"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Impossible d’arrêter la redirection du port {portNumber}"
 
+msgid "Couldn't stop it"
+msgstr "Impossible de l'arrêter"
+
 msgid "Couldn't stop the background task"
 msgstr "Impossible d'arrêter la tâche en arrière-plan"
 
@@ -6908,6 +6928,9 @@ msgstr "Impossible de synchroniser le nom de l'onglet avec les autres appareils"
 
 msgid "Couldn't take a screenshot"
 msgstr "Impossible de faire la capture d’écran"
+
+msgid "Couldn't try again"
+msgstr "Impossible de réessayer"
 
 msgid "Couldn't try the move again"
 msgstr "Impossible de relancer le déplacement"
@@ -7866,6 +7889,10 @@ msgstr "Destructif"
 msgid "Detached"
 msgstr "Détachée"
 
+msgid "Details"
+msgstr "Détails"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "Détails"
 
@@ -9585,6 +9612,10 @@ msgstr "Le fichier a été supprimé sur le disque. Vous avez encore des modific
 msgid "Files"
 msgstr "Fichiers"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "Fichiers"
+
 msgid "Files & Editor"
 msgstr "Fichiers et éditeur"
 
@@ -9701,6 +9732,9 @@ msgstr "Rechercher dans ce chat"
 
 msgid "Find is not available for this page"
 msgstr "La recherche n’est pas disponible pour cette page"
+
+msgid "find the right tool"
+msgstr "trouver le bon outil"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "Cela prend quelques minutes, et vous pouvez garder T3 Code installé pen
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Cela prend quelques minutes. Sur Conductor Cloud ? Commencez par le <0>guide cloud</0>."
 
+msgid "It took too long and was stopped."
+msgstr "Cela a pris trop de temps et a été arrêté."
+
+msgid "It was busy with other work for too long."
+msgstr "Il était occupé par d'autres tâches depuis trop longtemps."
+
 msgid "It will open once the connection is back."
 msgstr "La page s'ouvrira au retour de la connexion."
 
@@ -11568,6 +11608,9 @@ msgstr "Ses discussions n'ont pas été déplacées et se trouvent toujours dans
 
 msgid "Its comments and history go with it."
 msgstr "Ses commentaires et son historique seront aussi supprimés."
+
+msgid "Its computer didn't start."
+msgstr "Son ordinateur n'a pas démarré."
 
 msgid "Its connected accounts were disconnected."
 msgstr "Ses comptes connectés ont été déconnectés."
@@ -14649,6 +14692,10 @@ msgstr "Quota officiel · actualisé toutes les 5 min"
 msgid "offline"
 msgstr "hors ligne"
 
+msgid "Offline"
+msgstr "Hors ligne"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "Hors ligne"
 
@@ -18632,6 +18679,9 @@ msgstr "Exécutez plus de 10 agents de programmation en parallèle sur votre mac
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Exécutez plus de 10 agents de code en parallèle sur votre machine."
 
+msgid "run a command"
+msgstr "exécuter une commande"
+
 msgid "Run again"
 msgstr "Relancer"
 
@@ -19034,6 +19084,9 @@ msgstr "Défiler vers le bas"
 
 msgid "SDK & public API"
 msgstr "SDK et API publique"
+
+msgid "search"
+msgstr "rechercher"
 
 msgid "Search"
 msgstr "Rechercher"
@@ -20424,6 +20477,10 @@ msgstr "Taille"
 msgid "Skeleton"
 msgstr "Squelette"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "Croquis"
+
 msgid "Skill"
 msgstr "Compétence"
 
@@ -20598,6 +20655,9 @@ msgstr "Une erreur est survenue"
 
 msgid "Something went wrong during the move."
 msgstr "Une erreur s’est produite pendant le déplacement."
+
+msgid "Something went wrong on its side."
+msgstr "Un problème est survenu de son côté."
 
 msgid "Something went wrong."
 msgstr "Une erreur est survenue."
@@ -21047,6 +21107,10 @@ msgstr "Toujours en cours — les gros dépôts peuvent prendre quelques minutes
 msgid "Stop"
 msgstr "Arrêter"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "Arrêter"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "Arrêter {0}"
@@ -21117,6 +21181,9 @@ msgstr "Arrêt du suivi de page"
 
 msgid "Stopping the agent in {what}"
 msgstr "Arrêt de l’agent dans {what}"
+
+msgid "Stopping…"
+msgstr "Arrêt…"
 
 msgid "Stops the agent and sends this now"
 msgstr "Arrête l'agent et envoie ceci maintenant"
@@ -21615,6 +21682,10 @@ msgstr "Dix flux de travail parallèles, chacun produisant du travail fusionné"
 msgid "terminal"
 msgstr "terminal"
 
+msgid "Terminal"
+msgstr "Terminal"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -22885,6 +22956,9 @@ msgstr "Effort de raisonnement approfondi"
 msgid "Thought for a few seconds"
 msgstr "A réfléchi quelques secondes"
 
+msgid "Thought for a moment"
+msgstr "A réfléchi un instant"
+
 msgid "Thread not found"
 msgstr "Fil introuvable"
 
@@ -23237,6 +23311,9 @@ msgstr "Essayer"
 msgid "Try saying"
 msgstr "Essayez de dire"
 
+msgid "Trying again…"
+msgstr "Nouvel essai…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "Activer {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Activez Design et cliquez sur la partie de la page à modifier."
+
+msgid "Turn on Sentry"
+msgstr "Activer Sentry"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Transformez les conversations Slack en tâches, exécutez des agents depuis votre espace de travail et tenez vos coéquipiers informés là où le travail commence."
@@ -23762,6 +23842,10 @@ msgstr "Mise à jour de l'espace de travail"
 msgid "Updating…"
 msgstr "Mise à jour…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "Mise à jour…"
+
 msgid "Upgrade"
 msgstr "Passer à ce forfait"
 
@@ -23982,6 +24066,9 @@ msgstr "Utilise votre forfait ChatGPT. Vous approuvez un code court."
 
 msgid "Uses your plan's limits."
 msgstr "Utilise les limites de votre forfait."
+
+msgid "Using {app}…"
+msgstr "Utilise {app}…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId ne correspond pas au projet de l'espace de travail"
@@ -24206,6 +24293,9 @@ msgstr "En attente des données d’activité"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Attente de l'agent"
+
+msgid "Waiting for an answer…"
+msgstr "En attente d'une réponse…"
 
 msgid "Waiting for approval…"
 msgstr "En attente d'approbation…"
@@ -24857,6 +24947,9 @@ msgstr "Écrivez une fois. Fonctionne dans chaque agent."
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Écriture de"
+
+msgid "Writing a reply…"
+msgstr "Rédige une réponse…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "Écrire du code n'est plus là où passent les heures d'ingénierie. Le lire, si. Les équipes qui ont adopté les agents en parallèle en 2025 ont heurté le mur les premières : dix agents produisent avant midi plus de diffs qu'une équipe ne peut honnêtement en relire d'ici vendredi."

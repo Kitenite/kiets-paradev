@@ -8,8 +8,8 @@ import {
 } from "@superset/ui/collapsible";
 import { cn } from "@superset/ui/utils";
 import { useMemo, useState } from "react";
+import { thoughtSummary } from "renderer/routes/_authenticated/_dashboard/utils/thoughtSummary";
 import { MarkdownView } from "../../../MarkdownView";
-import { thoughtSummary } from "./utils/thoughtSummary";
 
 const THINKING_SWEEP_SECONDS = 1.6;
 

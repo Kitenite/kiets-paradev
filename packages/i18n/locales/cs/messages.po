@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Váš účet je deaktivovaný a za # den bu
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} nedokázal dokončit tuto odpověď."
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} začne hned a pak vám to připomene"
 
@@ -3285,6 +3288,10 @@ msgstr "Schválená revize"
 msgid "Apps"
 msgstr "Aplikace"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "Aplikace"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "Zeptej se, co dělají tvoji agenti, nebo jednomu řekni, co má dělat 
 
 msgid "Asked <0>{name}</0>"
 msgstr "Dotaz na <0>{name}</0> odeslán"
+
+msgid "Asked again"
+msgstr "Znovu požádáno"
 
 msgid "Asked for a code?"
 msgstr "Požaduje se kód?"
@@ -4704,6 +4714,9 @@ msgstr "Kontroluji pull requesty v {what}"
 msgid "Checking the download…"
 msgstr "Kontroluji stažený soubor…"
 
+msgid "Checking with {asked}…"
+msgstr "Ověřuje u {asked}…"
+
 msgid "Checking with the provider."
 msgstr "Ověřování u poskytovatele."
 
@@ -5797,6 +5810,10 @@ msgstr "Připojování k ploše…"
 msgid "Connecting…"
 msgstr "Připojuji…"
 
+msgctxt "chat sync status"
+msgid "Connecting…"
+msgstr "Připojování…"
+
 msgid "Connection"
 msgstr "Připojení"
 
@@ -6888,6 +6905,9 @@ msgstr "Pracovní prostor se nepodařilo spustit"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Přesměrování portu {portNumber} se nepodařilo zastavit"
 
+msgid "Couldn't stop it"
+msgstr "Nepodařilo se zastavit"
+
 msgid "Couldn't stop the background task"
 msgstr "Úlohu na pozadí se nepodařilo zastavit"
 
@@ -6908,6 +6928,9 @@ msgstr "Název karty se nepodařilo synchronizovat s ostatními zařízeními"
 
 msgid "Couldn't take a screenshot"
 msgstr "Snímek obrazovky se nepodařilo pořídit"
+
+msgid "Couldn't try again"
+msgstr "Nepodařilo se zkusit znovu"
 
 msgid "Couldn't try the move again"
 msgstr "Přesun se nepodařilo zkusit znovu"
@@ -7866,6 +7889,10 @@ msgstr "Destructive"
 msgid "Detached"
 msgstr "Odpojeno"
 
+msgid "Details"
+msgstr "Podrobnosti"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "Podrobnosti"
 
@@ -9585,6 +9612,10 @@ msgstr "Soubor byl na disku smazán. Pořád máte neuložené změny."
 msgid "Files"
 msgstr "Soubory"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "Soubory"
+
 msgid "Files & Editor"
 msgstr "Soubory a editor"
 
@@ -9701,6 +9732,9 @@ msgstr "Najít v tomto chatu"
 
 msgid "Find is not available for this page"
 msgstr "Hledání není pro tuto stránku k dispozici"
+
+msgid "find the right tool"
+msgstr "najít správný nástroj"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "Zabere to pár minut a T3 Code si můžete nechat nainstalovaný, dokud 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Zabere to pár minut. Používáte Conductor Cloud? Začněte <0>průvodcem pro cloud</0>."
 
+msgid "It took too long and was stopped."
+msgstr "Trvalo to příliš dlouho a bylo to zastaveno."
+
+msgid "It was busy with other work for too long."
+msgstr "Bylo příliš dlouho zaneprázdněno jinou prací."
+
 msgid "It will open once the connection is back."
 msgstr "Otevře se, jakmile se připojení vrátí."
 
@@ -11568,6 +11608,9 @@ msgstr "Jeho chaty se nepřesunuly a zůstávají v původním pracovním prosto
 
 msgid "Its comments and history go with it."
 msgstr "Smažou se i jeho komentáře a historie."
+
+msgid "Its computer didn't start."
+msgstr "Jeho počítač se nespustil."
 
 msgid "Its connected accounts were disconnected."
 msgstr "Připojené účty byly odpojeny."
@@ -14649,6 +14692,10 @@ msgstr "Oficiální kvóta · obnovuje se každých 5 min"
 msgid "offline"
 msgstr "offline"
 
+msgid "Offline"
+msgstr "Offline"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "Offline"
 
@@ -18632,6 +18679,9 @@ msgstr "Spouštějte na svém počítači více než 10 programovacích agentů 
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Spusťte na svém stroji 10+ paralelních programovacích agentů."
 
+msgid "run a command"
+msgstr "spustit příkaz"
+
 msgid "Run again"
 msgstr "Spustit znovu"
 
@@ -19034,6 +19084,9 @@ msgstr "Přejít dolů"
 
 msgid "SDK & public API"
 msgstr "SDK a veřejné API"
+
+msgid "search"
+msgstr "hledat"
 
 msgid "Search"
 msgstr "Hledat"
@@ -20424,6 +20477,10 @@ msgstr "Velikost"
 msgid "Skeleton"
 msgstr "Skeleton"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "Náčrt"
+
 msgid "Skill"
 msgstr "Skill"
 
@@ -20598,6 +20655,9 @@ msgstr "Něco se pokazilo"
 
 msgid "Something went wrong during the move."
 msgstr "Při přesunu se něco pokazilo."
+
+msgid "Something went wrong on its side."
+msgstr "Na jeho straně se něco pokazilo."
 
 msgid "Something went wrong."
 msgstr "Něco se pokazilo."
@@ -21047,6 +21107,10 @@ msgstr "Stále pracuji — u velkých repozitářů to může trvat pár minut. 
 msgid "Stop"
 msgstr "Zastavit"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "Zastavit"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "Zastavit {0}"
@@ -21117,6 +21181,9 @@ msgstr "Zastavuji sledování stránky"
 
 msgid "Stopping the agent in {what}"
 msgstr "Zastavuje se agent v {what}"
+
+msgid "Stopping…"
+msgstr "Zastavování…"
 
 msgid "Stops the agent and sends this now"
 msgstr "Zastaví agenta a odešle toto hned"
@@ -21615,6 +21682,10 @@ msgstr "Deset souběžných pracovních toků, z nichž každý dodává slouče
 msgid "terminal"
 msgstr "terminál"
 
+msgid "Terminal"
+msgstr "Terminál"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "Terminál"
 
@@ -22885,6 +22956,9 @@ msgstr "Důkladné uvažování"
 msgid "Thought for a few seconds"
 msgstr "Přemýšlel pár sekund"
 
+msgid "Thought for a moment"
+msgstr "Chvíli přemýšlel"
+
 msgid "Thread not found"
 msgstr "Vlákno nenalezeno"
 
@@ -23237,6 +23311,9 @@ msgstr "Vyzkoušet"
 msgid "Try saying"
 msgstr "Zkuste říct"
 
+msgid "Trying again…"
+msgstr "Zkouší se znovu…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "Zapnout {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zapněte Design a klikněte na část stránky, kterou chcete změnit."
+
+msgid "Turn on Sentry"
+msgstr "Zapnout Sentry"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Proměňte konverzace ve Slacku v úkoly, spouštějte agenty ze svého pracovního prostoru a držte kolegy v obraze tam, kde práce začíná."
@@ -23762,6 +23842,10 @@ msgstr "Aktualizuji pracovní prostor"
 msgid "Updating…"
 msgstr "Aktualizuji…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "Aktualizace…"
+
 msgid "Upgrade"
 msgstr "Přejít výš"
 
@@ -23982,6 +24066,9 @@ msgstr "Použije váš tarif ChatGPT. Schválíte krátký kód."
 
 msgid "Uses your plan's limits."
 msgstr "Využívá limity vašeho tarifu."
+
+msgid "Using {app}…"
+msgstr "Používá {app}…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId neodpovídá projektu pracovního prostoru"
@@ -24206,6 +24293,9 @@ msgstr "Čeká se na data o aktivitě"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Čekám na agenta"
+
+msgid "Waiting for an answer…"
+msgstr "Čeká na odpověď…"
 
 msgid "Waiting for approval…"
 msgstr "Čeká se na schválení…"
@@ -24857,6 +24947,9 @@ msgstr "Napište jednou. Běží v každém agentovi."
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Zápis"
+
+msgid "Writing a reply…"
+msgstr "Píše odpověď…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "Psaní kódu už není to, kam jdou hodiny inženýrů. Jde do jeho čtení. Týmy, které v roce 2025 nasadily paralelní agenty, narazily první: deset agentů vyprodukuje do oběda víc diffů, než tým poctivě zreviduje do pátku."

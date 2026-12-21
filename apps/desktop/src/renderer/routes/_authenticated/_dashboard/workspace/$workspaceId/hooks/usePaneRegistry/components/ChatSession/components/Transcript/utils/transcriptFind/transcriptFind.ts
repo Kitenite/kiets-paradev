@@ -5,8 +5,8 @@ import {
 	userMessageText,
 } from "@superset/chat/core";
 import { type Item, isKnownItem, type ToolCall } from "@superset/chat/protocol";
+import { thoughtSummary } from "renderer/routes/_authenticated/_dashboard/utils/thoughtSummary";
 import { parseAttachmentTags } from "../../../../utils/attachmentTags";
-import { thoughtSummary } from "../../components/ReasoningRow/utils/thoughtSummary";
 import { textMatches } from "../textMatches";
 import { toolTitleText } from "../toolTitle";
 import type { TranscriptRow } from "../transcriptRows";

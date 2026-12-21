@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {アカウントは無効化されており�
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} はこの返信を完了できませんでした。"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} は今すぐ開始し、その時刻にリマインドします"
 
@@ -3285,6 +3288,10 @@ msgstr "承認済みレビュー"
 msgid "Apps"
 msgstr "アプリ"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "アプリ"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "エージェントの様子を聞いたり、次にやることを指示
 
 msgid "Asked <0>{name}</0>"
 msgstr "<0>{name}</0> に質問しました"
+
+msgid "Asked again"
+msgstr "もう一度依頼しました"
 
 msgid "Asked for a code?"
 msgstr "コードを求められましたか？"
@@ -4704,6 +4714,9 @@ msgstr "{what} のプルリクエストを確認中"
 msgid "Checking the download…"
 msgstr "ダウンロードを確認中…"
 
+msgid "Checking with {asked}…"
+msgstr "{asked} に確認中…"
+
 msgid "Checking with the provider."
 msgstr "プロバイダーで確認しています。"
 
@@ -5794,6 +5807,10 @@ msgstr "{deviceName} に接続中…"
 msgid "Connecting to the desktop…"
 msgstr "デスクトップに接続しています…"
 
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "接続中…"
 
@@ -6888,6 +6905,9 @@ msgstr "ワークスペースを開始できませんでした"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "ポート {portNumber} の転送を停止できませんでした"
 
+msgid "Couldn't stop it"
+msgstr "停止できませんでした"
+
 msgid "Couldn't stop the background task"
 msgstr "バックグラウンドタスクを停止できませんでした"
 
@@ -6908,6 +6928,9 @@ msgstr "タブ名を他のデバイスに同期できませんでした"
 
 msgid "Couldn't take a screenshot"
 msgstr "スクリーンショットを撮れませんでした"
+
+msgid "Couldn't try again"
+msgstr "再試行できませんでした"
 
 msgid "Couldn't try the move again"
 msgstr "移動を再試行できませんでした"
@@ -7866,6 +7889,10 @@ msgstr "Destructive"
 msgid "Detached"
 msgstr "切断中"
 
+msgid "Details"
+msgstr "詳細"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "詳細"
 
@@ -9585,6 +9612,10 @@ msgstr "ファイルはディスク上で削除されました。未保存の変
 msgid "Files"
 msgstr "ファイル"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "ファイル"
+
 msgid "Files & Editor"
 msgstr "ファイルとエディター"
 
@@ -9701,6 +9732,9 @@ msgstr "このチャット内を検索"
 
 msgid "Find is not available for this page"
 msgstr "このページでは検索を使用できません"
+
+msgid "find the right tool"
+msgstr "適切なツールを探す"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "数分で完了します。試している間、T3 Code はインスト�
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "数分で完了します。Conductor Cloud をお使いの場合は、まず<0>クラウドガイド</0>をご覧ください。"
 
+msgid "It took too long and was stopped."
+msgstr "時間がかかりすぎたため停止しました。"
+
+msgid "It was busy with other work for too long."
+msgstr "ほかの作業で長く手が離せませんでした。"
+
 msgid "It will open once the connection is back."
 msgstr "接続が戻ると開きます。"
 
@@ -11568,6 +11608,9 @@ msgstr "チャットは移動されず、元のワークスペースに残って
 
 msgid "Its comments and history go with it."
 msgstr "コメントと履歴も削除されます。"
+
+msgid "Its computer didn't start."
+msgstr "コンピューターが起動しませんでした。"
 
 msgid "Its connected accounts were disconnected."
 msgstr "接続済みのアカウントは切断されました。"
@@ -14649,6 +14692,10 @@ msgstr "公式クォータ · 5分ごとに更新"
 msgid "offline"
 msgstr "オフライン"
 
+msgid "Offline"
+msgstr "オフライン"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "オフライン"
 
@@ -18632,6 +18679,9 @@ msgstr "端末上で10以上のコーディングエージェントを並列実�
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "手元のマシンで10以上のコーディングエージェントを並列実行できます。"
 
+msgid "run a command"
+msgstr "コマンドを実行"
+
 msgid "Run again"
 msgstr "再実行"
 
@@ -19034,6 +19084,9 @@ msgstr "一番下までスクロール"
 
 msgid "SDK & public API"
 msgstr "SDKと公開API"
+
+msgid "search"
+msgstr "検索"
 
 msgid "Search"
 msgstr "検索"
@@ -20424,6 +20477,10 @@ msgstr "サイズ"
 msgid "Skeleton"
 msgstr "Skeleton"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "スケッチ"
+
 msgid "Skill"
 msgstr "スキル"
 
@@ -20598,6 +20655,9 @@ msgstr "問題が発生しました"
 
 msgid "Something went wrong during the move."
 msgstr "移動中に問題が発生しました。"
+
+msgid "Something went wrong on its side."
+msgstr "相手側で問題が発生しました。"
 
 msgid "Something went wrong."
 msgstr "問題が発生しました。"
@@ -21047,6 +21107,10 @@ msgstr "処理を続けています — 大きなリポジトリでは数分か�
 msgid "Stop"
 msgstr "停止"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "停止"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "{0}を停止"
@@ -21117,6 +21181,9 @@ msgstr "ページの監視を停止中"
 
 msgid "Stopping the agent in {what}"
 msgstr "{what} のエージェントを停止中"
+
+msgid "Stopping…"
+msgstr "停止中…"
 
 msgid "Stops the agent and sends this now"
 msgstr "エージェントを停止して、これを今すぐ送信します"
@@ -21615,6 +21682,10 @@ msgstr "10本の並列作業がそれぞれ成果をマージします"
 msgid "terminal"
 msgstr "ターミナル"
 
+msgid "Terminal"
+msgstr "ターミナル"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "ターミナル"
 
@@ -22885,6 +22956,9 @@ msgstr "徹底的な推論"
 msgid "Thought for a few seconds"
 msgstr "数秒間思考しました"
 
+msgid "Thought for a moment"
+msgstr "少し考えました"
+
 msgid "Thread not found"
 msgstr "スレッドが見つかりません"
 
@@ -23237,6 +23311,9 @@ msgstr "試す"
 msgid "Try saying"
 msgstr "こう話しかけてみましょう"
 
+msgid "Trying again…"
+msgstr "再試行中…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "{displayName} をオンにする"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "デザインをオンにして、変更したいページの部分をクリックします。"
+
+msgid "Turn on Sentry"
+msgstr "Sentry をオンにする"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slackの会話をタスクに変え、ワークスペースからエージェントを実行し、仕事が始まる場所でチームと共有できます。"
@@ -23762,6 +23842,10 @@ msgstr "ワークスペースを更新中"
 msgid "Updating…"
 msgstr "更新中…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "更新中…"
+
 msgid "Upgrade"
 msgstr "アップグレード"
 
@@ -23982,6 +24066,9 @@ msgstr "ChatGPT のプランを使用します。短いコードを承認しま�
 
 msgid "Uses your plan's limits."
 msgstr "プランの上限を使用します。"
+
+msgid "Using {app}…"
+msgstr "{app} を使用中…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectIdがワークスペースのプロジェクトと一致しません"
@@ -24206,6 +24293,9 @@ msgstr "アクティビティデータを待機中"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "エージェントを待っています"
+
+msgid "Waiting for an answer…"
+msgstr "回答を待っています…"
 
 msgid "Waiting for approval…"
 msgstr "承認を待っています…"
@@ -24857,6 +24947,9 @@ msgstr "一度書けば、すべてのエージェントで動きます。"
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "書き込み中"
+
+msgid "Writing a reply…"
+msgstr "返信を書いています…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "エンジニアの時間はもうコードを書くことには費やされません。読むことに費やされます。2025年に並列エージェントを導入したチームが最初に壁にぶつかりました。10体のエージェントは、昼までに、チームが金曜までに正直にレビューしきれない量の差分を生み出します。"
