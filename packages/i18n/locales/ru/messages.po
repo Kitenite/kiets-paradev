@@ -823,6 +823,15 @@ msgstr "{agentLabel} не позволяет отправлять сообщен
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "Чтобы запускать {agentLabel} в облаке, нужен аккаунт."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} теперь может использовать {displayName}."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} ждёт, пока {waitingFor} настроит {displayName}."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} продолжил с того места, где остановился."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Сеансы {agents} возобновятся, когда вы откроете их рабочее пространство."
 
@@ -1078,6 +1087,12 @@ msgstr "{displayName} подключён"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} готов"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} настроен, но {agentName} пока не может его использовать. Включите его для {agentName}."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} настроен. Продолжай с того места, где остановился."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} выключен. Включите его, чтобы агент мог им пользоваться."
@@ -5618,6 +5633,9 @@ msgstr "Подключить {account}"
 
 msgid "Connect {displayName}"
 msgstr "Подключить {displayName}"
+
+msgid "Connect {label}"
+msgstr "Подключить {label}"
 
 msgid "Connect {name}"
 msgstr "Подключить {name}"
@@ -11584,6 +11602,9 @@ msgstr "Его заметки пока нельзя прочитать здес�
 msgid "Its own branch and copy of the files"
 msgstr "Собственная ветка и собственная копия файлов"
 
+msgid "its owner"
+msgstr "владелец"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "Его плагины появятся после завершения синхронизации."
 
@@ -17463,6 +17484,9 @@ msgstr "Переподключить {account}"
 msgid "Reconnect {displayName}"
 msgstr "Переподключить {displayName}"
 
+msgid "Reconnect {label}"
+msgstr "Переподключить {label}"
+
 msgid "Reconnect {name}"
 msgstr "Переподключить {name}"
 
@@ -23261,8 +23285,14 @@ msgstr "Включите «Разрешить удалённый доступ к
 msgid "Turn on {displayName}"
 msgstr "Включить {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "Включить {displayName} для {agentName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Включите «Дизайн» и нажмите на ту часть страницы, которую хотите изменить."
+
+msgid "Turn on for {agentName}"
+msgstr "Включить для {agentName}"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Превращайте обсуждения в Slack в задачи, запускайте агентов из рабочей области и держите команду в курсе там, где начинается работа."
@@ -23278,6 +23308,9 @@ msgstr "Включение"
 
 msgid "Turning on {displayName}"
 msgstr "Включение {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "Включаем {displayName} для {agentName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24196,6 +24229,9 @@ msgstr "Ожидание {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Ожидание {name}…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Ждём {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Ожидание свободного места…"

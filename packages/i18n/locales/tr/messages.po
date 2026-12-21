@@ -823,6 +823,15 @@ msgstr "{agentLabel}, alt ajanlarına mesaj göndermenize izin vermiyor."
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} bulutta çalışabilmek için bir hesaba ihtiyaç duyar."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} artık {displayName} kullanabilir."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} için önce {waitingFor} kişisinin {displayName} kurulumunu yapması gerekiyor."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} kaldığı yerden devam etti."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "{agents} oturumları, çalışma alanlarını açtığınızda devam eder."
 
@@ -1078,6 +1087,12 @@ msgstr "{displayName} bağlandı"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} hazır"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} kuruldu, ancak {agentName} henüz kullanamıyor. {agentName} için açın."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} kuruldu. Kaldığın yerden devam et."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} kapalı. Ajanın kullanabilmesi için açın."
@@ -5618,6 +5633,9 @@ msgstr "{account} bağla"
 
 msgid "Connect {displayName}"
 msgstr "{displayName} bağla"
+
+msgid "Connect {label}"
+msgstr "{label} bağla"
 
 msgid "Connect {name}"
 msgstr "{name} bağla"
@@ -11584,6 +11602,9 @@ msgstr "Notları burada henüz okunamıyor."
 msgid "Its own branch and copy of the files"
 msgstr "Kendi dalı ve dosyaların kendi kopyası"
 
+msgid "its owner"
+msgstr "sahibi"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "Eklentileri eşitleme bitince görünür."
 
@@ -17463,6 +17484,9 @@ msgstr "{account} yeniden bağla"
 msgid "Reconnect {displayName}"
 msgstr "{displayName} yeniden bağla"
 
+msgid "Reconnect {label}"
+msgstr "{label} yeniden bağla"
+
 msgid "Reconnect {name}"
 msgstr "{name} hesabını yeniden bağla"
 
@@ -23261,8 +23285,14 @@ msgstr "“Bu cihaza röle üzerinden uzaktan erişime izin ver” seçeneğini 
 msgid "Turn on {displayName}"
 msgstr "{displayName} aç"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "{agentName} için {displayName} aç"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Tasarım'ı açın ve sayfada değiştirmek istediğiniz bölüme tıklayın."
+
+msgid "Turn on for {agentName}"
+msgstr "{agentName} için aç"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack konuşmalarını göreve dönüştürün, çalışma alanınızdan ajan çalıştırın ve takım arkadaşlarınızı işin başladığı yerde haberdar edin."
@@ -23278,6 +23308,9 @@ msgstr "Açılıyor"
 
 msgid "Turning on {displayName}"
 msgstr "{displayName} açılıyor"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "{agentName} için {displayName} açılıyor"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24196,6 +24229,9 @@ msgstr "{account} bekleniyor"
 
 msgid "Waiting for {name}…"
 msgstr "{name} bekleniyor…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "{waitingFor} bekleniyor"
 
 msgid "Waiting for a free slot…"
 msgstr "Boş yer bekleniyor…"

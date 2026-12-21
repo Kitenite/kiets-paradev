@@ -6,6 +6,7 @@ interface ActionLabelProps {
 	request: PluginConnectRequest;
 	displayName: string;
 	account: string;
+	agentName?: string;
 	step: PluginConnectStep;
 }
 
@@ -13,8 +14,12 @@ export function ActionLabel({
 	request,
 	displayName,
 	account,
+	agentName,
 	step,
 }: ActionLabelProps) {
+	if (step === "turn_on_agent" && agentName) {
+		return <Trans>Turn on for {agentName}</Trans>;
+	}
 	if (step === "turn_on") return <Trans>Turn on {displayName}</Trans>;
 	if (step === "install") {
 		return request.connector ? (

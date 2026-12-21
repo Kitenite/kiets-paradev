@@ -5,6 +5,8 @@ import {
 	type LiveTurn,
 	type LiveTurns,
 } from "@superset/chats-sync";
+import { devConnectCall } from "../../utils/devConnectCall";
+import { DevConnectCard } from "../DevConnectCard";
 import { AskToolItem } from "./components/AskToolItem";
 import { CompactionItem } from "./components/CompactionItem";
 import { SubagentToolItem } from "./components/SubagentToolItem";
@@ -59,6 +61,18 @@ export function TurnBlocks({ state, live, turn }: TurnBlocksProps) {
 							parent={turn}
 							tool={block}
 							devId={asked}
+						/>
+					);
+				}
+				const connect = devConnectCall(block, state.devs[turn.devId]?.plugins);
+				if (connect) {
+					return (
+						<DevConnectCard
+							key={block.id}
+							state={state}
+							devId={turn.devId}
+							call={connect}
+							fallback={<ToolCallItem tool={block} />}
 						/>
 					);
 				}

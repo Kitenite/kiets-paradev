@@ -1,6 +1,4 @@
-import { msg } from "@lingui/core/macro";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { i18n } from "@superset/i18n";
 import {
 	expectReachableByTab,
 	expectSoundLayout,
@@ -45,7 +43,7 @@ const card = (canvasElement: HTMLElement) =>
 export const NotConnected: Story = {
 	play: async ({ args, canvasElement }) => {
 		const connect = within(canvasElement).getByRole("button", {
-			name: i18n._(msg({ message: "Connect Linear" })),
+			name: "Connect Linear",
 		});
 		await expectReachableByTab(connect, 2);
 		await userEvent.keyboard("{Enter}");
@@ -58,7 +56,7 @@ export const NotInstalled: Story = {
 	play: async ({ args, canvasElement }) => {
 		await userEvent.click(
 			within(canvasElement).getByRole("button", {
-				name: i18n._(msg({ message: "Install and connect" })),
+				name: "Install and connect",
 			}),
 		);
 		await expect(args.onConnect).toHaveBeenCalledOnce();
@@ -71,12 +69,12 @@ export const Installing: Story = {
 		const view = within(canvasElement);
 		await expect(
 			view.getByRole("button", {
-				name: i18n._(msg({ message: "Installing" })),
+				name: "Installing",
 			}),
 		).toBeDisabled();
 		await expect(
 			view.queryByRole("button", {
-				name: i18n._(msg({ message: "Open again" })),
+				name: "Open again",
 			}),
 		).toBeNull();
 	},
@@ -87,7 +85,7 @@ export const TurnedOff: Story = {
 	play: async ({ canvasElement }) => {
 		await expect(
 			within(canvasElement).getByRole("button", {
-				name: i18n._(msg({ message: "Turn on Sentry" })),
+				name: "Turn on Sentry",
 			}),
 		).toBeVisible();
 	},
@@ -106,7 +104,7 @@ export const Waiting: Story = {
 	play: async ({ args, canvasElement }) => {
 		await userEvent.click(
 			within(canvasElement).getByRole("button", {
-				name: i18n._(msg({ message: "Open again" })),
+				name: "Open again",
 			}),
 		);
 		await expect(args.onConnect).toHaveBeenCalledOnce();
@@ -118,7 +116,7 @@ export const Connected: Story = {
 	play: async ({ args, canvasElement }) => {
 		await userEvent.click(
 			within(canvasElement).getByRole("button", {
-				name: i18n._(msg({ message: "Continue" })),
+				name: "Continue",
 			}),
 		);
 		await expect(args.onContinue).toHaveBeenCalledOnce();
@@ -154,4 +152,56 @@ export const Narrow: Story = {
 			card(canvasElement),
 			canvasElement.querySelector("[data-testid=pane]"),
 		),
+};
+
+/** A Dev chat: set up, but not switched on for the Dev that asked. */
+export const DevTurnOnForDev: Story = {
+	args: {
+		request: NOT_CONNECTED,
+		agentName: "Scout",
+		step: "turn_on_agent",
+	},
+	play: async ({ args, canvasElement }) => {
+		await userEvent.click(
+			within(canvasElement).getByRole("button", {
+				name: "Turn on for Scout",
+			}),
+		);
+		await expect(args.onConnect).toHaveBeenCalledOnce();
+	},
+};
+
+export const DevTurningOnForDev: Story = {
+	args: {
+		request: NOT_CONNECTED,
+		agentName: "Scout",
+		step: "turn_on_agent",
+		phase: "waiting",
+	},
+	play: async ({ canvasElement }) => {
+		await expect(
+			within(canvasElement).getByRole("button", {
+				name: "Turning on",
+			}),
+		).toBeDisabled();
+	},
+};
+
+/** A Dev chat, seen by someone who is not the Dev's owner: no actions. */
+export const DevWaitingForOwner: Story = {
+	args: {
+		request: EXPIRED_ACCOUNTS,
+		displayName: "Gmail",
+		agentName: "Scout",
+		waitingFor: "Priya",
+	},
+	play: async ({ canvasElement }) => {
+		const view = within(canvasElement);
+		await expect(view.queryByRole("button")).toBeNull();
+		await expect(view.queryByText("maya@acme.dev")).toBeNull();
+	},
+};
+
+export const DevConnected: Story = {
+	args: { agentName: "Scout", phase: "connected", canContinue: true },
 };

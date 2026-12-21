@@ -4,14 +4,49 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { DevPluginsDialogView } from "./DevPluginsDialogView";
 
 const INSTALLED = [
-	{ name: "autumn", displayName: "Autumn", accounts: ["Paradev"] },
-	{ name: "circleback", displayName: "Circleback", accounts: [] },
-	{ name: "exa", displayName: "Exa", accounts: [] },
-	{ name: "github", displayName: "GitHub", accounts: ["priya-nair"] },
-	{ name: "linear", displayName: "Linear", accounts: ["priya@paradev.com"] },
-	{ name: "notion", displayName: "Notion", accounts: ["priya@paradev.com"] },
-	{ name: "sentry", displayName: "Sentry", accounts: ["paradev"] },
-	{ name: "slack", displayName: "Slack", accounts: ["Paradev"] },
+	{
+		name: "autumn",
+		displayName: "Autumn",
+		accounts: ["Paradev"],
+		connection: null,
+	},
+	{
+		name: "circleback",
+		displayName: "Circleback",
+		accounts: [],
+		connection: "not_connected" as const,
+	},
+	{ name: "exa", displayName: "Exa", accounts: [], connection: null },
+	{
+		name: "github",
+		displayName: "GitHub",
+		accounts: ["priya-nair"],
+		connection: "connected" as const,
+	},
+	{
+		name: "linear",
+		displayName: "Linear",
+		accounts: ["priya@paradev.com"],
+		connection: "reconnect" as const,
+	},
+	{
+		name: "notion",
+		displayName: "Notion",
+		accounts: ["priya@paradev.com"],
+		connection: "connected" as const,
+	},
+	{
+		name: "sentry",
+		displayName: "Sentry",
+		accounts: ["paradev"],
+		connection: "connected" as const,
+	},
+	{
+		name: "slack",
+		displayName: "Slack",
+		accounts: ["Paradev"],
+		connection: "connected" as const,
+	},
 ];
 
 const ALL_NAMES = INSTALLED.map((plugin) => plugin.name);
@@ -43,6 +78,7 @@ const meta = {
 		installed: INSTALLED,
 		hasLoadError: false,
 		onRetryLoad: fn(),
+		onConnect: fn(),
 		onGetMorePlugins: fn(),
 		onOpenChange: fn(),
 		onSave: fn(async () => true),
@@ -108,4 +144,18 @@ export const Loading: Story = {
 
 export const LoadFailed: Story = {
 	args: { installed: undefined, hasLoadError: true },
+};
+
+/** A plugin that is on but cannot reach its account says so, with a way to fix it. */
+export const ConnectFromRow: Story = {
+	play: async ({ args }) => {
+		const dialog = within(await within(document.body).findByRole("dialog"));
+		await userEvent.click(
+			dialog.getByRole("button", { name: "Reconnect Linear" }),
+		);
+		await expect(args.onConnect).toHaveBeenCalledWith("linear");
+		await expect(
+			dialog.queryByRole("button", { name: "Connect GitHub" }),
+		).toBeNull();
+	},
 };

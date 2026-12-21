@@ -1,0 +1,1 @@
+export { TranscriptConnectCard } from "./TranscriptConnectCard";

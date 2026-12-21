@@ -817,6 +817,15 @@ msgstr "{agentLabel} не дозволяє надсилати повідомле
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "Щоб запускати {agentLabel} у хмарі, потрібен обліковий запис."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} тепер може використовувати {displayName}."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} чекає, поки {waitingFor} налаштує {displayName}."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} продовжив з того місця, де зупинився."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Сеанси {agents} відновляться, коли ви відкриєте їхній робочий простір."
 
@@ -1072,6 +1081,12 @@ msgstr "{displayName} підключено"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} готовий"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} налаштовано, але {agentName} ще не може ним користуватися. Увімкніть його для {agentName}."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} налаштовано. Продовжуй з того місця, де зупинився."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} вимкнено. Увімкніть його, щоб агент міг ним користуватися."
@@ -5612,6 +5627,9 @@ msgstr "Підключити {account}"
 
 msgid "Connect {displayName}"
 msgstr "Підключити {displayName}"
+
+msgid "Connect {label}"
+msgstr "Підключити {label}"
 
 msgid "Connect {name}"
 msgstr "Підключити {name}"
@@ -11578,6 +11596,9 @@ msgstr "Його нотатки поки що не можна прочитати
 msgid "Its own branch and copy of the files"
 msgstr "Власна гілка й власна копія файлів"
 
+msgid "its owner"
+msgstr "власник"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "Його плагіни з'являться, коли синхронізація завершиться."
 
@@ -17457,6 +17478,9 @@ msgstr "Перепідключити {account}"
 msgid "Reconnect {displayName}"
 msgstr "Перепідключити {displayName}"
 
+msgid "Reconnect {label}"
+msgstr "Перепідключити {label}"
+
 msgid "Reconnect {name}"
 msgstr "Повторно підключити {name}"
 
@@ -23255,8 +23279,14 @@ msgstr "Увімкніть «Дозволити віддалений досту�
 msgid "Turn on {displayName}"
 msgstr "Увімкнути {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "Увімкнути {displayName} для {agentName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Увімкніть «Дизайн» і клацніть ту частину сторінки, яку хочете змінити."
+
+msgid "Turn on for {agentName}"
+msgstr "Увімкнути для {agentName}"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Перетворюйте розмови в Slack на завдання, запускайте агентів зі свого робочого простору й тримайте колег у курсі там, де починається робота."
@@ -23272,6 +23302,9 @@ msgstr "Увімкнення"
 
 msgid "Turning on {displayName}"
 msgstr "Увімкнення {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "Вмикаємо {displayName} для {agentName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24190,6 +24223,9 @@ msgstr "Очікування {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Очікування {name}…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Чекаємо на {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Очікування вільного місця…"

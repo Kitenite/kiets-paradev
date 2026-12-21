@@ -5,12 +5,52 @@ import type { PluginConnectPhase, PluginConnectStep } from "../../types";
 interface CopyProps {
 	request: PluginConnectRequest;
 	displayName: string;
+	agentName?: string;
+	waitingFor?: string;
 	phase: PluginConnectPhase;
 	step: PluginConnectStep;
 }
 
-export function Explanation({ request, displayName, phase, step }: CopyProps) {
+export function Explanation({
+	request,
+	displayName,
+	agentName,
+	waitingFor,
+	phase,
+	step,
+}: CopyProps) {
 	const account = request.connectorLabel;
+	if (agentName && waitingFor) {
+		return (
+			<Trans>
+				{agentName} needs {waitingFor} to set up {displayName} first.
+			</Trans>
+		);
+	}
+	if (agentName) {
+		if (phase === "connected") {
+			return (
+				<Trans>
+					{agentName} can use {displayName} now.
+				</Trans>
+			);
+		}
+		if (phase === "continued") {
+			return <Trans>{agentName} picked up where it stopped.</Trans>;
+		}
+		if (step === "turn_on_agent") {
+			return phase === "waiting" ? (
+				<Trans>
+					Turning on {displayName} for {agentName}
+				</Trans>
+			) : (
+				<Trans>
+					{displayName} is set up, but {agentName} can't use it yet. Turn it on
+					for {agentName}.
+				</Trans>
+			);
+		}
+	}
 	if (phase === "waiting") {
 		if (step === "turn_on") return <Trans>Turning on {displayName}</Trans>;
 		if (step === "install") return <Trans>Installing {displayName}</Trans>;

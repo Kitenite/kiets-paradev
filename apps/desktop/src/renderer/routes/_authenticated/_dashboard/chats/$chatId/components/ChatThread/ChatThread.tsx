@@ -16,6 +16,7 @@ import {
 import { LuLoader } from "react-icons/lu";
 import { type MessageActions, MessageItem } from "../MessageItem";
 import { ThreadTime } from "../ThreadTime";
+import { TurnConnectCards } from "./components/TurnConnectCards";
 import { WorkingRow } from "./components/WorkingRow";
 
 const NEAR_BOTTOM_PX = 120;
@@ -169,6 +170,12 @@ export function ChatThread({
 						/>
 					);
 				})}
+				<TurnConnectCards
+					state={state}
+					last={messages.at(-1)}
+					working={working}
+					isGroup={isGroup}
+				/>
 				{working.map((turn) => (
 					<WorkingRow
 						key={turn.devId}

@@ -36,6 +36,10 @@ import { DevPluginIcons } from "../../../components/DevPluginIcons";
 import { DevPluginsDialog } from "../../../components/DevPluginsDialog";
 import { useChats } from "../../../hooks/useChats";
 import {
+	type DevConnect,
+	DevConnectProvider,
+} from "../../providers/DevConnectProvider";
+import {
 	type Preview,
 	WorkspacePreviewProvider,
 } from "../../providers/WorkspacePreviewProvider";
@@ -198,6 +202,35 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 		[dispatch, live, copyToClipboard, jumpTo, t],
 	);
 
+	const updateDev = chats?.actions.updateDev;
+	const devConnect = useMemo<DevConnect | null>(() => {
+		if (!live || !dispatch || !updateDev) return null;
+		return {
+			continueDev: async (devId, displayName) => {
+				const current = stateRef.current;
+				const group =
+					current?.chats.find((candidate) => candidate.id === chatId)?.kind ===
+					"group";
+				const said = t({
+					message: `${displayName} is set up. Go on where you stopped.`,
+				});
+				dispatch({
+					type: "send",
+					chatId,
+					text: group ? `<@dev:${devId}> ${said}` : said,
+				});
+				return true;
+			},
+			turnOnPlugin: (devId, plugin) => {
+				const plugins = stateRef.current?.devs[devId]?.plugins ?? [];
+				return plugins.includes(plugin)
+					? Promise.resolve(true)
+					: updateDev(devId, { plugins: [...plugins, plugin] });
+			},
+			messageDetails: live.messageDetails,
+		};
+	}, [live, dispatch, updateDev, chatId, t]);
+
 	const loadOlder = useCallback(
 		() => void live?.loadOlderMessages(chatId),
 		[live, chatId],
@@ -296,217 +329,221 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 	).length;
 
 	return (
-		<div
-			ref={rowRef}
-			className="flex h-full w-full min-w-0 flex-1 overflow-hidden"
-		>
-			<div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-				<PageHeader>
-					<div className="drag h-full flex-1 basis-0" />
-					<button
-						type="button"
-						aria-label={t({ message: "Chat details" })}
-						aria-expanded={panel?.kind === "details"}
-						onClick={() =>
-							setPanel((shown) =>
-								shown?.kind === "details" ? null : { kind: "details" },
-							)
-						}
-						className="flex h-8 min-w-0 shrink items-center gap-2 rounded-lg px-1.5 hover:bg-fill-hover aria-expanded:bg-fill-hover"
-					>
-						<ChatFace chat={chat} size={22} />
-						<span className="truncate text-sm font-medium tracking-[-0.01em]">
-							{title}
-						</span>
-						<LuChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
-					</button>
-					<div className="drag flex h-full flex-1 basis-0 items-center justify-end gap-1 pr-2">
+		<DevConnectProvider value={devConnect}>
+			<div
+				ref={rowRef}
+				className="flex h-full w-full min-w-0 flex-1 overflow-hidden"
+			>
+				<div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+					<PageHeader>
+						<div className="drag h-full flex-1 basis-0" />
 						<button
 							type="button"
+							aria-label={t({ message: "Chat details" })}
+							aria-expanded={panel?.kind === "details"}
 							onClick={() =>
-								openTaskCount === 0
-									? setNewTask({ title: "", description: "" })
-									: setPanel({ kind: "details" })
+								setPanel((shown) =>
+									shown?.kind === "details" ? null : { kind: "details" },
+								)
 							}
-							className="no-drag flex h-8 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg px-2 text-muted-foreground text-sm hover:bg-fill-hover hover:text-foreground"
+							className="flex h-8 min-w-0 shrink items-center gap-2 rounded-lg px-1.5 hover:bg-fill-hover aria-expanded:bg-fill-hover"
 						>
-							<LuSquareCheck className="size-3.5 shrink-0" />
-							{openTaskCount === 0 ? (
-								<Trans>New task</Trans>
-							) : (
-								<Plural value={openTaskCount} one="# task" other="# tasks" />
-							)}
+							<ChatFace chat={chat} size={22} />
+							<span className="truncate text-sm font-medium tracking-[-0.01em]">
+								{title}
+							</span>
+							<LuChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
 						</button>
-						{ownDev && (
+						<div className="drag flex h-full flex-1 basis-0 items-center justify-end gap-1 pr-2">
 							<button
 								type="button"
-								onClick={() => setShowsPlugins(true)}
-								className="no-drag flex h-8 items-center gap-2 rounded-lg px-2 text-muted-foreground text-sm hover:bg-fill-hover hover:text-foreground"
+								onClick={() =>
+									openTaskCount === 0
+										? setNewTask({ title: "", description: "" })
+										: setPanel({ kind: "details" })
+								}
+								className="no-drag flex h-8 shrink-0 whitespace-nowrap items-center gap-1.5 rounded-lg px-2 text-muted-foreground text-sm hover:bg-fill-hover hover:text-foreground"
 							>
-								<LuPlug className="size-3.5" />
-								{ownDevPlugins.length === 0 ? (
-									<Trans>Add plugins</Trans>
+								<LuSquareCheck className="size-3.5 shrink-0" />
+								{openTaskCount === 0 ? (
+									<Trans>New task</Trans>
 								) : (
-									<DevPluginIcons plugins={ownDevPlugins} />
+									<Plural value={openTaskCount} one="# task" other="# tasks" />
 								)}
 							</button>
-						)}
-					</div>
-				</PageHeader>
-				<WorkspacePreviewProvider value={preview}>
-					<ChatThread
-						state={state}
-						chatId={chatId}
-						isGroup={chat.kind === "group"}
-						now={now}
-						highlightedId={highlightedId}
-						actions={actions}
-						onLoadOlder={loadOlder}
-						working={working}
-						live={chats.turns}
-						intro={
-							<div className="flex flex-col items-center gap-2 px-8 pt-12 pb-4 text-center">
-								<ChatFace chat={chat} size={60} />
-								<h2 className="max-w-full truncate text-[22px] leading-tight font-semibold tracking-[-0.02em]">
-									{title}
-								</h2>
-								{agent?.description && (
-									<p className="max-w-md text-sm text-muted-foreground">
-										{agent.description}
-									</p>
-								)}
-							</div>
-						}
-					/>
-				</WorkspacePreviewProvider>
-				<div className="relative mx-auto w-full max-w-[720px] shrink-0 px-4 pb-4">
-					{typing && (
-						<div
-							aria-live="polite"
-							className="pointer-events-none absolute bottom-full left-6 mb-1 rounded-lg bg-popover px-1.5 py-0.5 text-xs text-muted-foreground shadow-sm"
-						>
-							{typing}
+							{ownDev && (
+								<button
+									type="button"
+									onClick={() => setShowsPlugins(true)}
+									className="no-drag flex h-8 items-center gap-2 rounded-lg px-2 text-muted-foreground text-sm hover:bg-fill-hover hover:text-foreground"
+								>
+									<LuPlug className="size-3.5" />
+									{ownDevPlugins.length === 0 ? (
+										<Trans>Add plugins</Trans>
+									) : (
+										<DevPluginIcons plugins={ownDevPlugins} />
+									)}
+								</button>
+							)}
 						</div>
-					)}
-					<ChatComposer
-						chatId={chatId}
-						placeholder={
-							groupDevName
-								? t({
-										message: `Message ${title}, or @${groupDevName} to ask its Dev`,
-									})
-								: t({ message: `Message ${title}` })
-						}
-						candidates={candidates}
-						replyingTo={
-							replyTo
-								? {
-										name: replyName,
-										text: renderMentions(replyTo.text, nameOf),
-									}
-								: null
-						}
-						editing={editing ? { text: editing.text } : null}
-						onCancel={() => {
-							setReplyTo(null);
-							setEditing(null);
-						}}
-						onTextChange={(text) => live?.typing.reporter.changed(chatId, text)}
-						onSend={(text, files) => {
-							live?.typing.reporter.stopped(chatId);
-							if (files.length > 0) {
-								sendFiles(text, files);
-							} else if (editing) {
-								dispatch?.({
-									type: "edit-message",
-									messageId: editing.id,
-									text,
-								});
-							} else {
-								dispatch?.({
-									type: "send",
-									chatId,
-									text,
-									replyToId: replyTo?.id,
-								});
+					</PageHeader>
+					<WorkspacePreviewProvider value={preview}>
+						<ChatThread
+							state={state}
+							chatId={chatId}
+							isGroup={chat.kind === "group"}
+							now={now}
+							highlightedId={highlightedId}
+							actions={actions}
+							onLoadOlder={loadOlder}
+							working={working}
+							live={chats.turns}
+							intro={
+								<div className="flex flex-col items-center gap-2 px-8 pt-12 pb-4 text-center">
+									<ChatFace chat={chat} size={60} />
+									<h2 className="max-w-full truncate text-[22px] leading-tight font-semibold tracking-[-0.02em]">
+										{title}
+									</h2>
+									{agent?.description && (
+										<p className="max-w-md text-sm text-muted-foreground">
+											{agent.description}
+										</p>
+									)}
+								</div>
 							}
-							setReplyTo(null);
-							setEditing(null);
-						}}
-						onNewTask={() => setNewTask({ title: "", description: "" })}
-						onEditLast={() => {
-							const last = lastEditableMessage(state, chatId);
-							if (last) setEditing(last);
-						}}
-					/>
+						/>
+					</WorkspacePreviewProvider>
+					<div className="relative mx-auto w-full max-w-[720px] shrink-0 px-4 pb-4">
+						{typing && (
+							<div
+								aria-live="polite"
+								className="pointer-events-none absolute bottom-full left-6 mb-1 rounded-lg bg-popover px-1.5 py-0.5 text-xs text-muted-foreground shadow-sm"
+							>
+								{typing}
+							</div>
+						)}
+						<ChatComposer
+							chatId={chatId}
+							placeholder={
+								groupDevName
+									? t({
+											message: `Message ${title}, or @${groupDevName} to ask its Dev`,
+										})
+									: t({ message: `Message ${title}` })
+							}
+							candidates={candidates}
+							replyingTo={
+								replyTo
+									? {
+											name: replyName,
+											text: renderMentions(replyTo.text, nameOf),
+										}
+									: null
+							}
+							editing={editing ? { text: editing.text } : null}
+							onCancel={() => {
+								setReplyTo(null);
+								setEditing(null);
+							}}
+							onTextChange={(text) =>
+								live?.typing.reporter.changed(chatId, text)
+							}
+							onSend={(text, files) => {
+								live?.typing.reporter.stopped(chatId);
+								if (files.length > 0) {
+									sendFiles(text, files);
+								} else if (editing) {
+									dispatch?.({
+										type: "edit-message",
+										messageId: editing.id,
+										text,
+									});
+								} else {
+									dispatch?.({
+										type: "send",
+										chatId,
+										text,
+										replyToId: replyTo?.id,
+									});
+								}
+								setReplyTo(null);
+								setEditing(null);
+							}}
+							onNewTask={() => setNewTask({ title: "", description: "" })}
+							onEditLast={() => {
+								const last = lastEditableMessage(state, chatId);
+								if (last) setEditing(last);
+							}}
+						/>
+					</div>
 				</div>
+				{panel?.kind === "workspace" && (
+					<WorkspaceChatPanel
+						key={panel.id}
+						workspaceId={panel.id}
+						onClose={close}
+					/>
+				)}
+				{showsPlugins && ownDev && (
+					<DevPluginsDialog
+						dev={ownDev}
+						onOpenChange={setShowsPlugins}
+						onSave={(patch) => chats.actions.updateDev(ownDev.id, patch)}
+					/>
+				)}
+				{panel?.kind === "page" && (
+					<PagePanel slug={panel.slug} onClose={close} />
+				)}
+				{detailedMessage && live && (
+					<MessageDetailsPanel
+						state={state}
+						message={detailedMessage}
+						load={live.messageDetails}
+						onClose={close}
+					/>
+				)}
+				{openTask && live && (
+					<TaskPanel
+						key={openTask.id}
+						state={state}
+						task={openTask}
+						taskActions={chats.taskActions}
+						subscribe={live.subscribe}
+						live={chats.turns}
+						now={now}
+						onBack={
+							panel?.kind === "task" && panel.fromList
+								? () => setPanel({ kind: "details" })
+								: undefined
+						}
+						onClose={close}
+						containerRef={rowRef}
+					/>
+				)}
+				{panel?.kind === "details" && (
+					<ChatDetailsPanel
+						state={state}
+						chat={chat}
+						title={title}
+						onClose={close}
+						onOpenTask={(id) => setPanel({ kind: "task", id, fromList: true })}
+						onNewTask={() => setNewTask({ title: "", description: "" })}
+					/>
+				)}
+				{newTask && (
+					<NewTaskDialog
+						state={state}
+						chat={chat}
+						now={now}
+						initial={newTask}
+						onOpenChange={(open) => !open && setNewTask(null)}
+						onCreate={(form) => chats.taskActions.create(chatId, form)}
+						onImport={(taskId) => chats.taskActions.importTask(chatId, taskId)}
+						onCreated={(id) => setPanel({ kind: "task", id })}
+					/>
+				)}
 			</div>
-			{panel?.kind === "workspace" && (
-				<WorkspaceChatPanel
-					key={panel.id}
-					workspaceId={panel.id}
-					onClose={close}
-				/>
-			)}
-			{showsPlugins && ownDev && (
-				<DevPluginsDialog
-					dev={ownDev}
-					onOpenChange={setShowsPlugins}
-					onSave={(patch) => chats.actions.updateDev(ownDev.id, patch)}
-				/>
-			)}
-			{panel?.kind === "page" && (
-				<PagePanel slug={panel.slug} onClose={close} />
-			)}
-			{detailedMessage && live && (
-				<MessageDetailsPanel
-					state={state}
-					message={detailedMessage}
-					load={live.messageDetails}
-					onClose={close}
-				/>
-			)}
-			{openTask && live && (
-				<TaskPanel
-					key={openTask.id}
-					state={state}
-					task={openTask}
-					taskActions={chats.taskActions}
-					subscribe={live.subscribe}
-					live={chats.turns}
-					now={now}
-					onBack={
-						panel?.kind === "task" && panel.fromList
-							? () => setPanel({ kind: "details" })
-							: undefined
-					}
-					onClose={close}
-					containerRef={rowRef}
-				/>
-			)}
-			{panel?.kind === "details" && (
-				<ChatDetailsPanel
-					state={state}
-					chat={chat}
-					title={title}
-					onClose={close}
-					onOpenTask={(id) => setPanel({ kind: "task", id, fromList: true })}
-					onNewTask={() => setNewTask({ title: "", description: "" })}
-				/>
-			)}
-			{newTask && (
-				<NewTaskDialog
-					state={state}
-					chat={chat}
-					now={now}
-					initial={newTask}
-					onOpenChange={(open) => !open && setNewTask(null)}
-					onCreate={(form) => chats.taskActions.create(chatId, form)}
-					onImport={(taskId) => chats.taskActions.importTask(chatId, taskId)}
-					onCreated={(id) => setPanel({ kind: "task", id })}
-				/>
-			)}
-		</div>
+		</DevConnectProvider>
 	);
 }
 
