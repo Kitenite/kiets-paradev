@@ -823,6 +823,15 @@ msgstr "{agentLabel} tidak mengizinkan Anda mengirim pesan ke subagennya."
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} memerlukan akun sebelum dapat berjalan di cloud."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} sekarang bisa memakai {displayName}."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} perlu {waitingFor} menyiapkan {displayName} lebih dulu."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} melanjutkan dari tempat ia berhenti."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Sesi {agents} dilanjutkan saat Anda membuka workspace-nya."
 
@@ -1081,6 +1090,12 @@ msgstr "{displayName} terhubung"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} siap"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} sudah disiapkan, tetapi {agentName} belum bisa memakainya. Aktifkan untuk {agentName}."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} sudah disiapkan. Lanjutkan dari tempat kamu berhenti."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} dinonaktifkan. Aktifkan agar agen dapat menggunakannya."
@@ -5631,6 +5646,9 @@ msgstr "Hubungkan {account}"
 
 msgid "Connect {displayName}"
 msgstr "Hubungkan {displayName}"
+
+msgid "Connect {label}"
+msgstr "Hubungkan {label}"
 
 msgid "Connect {name}"
 msgstr "Hubungkan {name}"
@@ -11627,6 +11645,9 @@ msgstr "Catatannya belum dapat dibaca di sini."
 msgid "Its own branch and copy of the files"
 msgstr "Branch dan salinan file tersendiri"
 
+msgid "its owner"
+msgstr "pemiliknya"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "Plugin-pluginnya muncul setelah sinkronisasi selesai."
 
@@ -17510,6 +17531,9 @@ msgstr "Hubungkan ulang {account}"
 msgid "Reconnect {displayName}"
 msgstr "Hubungkan ulang {displayName}"
 
+msgid "Reconnect {label}"
+msgstr "Hubungkan ulang {label}"
+
 msgid "Reconnect {name}"
 msgstr "Hubungkan ulang {name}"
 
@@ -23338,11 +23362,16 @@ msgstr "Aktifkan “Izinkan akses jarak jauh ke perangkat ini melalui relay”"
 msgid "Turn on {displayName}"
 msgstr "Aktifkan {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "Aktifkan {displayName} untuk {agentName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Aktifkan Desain dan klik bagian halaman yang ingin Anda ubah."
 
 msgid "Turn on Sentry"
 msgstr "Aktifkan Sentry"
+msgid "Turn on for {agentName}"
+msgstr "Aktifkan untuk {agentName}"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Ubah percakapan Slack menjadi tugas, jalankan agen dari workspace Anda, dan libatkan rekan tim di tempat pekerjaan dimulai."
@@ -23358,6 +23387,9 @@ msgstr "Mengaktifkan"
 
 msgid "Turning on {displayName}"
 msgstr "Mengaktifkan {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "Mengaktifkan {displayName} untuk {agentName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24283,6 +24315,9 @@ msgstr "Menunggu {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Menunggu {name}…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Menunggu {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Menunggu slot kosong…"

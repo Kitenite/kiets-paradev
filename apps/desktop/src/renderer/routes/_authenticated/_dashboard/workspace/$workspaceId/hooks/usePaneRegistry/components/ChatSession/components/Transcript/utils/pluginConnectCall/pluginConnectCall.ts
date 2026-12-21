@@ -1,16 +1,9 @@
 import type { ToolCall } from "@superset/chat/protocol";
-import {
-	type PluginConnectRequest,
-	readPluginConnectRequest,
-} from "@superset/shared/plugins/connect-request";
+import { readPluginConnectRequest } from "@superset/shared/plugins/connect-request";
+import type { PluginConnectCall } from "renderer/routes/_authenticated/_dashboard/components/PluginConnectCard";
 
 const CLAUDE_MCP_TOOL = /^mcp__(.+?)__(.+)$/;
 const PARADEV_SERVERS: ReadonlySet<string> = new Set(["paradev", "superset"]);
-
-export interface PluginConnectCall {
-	server: string;
-	request: PluginConnectRequest | null;
-}
 
 function mcpTool(item: ToolCall): { server: string; tool: string } | null {
 	if (item.mcpServer) {

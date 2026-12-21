@@ -823,6 +823,15 @@ msgstr "{agentLabel}에서는 서브 에이전트에게 메시지를 보낼 수 
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel}을(를) 클라우드에서 실행하려면 계정이 필요합니다."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "이제 {agentName}이(가) {displayName}을(를) 사용할 수 있습니다."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName}이(가) 사용하려면 먼저 {waitingFor}이(가) {displayName}을(를) 설정해야 합니다."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName}이(가) 멈춘 곳에서 다시 시작했습니다."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "{agents} 세션은 해당 워크스페이스를 열면 재개됩니다."
 
@@ -1081,6 +1090,12 @@ msgstr "{displayName} 연결됨"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} 준비 완료"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} 설정은 끝났지만 {agentName}은(는) 아직 사용할 수 없습니다. {agentName}에 대해 켜 주세요."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} 설정이 끝났습니다. 멈춘 곳에서 계속해 주세요."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName}이(가) 꺼져 있습니다. 에이전트가 사용할 수 있도록 켜세요."
@@ -5631,6 +5646,9 @@ msgstr "{account} 연결"
 
 msgid "Connect {displayName}"
 msgstr "{displayName} 연결"
+
+msgid "Connect {label}"
+msgstr "{label} 연결"
 
 msgid "Connect {name}"
 msgstr "{name} 연결"
@@ -11627,6 +11645,9 @@ msgstr "아직 여기에서는 메모를 읽을 수 없습니다."
 msgid "Its own branch and copy of the files"
 msgstr "독립된 브랜치와 파일 사본"
 
+msgid "its owner"
+msgstr "소유자"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "동기화가 끝나면 플러그인이 표시됩니다."
 
@@ -17510,6 +17531,9 @@ msgstr "{account} 다시 연결"
 msgid "Reconnect {displayName}"
 msgstr "{displayName} 다시 연결"
 
+msgid "Reconnect {label}"
+msgstr "{label} 다시 연결"
+
 msgid "Reconnect {name}"
 msgstr "{name} 다시 연결"
 
@@ -23338,11 +23362,16 @@ msgstr "“릴레이를 통해 이 기기에 원격 액세스 허용” 켜기"
 msgid "Turn on {displayName}"
 msgstr "{displayName} 켜기"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "{agentName}에 대해 {displayName} 켜기"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "디자인을 켜고 변경하고 싶은 페이지 부분을 클릭하세요."
 
 msgid "Turn on Sentry"
 msgstr "Sentry 켜기"
+msgid "Turn on for {agentName}"
+msgstr "{agentName}에 대해 켜기"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack 대화를 작업으로 바꾸고, 워크스페이스에서 에이전트를 실행하고, 일이 시작되는 곳에서 팀원과 상황을 공유하세요."
@@ -23358,6 +23387,9 @@ msgstr "켜는 중"
 
 msgid "Turning on {displayName}"
 msgstr "{displayName} 켜는 중"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "{agentName}에 대해 {displayName}을(를) 켜는 중"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24283,6 +24315,9 @@ msgstr "{account} 대기 중"
 
 msgid "Waiting for {name}…"
 msgstr "{name} 기다리는 중…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "{waitingFor} 기다리는 중"
 
 msgid "Waiting for a free slot…"
 msgstr "빈 자리를 기다리는 중…"

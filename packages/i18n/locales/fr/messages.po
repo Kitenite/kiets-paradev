@@ -823,6 +823,15 @@ msgstr "{agentLabel} ne vous permet pas d'envoyer des messages à ses sous-agent
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} a besoin d'un compte pour s'exécuter dans le cloud."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} peut maintenant utiliser {displayName}."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} a besoin que {waitingFor} configure d’abord {displayName}."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} a repris là où il s’était arrêté."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Les sessions {agents} reprennent quand vous ouvrez leur espace de travail."
 
@@ -1081,6 +1090,12 @@ msgstr "{displayName} est connecté"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} est prêt"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} est configuré, mais {agentName} ne peut pas encore l’utiliser. Activez-le pour {agentName}."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} est configuré. Reprends là où tu t’étais arrêté."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} est désactivé. Activez-le pour que l'agent puisse l'utiliser."
@@ -5631,6 +5646,9 @@ msgstr "Connecter {account}"
 
 msgid "Connect {displayName}"
 msgstr "Connecter {displayName}"
+
+msgid "Connect {label}"
+msgstr "Connecter {label}"
 
 msgid "Connect {name}"
 msgstr "Connecter {name}"
@@ -11627,6 +11645,9 @@ msgstr "Ses notes ne peuvent pas encore être lues ici."
 msgid "Its own branch and copy of the files"
 msgstr "Sa propre branche et sa propre copie des fichiers"
 
+msgid "its owner"
+msgstr "son propriétaire"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "Ses plugins apparaissent à la fin de la synchronisation."
 
@@ -17510,6 +17531,9 @@ msgstr "Reconnecter {account}"
 msgid "Reconnect {displayName}"
 msgstr "Reconnecter {displayName}"
 
+msgid "Reconnect {label}"
+msgstr "Reconnecter {label}"
+
 msgid "Reconnect {name}"
 msgstr "Reconnecter {name}"
 
@@ -23338,11 +23362,16 @@ msgstr "Activez « Autoriser l'accès distant à cet appareil via le relais »"
 msgid "Turn on {displayName}"
 msgstr "Activer {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "Activer {displayName} pour {agentName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Activez Design et cliquez sur la partie de la page à modifier."
 
 msgid "Turn on Sentry"
 msgstr "Activer Sentry"
+msgid "Turn on for {agentName}"
+msgstr "Activer pour {agentName}"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Transformez les conversations Slack en tâches, exécutez des agents depuis votre espace de travail et tenez vos coéquipiers informés là où le travail commence."
@@ -23358,6 +23387,9 @@ msgstr "Activation"
 
 msgid "Turning on {displayName}"
 msgstr "Activation de {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "Activation de {displayName} pour {agentName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24283,6 +24315,9 @@ msgstr "En attente de {account}"
 
 msgid "Waiting for {name}…"
 msgstr "En attente de {name}…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "En attente de {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "En attente d'une place libre…"

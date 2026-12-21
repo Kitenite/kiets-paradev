@@ -24,6 +24,8 @@ export interface ToolBlock {
 	subagents?: SubagentRun[];
 	/** The tool's name (`sketch`, `bash`, …) when the runner says it, so a client can draw a tool its own way. */
 	name?: string;
+	/** `{ paradevConnectRequest }` when the result asked a person to set up a plugin; unchecked, a client parses it. */
+	connect?: unknown;
 }
 
 /** What one subagent used, as the runner counts it (packages/runner/src/subagents). */
@@ -128,6 +130,17 @@ function toolName(
 }
 
 const named = (name: string | undefined) => (name ? { name } : {});
+
+/** `_meta` key on a tool's result: the plugin connect request it carried (packages/chats-runner/src/pi/event-map). */
+const CONNECT_META = "dev/connect";
+
+const connectOf = (
+	meta: { [key: string]: unknown } | null | undefined,
+	existing: ToolBlock | null,
+) => {
+	const connect = meta?.[CONNECT_META] ?? existing?.connect;
+	return connect === undefined ? {} : { connect };
+};
 
 /** `_meta` key on a `subagent` call's update carrying one run's state. */
 const RUN_META = "dev/subagentRun";
@@ -434,6 +447,7 @@ function applyToBlocks(
 					),
 					...runsOf(existing),
 					...named(existing?.name),
+					...connectOf(update._meta, existing),
 				};
 			});
 		}

@@ -823,6 +823,15 @@ msgstr "{agentLabel} không cho phép bạn nhắn tin cho các agent con của 
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} cần một tài khoản để có thể chạy trên cloud."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} giờ có thể dùng {displayName}."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} cần {waitingFor} thiết lập {displayName} trước."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} đã tiếp tục từ chỗ đã dừng."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Các phiên {agents} sẽ tiếp tục khi bạn mở workspace của chúng."
 
@@ -1081,6 +1090,12 @@ msgstr "Đã kết nối {displayName}"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} đã sẵn sàng"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} đã được thiết lập, nhưng {agentName} chưa dùng được. Hãy bật nó cho {agentName}."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} đã được thiết lập. Hãy tiếp tục từ chỗ đã dừng."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} đang tắt. Hãy bật để agent có thể dùng."
@@ -5631,6 +5646,9 @@ msgstr "Kết nối {account}"
 
 msgid "Connect {displayName}"
 msgstr "Kết nối {displayName}"
+
+msgid "Connect {label}"
+msgstr "Kết nối {label}"
 
 msgid "Connect {name}"
 msgstr "Kết nối {name}"
@@ -11627,6 +11645,9 @@ msgstr "Chưa thể đọc ghi chú của nó ở đây."
 msgid "Its own branch and copy of the files"
 msgstr "Nhánh riêng và bản sao tệp riêng"
 
+msgid "its owner"
+msgstr "chủ sở hữu"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "Plugin của nó sẽ hiện khi đồng bộ xong."
 
@@ -17510,6 +17531,9 @@ msgstr "Kết nối lại {account}"
 msgid "Reconnect {displayName}"
 msgstr "Kết nối lại {displayName}"
 
+msgid "Reconnect {label}"
+msgstr "Kết nối lại {label}"
+
 msgid "Reconnect {name}"
 msgstr "Kết nối lại {name}"
 
@@ -23338,11 +23362,16 @@ msgstr "Bật “Cho phép truy cập từ xa vào thiết bị này qua relay�
 msgid "Turn on {displayName}"
 msgstr "Bật {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "Bật {displayName} cho {agentName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Bật Thiết kế và nhấp vào phần của trang mà bạn muốn thay đổi."
 
 msgid "Turn on Sentry"
 msgstr "Bật Sentry"
+msgid "Turn on for {agentName}"
+msgstr "Bật cho {agentName}"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Biến hội thoại Slack thành tác vụ, chạy agent từ workspace của bạn và giữ đồng đội nắm thông tin ngay nơi công việc bắt đầu."
@@ -23358,6 +23387,9 @@ msgstr "Đang bật"
 
 msgid "Turning on {displayName}"
 msgstr "Đang bật {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "Đang bật {displayName} cho {agentName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24283,6 +24315,9 @@ msgstr "Đang chờ {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Đang chờ {name}…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Đang chờ {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Đang chờ chỗ trống…"

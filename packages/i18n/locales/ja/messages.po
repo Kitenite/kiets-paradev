@@ -823,6 +823,15 @@ msgstr "{agentLabel} では、サブエージェントにメッセージを送�
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} をクラウドで実行するには、アカウントが必要です。"
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} が {displayName} を使えるようになりました。"
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} が使うには、先に {waitingFor} が {displayName} を設定する必要があります。"
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} は中断したところから再開しました。"
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "{agents} のセッションは、そのワークスペースを開くと再開されます。"
 
@@ -1081,6 +1090,12 @@ msgstr "{displayName} に接続済み"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} の準備ができました"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} の設定は済んでいますが、{agentName} はまだ使えません。{agentName} に対してオンにしてください。"
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} の設定が済みました。中断したところから続けてください。"
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} はオフになっています。エージェントが使えるようにオンにしてください。"
@@ -5631,6 +5646,9 @@ msgstr "{account} を接続"
 
 msgid "Connect {displayName}"
 msgstr "{displayName} を接続"
+
+msgid "Connect {label}"
+msgstr "{label} を接続"
 
 msgid "Connect {name}"
 msgstr "{name} を接続"
@@ -11627,6 +11645,9 @@ msgstr "そのメモはまだここでは読めません。"
 msgid "Its own branch and copy of the files"
 msgstr "独自のブランチとファイルのコピー"
 
+msgid "its owner"
+msgstr "オーナー"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "同期が完了するとプラグインが表示されます。"
 
@@ -17510,6 +17531,9 @@ msgstr "{account} を再接続"
 msgid "Reconnect {displayName}"
 msgstr "{displayName} を再接続"
 
+msgid "Reconnect {label}"
+msgstr "{label} を再接続"
+
 msgid "Reconnect {name}"
 msgstr "{name} を再接続"
 
@@ -23338,11 +23362,16 @@ msgstr "「リレー経由でこのデバイスへのリモートアクセスを
 msgid "Turn on {displayName}"
 msgstr "{displayName} をオンにする"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "{agentName} の {displayName} をオンにする"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "デザインをオンにして、変更したいページの部分をクリックします。"
 
 msgid "Turn on Sentry"
 msgstr "Sentry をオンにする"
+msgid "Turn on for {agentName}"
+msgstr "{agentName} に対してオンにする"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slackの会話をタスクに変え、ワークスペースからエージェントを実行し、仕事が始まる場所でチームと共有できます。"
@@ -23358,6 +23387,9 @@ msgstr "オンにしています"
 
 msgid "Turning on {displayName}"
 msgstr "{displayName} をオンにしています"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "{agentName} の {displayName} をオンにしています"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24283,6 +24315,9 @@ msgstr "{account} を待機中"
 
 msgid "Waiting for {name}…"
 msgstr "{name} を待っています…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "{waitingFor} を待っています"
 
 msgid "Waiting for a free slot…"
 msgstr "空きを待っています…"

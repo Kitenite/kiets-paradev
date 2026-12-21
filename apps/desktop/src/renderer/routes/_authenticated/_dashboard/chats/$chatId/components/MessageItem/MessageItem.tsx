@@ -23,12 +23,14 @@ import {
 } from "react-icons/lu";
 import { DevFace } from "renderer/routes/_authenticated/_dashboard/chats/components/DevFace";
 import { PersonFace } from "renderer/routes/_authenticated/_dashboard/chats/components/PersonFace";
+import { AppProblemAction } from "./components/AppProblemAction";
 import { MessageFile } from "./components/MessageFile";
 import { MessageLink } from "./components/MessageLink";
 import { QuestionCard } from "./components/QuestionCard";
 import { TaskCard } from "./components/TaskCard";
 import { TurnFailureRow } from "./components/TurnFailureRow";
 import { MessageAuthorDevProvider } from "./providers/MessageAuthorDevProvider";
+import { appProblemNote } from "./utils/appProblemNote";
 import { mentionMarkdown } from "./utils/mentionMarkdown";
 
 const MINE =
@@ -123,6 +125,7 @@ export const MessageItem = memo(function MessageItem({
 				/>
 			);
 		}
+		const appProblem = appProblemNote(message.text);
 		if (card) {
 			return (
 				<div className="flex justify-center px-4 py-1.5">
@@ -139,6 +142,7 @@ export const MessageItem = memo(function MessageItem({
 			<div className="flex items-center justify-center gap-1.5 px-8 py-2 text-center text-xs text-muted-foreground">
 				<LuInfo className="size-3 shrink-0" />
 				{renderMentions(message.text, nameOf)}
+				{appProblem && <AppProblemAction state={state} note={appProblem} />}
 			</div>
 		);
 	}

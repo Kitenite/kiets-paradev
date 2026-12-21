@@ -70,6 +70,27 @@ describe("pi events → ACP updates", () => {
 		).toMatchObject({ status: "failed" });
 	});
 
+	test("a plugin's connect request rides on the result's _meta", () => {
+		const request = { plugin: "gmail", reason: "not_connected" };
+		const update = (structuredContent: unknown) =>
+			toAcpUpdates({
+				type: "tool_execution_end",
+				toolCallId: "t4",
+				toolName: "mcp__plugin_gmail__authenticate",
+				result: { content: [], structuredContent },
+				isError: true,
+			} as AgentSessionEvent)[0];
+		expect(
+			update({ structuredContent: { paradevConnectRequest: request } }),
+		).toMatchObject({
+			_meta: { "dev/connect": { paradevConnectRequest: request } },
+		});
+		expect(update({ paradevConnectRequest: request })).toMatchObject({
+			_meta: { "dev/connect": { paradevConnectRequest: request } },
+		});
+		expect(update({ content: [] })).not.toHaveProperty("_meta");
+	});
+
 	test("MCP tools are titled by server and tool; long titles are cut to one line", () => {
 		const mcp = toAcpUpdates({
 			type: "tool_execution_start",

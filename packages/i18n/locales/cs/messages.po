@@ -823,6 +823,15 @@ msgstr "{agentLabel} vám nedovolí posílat zprávy svým subagentům."
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} potřebuje účet, aby mohl běžet v cloudu."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} teď může používat {displayName}."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} potřebuje, aby {waitingFor} nejdřív nastavil(a) {displayName}."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} pokračoval tam, kde přestal."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Relace {agents} se obnoví, když otevřete jejich pracovní prostor."
 
@@ -1081,6 +1090,12 @@ msgstr "{displayName} je připojen"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} je připraven"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} je nastavený, ale {agentName} ho zatím nemůže používat. Zapněte ho pro {agentName}."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} je nastavený. Pokračuj tam, kde jsi přestal."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} je vypnutý. Zapněte ho, aby ho agent mohl používat."
@@ -5631,6 +5646,9 @@ msgstr "Připojit {account}"
 
 msgid "Connect {displayName}"
 msgstr "Připojit {displayName}"
+
+msgid "Connect {label}"
+msgstr "Připojit {label}"
 
 msgid "Connect {name}"
 msgstr "Připojit {name}"
@@ -11627,6 +11645,9 @@ msgstr "Jeho poznámky zde zatím nelze číst."
 msgid "Its own branch and copy of the files"
 msgstr "Vlastní větev a vlastní kopie souborů"
 
+msgid "its owner"
+msgstr "jeho vlastník"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "Jeho pluginy se objeví po dokončení synchronizace."
 
@@ -17510,6 +17531,9 @@ msgstr "Znovu připojit {account}"
 msgid "Reconnect {displayName}"
 msgstr "Znovu připojit {displayName}"
 
+msgid "Reconnect {label}"
+msgstr "Znovu připojit {label}"
+
 msgid "Reconnect {name}"
 msgstr "Znovu připojit {name}"
 
@@ -23338,11 +23362,16 @@ msgstr "Zapněte „Povolit vzdálený přístup k tomuto zařízení přes rela
 msgid "Turn on {displayName}"
 msgstr "Zapnout {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "Zapnout {displayName} pro {agentName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zapněte Design a klikněte na část stránky, kterou chcete změnit."
 
 msgid "Turn on Sentry"
 msgstr "Zapnout Sentry"
+msgid "Turn on for {agentName}"
+msgstr "Zapnout pro {agentName}"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Proměňte konverzace ve Slacku v úkoly, spouštějte agenty ze svého pracovního prostoru a držte kolegy v obraze tam, kde práce začíná."
@@ -23358,6 +23387,9 @@ msgstr "Zapínání"
 
 msgid "Turning on {displayName}"
 msgstr "Zapínání {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "Zapínání {displayName} pro {agentName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24283,6 +24315,9 @@ msgstr "Čeká se na {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Čeká se na {name}…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Čeká se na {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Čeká se na volné místo…"

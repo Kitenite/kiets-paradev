@@ -7,6 +7,7 @@ import { cn } from "@superset/ui/utils";
 import {
 	ArrowRight,
 	CircleCheck,
+	Clock,
 	ExternalLink,
 	Loader2,
 	ShieldCheck,
@@ -20,6 +21,10 @@ import type { PluginConnectPhase, PluginConnectStep } from "./types";
 export interface PluginConnectCardViewProps {
 	request: PluginConnectRequest;
 	displayName: string;
+	/** A Dev's name, where the plugin must also be switched on for it. */
+	agentName?: string;
+	/** Who must set it up, when that is not the viewer: the card shows no actions. */
+	waitingFor?: string;
 	phase: PluginConnectPhase;
 	step: PluginConnectStep;
 	canContinue: boolean;
@@ -30,6 +35,8 @@ export interface PluginConnectCardViewProps {
 export function PluginConnectCardView({
 	request,
 	displayName,
+	agentName,
+	waitingFor,
 	phase,
 	step,
 	canContinue,
@@ -37,7 +44,7 @@ export function PluginConnectCardView({
 	onContinue,
 }: PluginConnectCardViewProps) {
 	const done = phase === "connected" || phase === "continued";
-	const accounts = done ? [] : request.accounts;
+	const accounts = done || waitingFor ? [] : request.accounts;
 	const account = request.connectorLabel;
 
 	return (
@@ -64,12 +71,15 @@ export function PluginConnectCardView({
 					<div className="flex min-w-0 items-center gap-2">
 						<h3 className="min-w-0 truncate font-medium text-sm">
 							<Headline
+								agentName={agentName}
 								displayName={displayName}
 								phase={phase}
 								request={request}
+								step={step}
 							/>
 						</h3>
 						{!done &&
+							step !== "turn_on_agent" &&
 							(request.reason === "expired" ||
 								request.reason === "rejected") && (
 								<Badge className="shrink-0" variant="outline">
@@ -91,6 +101,8 @@ export function PluginConnectCardView({
 						className="break-words text-muted-foreground text-sm"
 					>
 						<Explanation
+							agentName={agentName}
+							waitingFor={waitingFor}
 							displayName={displayName}
 							phase={phase}
 							request={request}
@@ -111,7 +123,16 @@ export function PluginConnectCardView({
 				</ul>
 			)}
 
-			{phase !== "continued" && (
+			{waitingFor && phase === "needed" && (
+				<p className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
+					<Clock className="size-3.5 shrink-0" />
+					<span className="min-w-0 truncate">
+						<Trans>Waiting for {waitingFor}</Trans>
+					</span>
+				</p>
+			)}
+
+			{!waitingFor && phase !== "continued" && (
 				<div className="flex flex-wrap items-center justify-between gap-2">
 					<span className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
 						<ShieldCheck className="size-3.5 shrink-0" />
@@ -128,6 +149,7 @@ export function PluginConnectCardView({
 							<Button onClick={onConnect} size="sm">
 								<ActionLabel
 									account={account}
+									agentName={agentName}
 									displayName={displayName}
 									request={request}
 									step={step}
@@ -149,7 +171,9 @@ export function PluginConnectCardView({
 									<span className="ml-1.5">
 										{step === "connect" && <Trans>Waiting for {account}</Trans>}
 										{step === "install" && <Trans>Installing</Trans>}
-										{step === "turn_on" && <Trans>Turning on</Trans>}
+										{(step === "turn_on" || step === "turn_on_agent") && (
+											<Trans>Turning on</Trans>
+										)}
 									</span>
 								</Button>
 							</>

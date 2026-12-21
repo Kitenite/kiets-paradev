@@ -823,6 +823,15 @@ msgstr "{agentLabel} 不允许你向其子智能体发送消息。"
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} 需要账号才能在云端运行。"
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} 现在可以使用 {displayName} 了。"
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} 需要 {waitingFor} 先设置 {displayName}。"
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} 已从中断处继续。"
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "打开对应工作区时，{agents} 会话会恢复。"
 
@@ -1081,6 +1090,12 @@ msgstr "{displayName} 已连接"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} 已就绪"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} 已设置好，但 {agentName} 还不能使用它。请为 {agentName} 开启它。"
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} 已设置好。请从中断处继续。"
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} 已关闭。请将其开启，以便智能体使用。"
@@ -5631,6 +5646,9 @@ msgstr "连接 {account}"
 
 msgid "Connect {displayName}"
 msgstr "连接 {displayName}"
+
+msgid "Connect {label}"
+msgstr "连接 {label}"
 
 msgid "Connect {name}"
 msgstr "连接 {name}"
@@ -11627,6 +11645,9 @@ msgstr "暂时无法在此读取它的笔记。"
 msgid "Its own branch and copy of the files"
 msgstr "独立的分支和文件副本"
 
+msgid "its owner"
+msgstr "它的所有者"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "同步完成后，其插件会显示出来。"
 
@@ -17510,6 +17531,9 @@ msgstr "重新连接 {account}"
 msgid "Reconnect {displayName}"
 msgstr "重新连接 {displayName}"
 
+msgid "Reconnect {label}"
+msgstr "重新连接 {label}"
+
 msgid "Reconnect {name}"
 msgstr "重新连接 {name}"
 
@@ -23338,11 +23362,16 @@ msgstr "开启“允许通过中继远程访问本设备”"
 msgid "Turn on {displayName}"
 msgstr "开启 {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "为 {agentName} 开启 {displayName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "开启“设计”，然后点击页面上想修改的部分。"
 
 msgid "Turn on Sentry"
 msgstr "开启 Sentry"
+msgid "Turn on for {agentName}"
+msgstr "为 {agentName} 开启"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack对话变成任务，从工作区运行智能体，让队友在工作开始的地方保持同步。"
@@ -23358,6 +23387,9 @@ msgstr "正在开启"
 
 msgid "Turning on {displayName}"
 msgstr "正在开启 {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "正在为 {agentName} 开启 {displayName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24283,6 +24315,9 @@ msgstr "正在等待 {account}"
 
 msgid "Waiting for {name}…"
 msgstr "正在等待 {name}…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "正在等待 {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "正在等待空位…"

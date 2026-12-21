@@ -823,6 +823,15 @@ msgstr "Met {agentLabel} kun je geen berichten naar subagents sturen."
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} heeft een account nodig om in de cloud te kunnen draaien."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} kan {displayName} nu gebruiken."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} heeft {waitingFor} nodig om eerst {displayName} in te stellen."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} ging verder waar het gebleven was."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "{agents}-sessies worden hervat wanneer je hun workspace opent."
 
@@ -1081,6 +1090,12 @@ msgstr "{displayName} is verbonden"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} is klaar"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} is ingesteld, maar {agentName} kan het nog niet gebruiken. Zet het aan voor {agentName}."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} is ingesteld. Ga verder waar je gebleven was."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} staat uit. Zet het aan zodat de agent het kan gebruiken."
@@ -5631,6 +5646,9 @@ msgstr "{account} verbinden"
 
 msgid "Connect {displayName}"
 msgstr "{displayName} verbinden"
+
+msgid "Connect {label}"
+msgstr "{label} koppelen"
 
 msgid "Connect {name}"
 msgstr "{name} verbinden"
@@ -11627,6 +11645,9 @@ msgstr "De notities kunnen hier nog niet worden gelezen."
 msgid "Its own branch and copy of the files"
 msgstr "Een eigen branch en een eigen kopie van de bestanden"
 
+msgid "its owner"
+msgstr "de eigenaar"
+
 msgid "Its plugins appear when the sync finishes."
 msgstr "De plugins verschijnen zodra de synchronisatie klaar is."
 
@@ -17510,6 +17531,9 @@ msgstr "{account} opnieuw verbinden"
 msgid "Reconnect {displayName}"
 msgstr "{displayName} opnieuw verbinden"
 
+msgid "Reconnect {label}"
+msgstr "{label} opnieuw koppelen"
+
 msgid "Reconnect {name}"
 msgstr "{name} opnieuw verbinden"
 
@@ -23338,11 +23362,16 @@ msgstr "Zet “Externe toegang tot dit apparaat via de relay toestaan” aan"
 msgid "Turn on {displayName}"
 msgstr "{displayName} aanzetten"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "{displayName} aanzetten voor {agentName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zet Design aan en klik op het deel van de pagina dat je wilt wijzigen."
 
 msgid "Turn on Sentry"
 msgstr "Sentry inschakelen"
+msgid "Turn on for {agentName}"
+msgstr "Aanzetten voor {agentName}"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Zet Slack-gesprekken om in taken, laat agents draaien vanuit je werkruimte en houd teamgenoten op de hoogte waar het werk begint."
@@ -23358,6 +23387,9 @@ msgstr "Aanzetten"
 
 msgid "Turning on {displayName}"
 msgstr "{displayName} aanzetten…"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "{displayName} wordt aangezet voor {agentName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -24283,6 +24315,9 @@ msgstr "Wachten op {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Wachten op {name}…"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Wachten op {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Wachten op een vrije plek…"
