@@ -9,7 +9,7 @@ const meta = {
 		approval: SEND_EMAIL,
 		appLabel: "Gmail",
 		devName: "Pip",
-		ownerName: "Kiet",
+		ownerName: "Priya",
 		isOwner: true,
 		onAnswer: fn(),
 	},
@@ -43,7 +43,7 @@ export const PendingForOthers: Story = {
 	args: { isOwner: false },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.getByText("Waiting for Kiet to answer")).toBeVisible();
+		await expect(canvas.getByText("Waiting for Priya to answer")).toBeVisible();
 		await expect(canvas.queryByRole("button", { name: "Allow" })).toBeNull();
 	},
 };

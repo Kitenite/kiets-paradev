@@ -159,7 +159,7 @@ export function DevPluginsDialogView({
 	);
 	return (
 		<Dialog open onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-md">
+			<DialogContent className="sm:max-w-xl">
 				<DialogHeader>
 					<DialogTitle>
 						<Trans>Plugins for {dev.name}</Trans>

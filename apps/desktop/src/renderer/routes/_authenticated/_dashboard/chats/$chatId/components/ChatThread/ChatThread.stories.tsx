@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ChatState, Message, Question } from "@superset/chats-core";
+import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
 import { expect, fn, within } from "storybook/test";
 import { SEND_EMAIL } from "../MessageItem/components/DevApprovalCard/components/DevApprovalCardView/fixtures";
 import { ChatThread } from "./ChatThread";
@@ -219,5 +220,34 @@ export const DeniedThenFailed: Story = {
 		await expect(
 			canvas.queryByRole("button", { name: "Stop Relay" }),
 		).toBeNull();
+	},
+};
+
+export const AppProblemNote: Story = {
+	decorators: [
+		(Story) => (
+			<StoryRouter>
+				<Story />
+			</StoryRouter>
+		),
+	],
+	args: {
+		state: withMessages([
+			asked,
+			{
+				id: "message-app-problem",
+				chatId: CHAT_ID,
+				authorId: null,
+				text: "Relay says: Gmail couldn't be opened. Reconnect it in Plugins, then ask again.",
+				at: AT,
+			},
+		]),
+		working: [],
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			await canvas.findByRole("button", { name: "Reconnect" }),
+		).toBeVisible();
 	},
 };

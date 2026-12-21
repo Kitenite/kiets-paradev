@@ -8,7 +8,7 @@ export const SEND_EMAIL: AppApproval = {
 	arguments: {
 		to: ["maya@acme.dev"],
 		subject: "Notes from Thursday's planning call",
-		body: "Hi Maya,\n\nHere are the three decisions we made and who owns each one.\n\nBest,\nKiet",
+		body: "Hi Maya,\n\nHere are the three decisions we made and who owns each one.\n\nBest,\nPriya",
 	},
 	status: "pending",
 	always: false,
