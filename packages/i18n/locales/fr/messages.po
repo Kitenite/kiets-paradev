@@ -823,6 +823,15 @@ msgstr "{agentLabel} ne vous permet pas d'envoyer des messages à ses sous-agent
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} a besoin d'un compte pour s'exécuter dans le cloud."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} peut maintenant utiliser {displayName}."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} a besoin que {waitingFor} configure d’abord {displayName}."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} a repris là où il s’était arrêté."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Les sessions {agents} reprennent quand vous ouvrez leur espace de travail."
 
@@ -1067,6 +1076,12 @@ msgstr "{daysRemaining, plural, one {Votre compte est désactivé et sera défin
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} n'a pas pu terminer cette réponse."
+
+msgid "{devName} is waiting"
+msgstr "{devName} attend"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} commence maintenant et vous le rappelle à ce moment-là"
 
@@ -1078,6 +1093,12 @@ msgstr "{displayName} est connecté"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} est prêt"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} est configuré, mais {agentName} ne peut pas encore l’utiliser. Activez-le pour {agentName}."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} est configuré. Reprends là où tu t’étais arrêté."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} est désactivé. Activez-le pour que l'agent puisse l'utiliser."
@@ -1433,6 +1454,9 @@ msgstr "Aucun client OAuth n'est encore configuré pour {plugin} sur ce déploie
 
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} n'est plus installé."
+
+msgid "{position} of {total}"
+msgstr "{position} sur {total}"
 
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
@@ -2878,8 +2902,14 @@ msgstr "Tous les espaces de travail"
 msgid "Allow"
 msgstr "Autoriser"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "Autoriser {devName} à {action} dans {appLabel} ?"
+
 msgid "Allow access through the relay"
 msgstr "Autoriser l'accès via le relais"
+
+msgid "Allow all"
+msgstr "Tout autoriser"
 
 msgid "Allow for session"
 msgstr "Autoriser pour la session"
@@ -2955,6 +2985,15 @@ msgstr "Également : @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Également : @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "Toujours autoriser"
+
+msgid "Always allow for {appLabel}"
+msgstr "Toujours autoriser pour {appLabel}"
+
+msgid "Always allowed"
+msgstr "Toujours autorisé"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Sachez toujours quel agent a besoin de vous, grâce à des notifications qui mènent directement à l'agent bloqué."
@@ -3039,6 +3078,12 @@ msgstr "un autre appareil"
 
 msgid "Another row already uses this name."
 msgstr "Une autre ligne utilise déjà ce nom."
+
+msgid "Answer “{part}”"
+msgstr "Répondez à « {part} »"
+
+msgid "Answer all {count} questions"
+msgstr "Répondez aux {count} questions"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Répondez aux questions dans le terminal ci-dessous, comme un mot de passe."
@@ -3285,6 +3330,10 @@ msgstr "Revue approuvée"
 msgid "Apps"
 msgstr "Applications"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "Apps"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3428,6 +3477,9 @@ msgstr "Demandez à un agent d'en publier une depuis l'application de bureau."
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Demander avant de fermer un terminal, un onglet ou un port dans lequel un processus est encore en cours"
 
+msgid "Ask first"
+msgstr "Demander d'abord"
+
 msgid "Ask for approval"
 msgstr "Demander une approbation"
 
@@ -3457,6 +3509,9 @@ msgstr "Demandez ce que font vos agents, ou dites à l'un d'eux quoi faire ensui
 
 msgid "Asked <0>{name}</0>"
 msgstr "A demandé à <0>{name}</0>"
+
+msgid "Asked again"
+msgstr "Redemandé"
 
 msgid "Asked for a code?"
 msgstr "Un code vous est demandé ?"
@@ -4522,6 +4577,9 @@ msgstr "Changelog"
 msgid "Changes"
 msgstr "Modifications"
 
+msgid "Changes in {appLabel}"
+msgstr "Modifications dans {appLabel}"
+
 msgid "Changes load when the workspace wakes up"
 msgstr "Les modifications se chargent au réveil de l’espace de travail"
 
@@ -4703,6 +4761,9 @@ msgstr "Vérification des pull requests de {what}"
 
 msgid "Checking the download…"
 msgstr "Vérification du téléchargement…"
+
+msgid "Checking with {asked}…"
+msgstr "Vérifie avec {asked}…"
 
 msgid "Checking with the provider."
 msgstr "Vérification auprès du fournisseur."
@@ -5619,6 +5680,9 @@ msgstr "Connecter {account}"
 msgid "Connect {displayName}"
 msgstr "Connecter {displayName}"
 
+msgid "Connect {label}"
+msgstr "Connecter {label}"
+
 msgid "Connect {name}"
 msgstr "Connecter {name}"
 
@@ -5794,6 +5858,10 @@ msgstr "Connexion à {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Connexion au bureau…"
 
+msgid "Connecting…"
+msgstr "Connexion…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "Connexion…"
 
@@ -6846,6 +6914,9 @@ msgstr "Impossible d'envoyer la réponse"
 msgid "Couldn't send to agent"
 msgstr "Impossible d'envoyer à l'agent"
 
+msgid "Couldn't send your answer"
+msgstr "Impossible d'envoyer votre réponse"
+
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "Impossible d'envoyer votre message. Il est de retour dans la zone de saisie."
 
@@ -6888,6 +6959,9 @@ msgstr "Impossible de démarrer l'espace de travail"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Impossible d’arrêter la redirection du port {portNumber}"
 
+msgid "Couldn't stop it"
+msgstr "Impossible de l'arrêter"
+
 msgid "Couldn't stop the background task"
 msgstr "Impossible d'arrêter la tâche en arrière-plan"
 
@@ -6908,6 +6982,9 @@ msgstr "Impossible de synchroniser le nom de l'onglet avec les autres appareils"
 
 msgid "Couldn't take a screenshot"
 msgstr "Impossible de faire la capture d’écran"
+
+msgid "Couldn't try again"
+msgstr "Impossible de réessayer"
 
 msgid "Couldn't try the move again"
 msgstr "Impossible de relancer le déplacement"
@@ -7866,6 +7943,10 @@ msgstr "Destructif"
 msgid "Detached"
 msgstr "Détachée"
 
+msgid "Details"
+msgstr "Détails"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "Détails"
 
@@ -9585,6 +9666,10 @@ msgstr "Le fichier a été supprimé sur le disque. Vous avez encore des modific
 msgid "Files"
 msgstr "Fichiers"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "Fichiers"
+
 msgid "Files & Editor"
 msgstr "Fichiers et éditeur"
 
@@ -9701,6 +9786,9 @@ msgstr "Rechercher dans ce chat"
 
 msgid "Find is not available for this page"
 msgstr "La recherche n’est pas disponible pour cette page"
+
+msgid "find the right tool"
+msgstr "trouver le bon outil"
 
 msgid "Finder"
 msgstr "Finder"
@@ -10574,6 +10662,9 @@ msgstr "Masquer le terminal"
 
 msgid "Hide text"
 msgstr "Masquer le texte"
+
+msgid "Hide the full request"
+msgstr "Masquer la requête complète"
 
 msgid "Hide workspace activity"
 msgstr "Masquer l'activité de l'espace de travail"
@@ -11548,6 +11639,12 @@ msgstr "Cela prend quelques minutes, et vous pouvez garder T3 Code installé pen
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Cela prend quelques minutes. Sur Conductor Cloud ? Commencez par le <0>guide cloud</0>."
 
+msgid "It took too long and was stopped."
+msgstr "Cela a pris trop de temps et a été arrêté."
+
+msgid "It was busy with other work for too long."
+msgstr "Il était occupé par d'autres tâches depuis trop longtemps."
+
 msgid "It will open once the connection is back."
 msgstr "La page s'ouvrira au retour de la connexion."
 
@@ -11569,6 +11666,9 @@ msgstr "Ses discussions n'ont pas été déplacées et se trouvent toujours dans
 msgid "Its comments and history go with it."
 msgstr "Ses commentaires et son historique seront aussi supprimés."
 
+msgid "Its computer didn't start."
+msgstr "Son ordinateur n'a pas démarré."
+
 msgid "Its connected accounts were disconnected."
 msgstr "Ses comptes connectés ont été déconnectés."
 
@@ -11583,6 +11683,9 @@ msgstr "Ses notes ne peuvent pas encore être lues ici."
 
 msgid "Its own branch and copy of the files"
 msgstr "Sa propre branche et sa propre copie des fichiers"
+
+msgid "its owner"
+msgstr "son propriétaire"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Ses plugins apparaissent à la fin de la synchronisation."
@@ -13611,6 +13714,9 @@ msgstr "Page suivante"
 msgid "Next question"
 msgstr "Question suivante"
 
+msgid "Next request"
+msgstr "Requête suivante"
+
 msgid "Next Right Sidebar Tab"
 msgstr "Onglet suivant de la barre latérale droite"
 
@@ -14546,6 +14652,9 @@ msgstr "Rien à relancer"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Rien de publié sur les 30 derniers jours pour l'instant. Votre rang apparaîtra dès que l'usage de cette machine sera synchronisé, publié sous <0>{handle}</0>."
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "Rien ne s'exécute avant votre réponse. {devName} attend jusqu'à {waitsUntil}."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Rien à connecter : il fonctionne seul."
 
@@ -14649,6 +14758,10 @@ msgstr "Quota officiel · actualisé toutes les 5 min"
 msgid "offline"
 msgstr "hors ligne"
 
+msgid "Offline"
+msgstr "Hors ligne"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "Hors ligne"
 
@@ -14772,6 +14885,9 @@ msgstr "En ligne maintenant"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Seuls les administrateurs de {organizationName} peuvent inviter de nouvelles personnes"
+
+msgid "Only {ownerName} can answer this"
+msgstr "Seul·e {ownerName} peut répondre"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Seul un propriétaire de l'organisation peut changer de forfait."
@@ -15389,6 +15505,9 @@ msgstr "Ouvrir ce lien ?"
 
 msgid "Open this run's workspace"
 msgstr "Ouvrir l'espace de travail de cette exécution"
+
+msgid "Open until {until}"
+msgstr "Ouverte jusqu’à {until}"
 
 msgid "Open workspace"
 msgstr "Ouvrir l'espace de travail"
@@ -16260,6 +16379,12 @@ msgstr "Choisissez-en autant que vous voulez"
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Choisissez-en un dans l'application Paradev. Il est enregistré dans votre compte."
 
+msgid "Pick one of the options for “{part}”"
+msgstr "Choisissez l’une des options pour « {part} »"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "Choisissez une seule réponse pour « {part} »"
+
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Choisissez des dépôts. Un agent les installe ensuite et les fait tourner dans le cloud."
 
@@ -16629,6 +16754,9 @@ msgstr "Prompts précédents"
 
 msgid "Previous question"
 msgstr "Question précédente"
+
+msgid "Previous request"
+msgstr "Requête précédente"
 
 msgid "Previous Right Sidebar Tab"
 msgstr "Onglet précédent de la barre latérale droite"
@@ -17230,6 +17358,9 @@ msgstr "Lisez-la sur votre téléphone"
 msgid "Read MCP servers again"
 msgstr "Relire les serveurs MCP"
 
+msgid "Read only"
+msgstr "Lecture seule"
+
 msgctxt "Paradev tool"
 msgid "Read page"
 msgstr "Page lue"
@@ -17462,6 +17593,9 @@ msgstr "Reconnecter {account}"
 
 msgid "Reconnect {displayName}"
 msgstr "Reconnecter {displayName}"
+
+msgid "Reconnect {label}"
+msgstr "Reconnecter {label}"
 
 msgid "Reconnect {name}"
 msgstr "Reconnecter {name}"
@@ -18632,6 +18766,9 @@ msgstr "Exécutez plus de 10 agents de programmation en parallèle sur votre mac
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Exécutez plus de 10 agents de code en parallèle sur votre machine."
 
+msgid "run a command"
+msgstr "exécuter une commande"
+
 msgid "Run again"
 msgstr "Relancer"
 
@@ -19034,6 +19171,9 @@ msgstr "Défiler vers le bas"
 
 msgid "SDK & public API"
 msgstr "SDK et API publique"
+
+msgid "search"
+msgstr "rechercher"
 
 msgid "Search"
 msgstr "Rechercher"
@@ -20424,6 +20564,10 @@ msgstr "Taille"
 msgid "Skeleton"
 msgstr "Squelette"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "Croquis"
+
 msgid "Skill"
 msgstr "Compétence"
 
@@ -20598,6 +20742,9 @@ msgstr "Une erreur est survenue"
 
 msgid "Something went wrong during the move."
 msgstr "Une erreur s’est produite pendant le déplacement."
+
+msgid "Something went wrong on its side."
+msgstr "Un problème est survenu de son côté."
 
 msgid "Something went wrong."
 msgstr "Une erreur est survenue."
@@ -21047,6 +21194,10 @@ msgstr "Toujours en cours — les gros dépôts peuvent prendre quelques minutes
 msgid "Stop"
 msgstr "Arrêter"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "Arrêter"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "Arrêter {0}"
@@ -21117,6 +21268,9 @@ msgstr "Arrêt du suivi de page"
 
 msgid "Stopping the agent in {what}"
 msgstr "Arrêt de l’agent dans {what}"
+
+msgid "Stopping…"
+msgstr "Arrêt…"
 
 msgid "Stops the agent and sends this now"
 msgstr "Arrête l'agent et envoie ceci maintenant"
@@ -21618,6 +21772,10 @@ msgstr "terminal"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgctxt "a Dev's tool"
+msgid "Terminal"
+msgstr "Terminal"
+
 msgid "Terminal agent launch configuration"
 msgstr "Configuration de lancement de l'agent de terminal"
 
@@ -21740,6 +21898,9 @@ msgstr "Cet identifiant d'hôte est réservé aux espaces de travail cloud."
 
 msgid "That invitation is no longer pending"
 msgstr "Cette invitation n’est plus en attente"
+
+msgid "That isn't one of the options for “{part}”"
+msgstr "Ce n’est pas l’une des options pour « {part} »"
 
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "Ce ticket Linear n'existe pas ou vous n'y avez pas accès."
@@ -22885,6 +23046,9 @@ msgstr "Effort de raisonnement approfondi"
 msgid "Thought for a few seconds"
 msgstr "A réfléchi quelques secondes"
 
+msgid "Thought for a moment"
+msgstr "A réfléchi un instant"
+
 msgid "Thread not found"
 msgstr "Fil introuvable"
 
@@ -23237,6 +23401,9 @@ msgstr "Essayer"
 msgid "Try saying"
 msgstr "Essayez de dire"
 
+msgid "Trying again…"
+msgstr "Nouvel essai…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23261,8 +23428,14 @@ msgstr "Activez « Autoriser l'accès distant à cet appareil via le relais »"
 msgid "Turn on {displayName}"
 msgstr "Activer {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "Activer {displayName} pour {agentName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Activez Design et cliquez sur la partie de la page à modifier."
+
+msgid "Turn on for {agentName}"
+msgstr "Activer pour {agentName}"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Transformez les conversations Slack en tâches, exécutez des agents depuis votre espace de travail et tenez vos coéquipiers informés là où le travail commence."
@@ -23278,6 +23451,9 @@ msgstr "Activation"
 
 msgid "Turning on {displayName}"
 msgstr "Activation de {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "Activation de {displayName} pour {agentName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -23762,6 +23938,10 @@ msgstr "Mise à jour de l'espace de travail"
 msgid "Updating…"
 msgstr "Mise à jour…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "Mise à jour…"
+
 msgid "Upgrade"
 msgstr "Passer à ce forfait"
 
@@ -23983,6 +24163,9 @@ msgstr "Utilise votre forfait ChatGPT. Vous approuvez un code court."
 msgid "Uses your plan's limits."
 msgstr "Utilise les limites de votre forfait."
 
+msgid "Using {app}…"
+msgstr "Utilise {app}…"
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId ne correspond pas au projet de l'espace de travail"
 
@@ -24131,6 +24314,9 @@ msgstr "Voir la pile {stackNumber}, pull request {position} sur {size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "Voir la pile, pull request {position} sur {size}"
 
+msgid "View the full request"
+msgstr "Voir la requête complète"
+
 msgid "View usage"
 msgstr "Voir l'utilisation"
 
@@ -24197,6 +24383,12 @@ msgstr "En attente de {account}"
 msgid "Waiting for {name}…"
 msgstr "En attente de {name}…"
 
+msgid "Waiting for {ownerName} to answer"
+msgstr "En attente de la réponse de {ownerName}"
+
+msgid "Waiting for {waitingFor}"
+msgstr "En attente de {waitingFor}"
+
 msgid "Waiting for a free slot…"
 msgstr "En attente d'une place libre…"
 
@@ -24206,6 +24398,9 @@ msgstr "En attente des données d’activité"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Attente de l'agent"
+
+msgid "Waiting for an answer…"
+msgstr "En attente d'une réponse…"
 
 msgid "Waiting for approval…"
 msgstr "En attente d'approbation…"
@@ -24858,6 +25053,9 @@ msgctxt "shell intent"
 msgid "Writing"
 msgstr "Écriture de"
 
+msgid "Writing a reply…"
+msgstr "Rédige une réponse…"
+
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "Écrire du code n'est plus là où passent les heures d'ingénierie. Le lire, si. Les équipes qui ont adopté les agents en parallèle en 2025 ont heurté le mur les premières : dix agents produisent avant midi plus de diffs qu'une équipe ne peut honnêtement en relire d'ici vendredi."
 
@@ -25166,6 +25364,9 @@ msgstr "Vos abonnements et clés d'agents"
 msgid "Your answer"
 msgstr "Votre réponse"
 
+msgid "Your answer will start a new reply"
+msgstr "Votre réponse lancera une nouvelle réponse"
+
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Votre abonnement AWS Marketplace est actif"
 
@@ -25183,6 +25384,9 @@ msgstr "Votre utilisation du cloud"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "Vos espaces de travail cloud ne pourront plus accéder à cet hôte."
+
+msgid "Your Dev"
+msgstr "Votre Dev"
 
 msgid "Your download starts automatically."
 msgstr "Votre téléchargement démarre automatiquement."

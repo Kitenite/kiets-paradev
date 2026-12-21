@@ -48,6 +48,7 @@ export const toDev = (m: ApiDev): Dev => ({
 		: {}),
 	...(m.paradevAccess !== undefined ? { paradevAccess: m.paradevAccess } : {}),
 	...(m.plugins !== undefined ? { plugins: m.plugins } : {}),
+	...(m.pluginLevels !== undefined ? { pluginLevels: m.pluginLevels } : {}),
 });
 
 export function toChat(g: ApiGroup, links: ApiGroupDev[]): Chat {
@@ -80,6 +81,7 @@ export const toMessage = (m: ApiMessage): Message => ({
 		: {}),
 	...(m.turnId ? { turnId: m.turnId } : {}),
 	...(m.question ? { question: m.question } : {}),
+	...(m.failure ? { failure: m.failure } : {}),
 	...(m.file ? { file: m.file } : {}),
 	...(m.replyTo ? { replyTo: m.replyTo } : {}),
 	...(m.voice ? { voice: m.voice } : {}),

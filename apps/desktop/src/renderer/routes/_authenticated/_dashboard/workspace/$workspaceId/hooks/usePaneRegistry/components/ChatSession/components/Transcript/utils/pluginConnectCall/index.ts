@@ -1,1 +1,1 @@
-export { type PluginConnectCall, pluginConnectCall } from "./pluginConnectCall";
+export { pluginConnectCall } from "./pluginConnectCall";

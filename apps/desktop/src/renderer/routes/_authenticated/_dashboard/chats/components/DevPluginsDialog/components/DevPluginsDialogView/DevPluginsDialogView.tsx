@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { Dev } from "@superset/chats-core";
+import type { Dev, PluginLevel } from "@superset/chats-core";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
+import { Badge } from "@superset/ui/badge";
 import { Button } from "@superset/ui/button";
 import { Checkbox } from "@superset/ui/checkbox";
 import {
@@ -11,14 +12,18 @@ import {
 	DialogTitle,
 } from "@superset/ui/dialog";
 import { Switch } from "@superset/ui/switch";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { LuLoader } from "react-icons/lu";
 import { PluginIcon } from "renderer/components/PluginIcon";
+import type { PluginConnection } from "../../utils/pluginConnection";
+import { PluginLevelSelect } from "./components/PluginLevelSelect";
 
 interface InstalledPlugin {
 	name: string;
 	displayName: string;
 	accounts: string[];
+	/** Null for a plugin with no account, or while it loads. */
+	connection: PluginConnection | null;
 }
 
 interface DevPluginsDialogViewProps {
@@ -27,12 +32,15 @@ interface DevPluginsDialogViewProps {
 	installed: InstalledPlugin[] | undefined;
 	hasLoadError: boolean;
 	onRetryLoad: () => void;
+	/** Opens the sign-in for a plugin's account. */
+	onConnect: (plugin: string) => void;
 	onGetMorePlugins: () => void;
 	onOpenChange: (open: boolean) => void;
 	/** Resolves to whether it saved. */
 	onSave: (patch: {
 		paradevAccess: boolean;
 		plugins: string[];
+		pluginLevels: Record<string, PluginLevel>;
 	}) => Promise<boolean>;
 }
 
@@ -41,6 +49,7 @@ export function DevPluginsDialogView({
 	installed,
 	hasLoadError,
 	onRetryLoad,
+	onConnect,
 	onGetMorePlugins,
 	onOpenChange,
 	onSave,
@@ -50,6 +59,7 @@ export function DevPluginsDialogView({
 		dev.paradevAccess ?? false,
 	);
 	const [plugins, setPlugins] = useState(dev.plugins ?? []);
+	const [pluginLevels, setPluginLevels] = useState(dev.pluginLevels ?? {});
 	const [isBusy, setBusy] = useState(false);
 	const installedNames = installed?.map((plugin) => plugin.name) ?? [];
 	const isAllOn =
@@ -68,7 +78,7 @@ export function DevPluginsDialogView({
 	const save = async () => {
 		if (isBusy) return;
 		setBusy(true);
-		const isSaved = await onSave({ paradevAccess, plugins });
+		const isSaved = await onSave({ paradevAccess, plugins, pluginLevels });
 		setBusy(false);
 		if (isSaved) onOpenChange(false);
 	};
@@ -79,31 +89,77 @@ export function DevPluginsDialogView({
 		detail: string | null,
 		isOn: boolean,
 		onChange: (isOn: boolean) => void,
+		connection: PluginConnection | null = null,
+		level: ReactNode = null,
 	) => (
-		<label
+		<div
 			key={key}
-			htmlFor={`dev-plugin-${key}`}
 			className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-fill-hover"
 		>
-			<PluginIcon pluginName={icon} className="size-6" />
-			<span className="flex min-w-0 flex-1 flex-col">
-				<span className="truncate font-medium text-sm">{label}</span>
-				{detail && (
-					<span className="truncate text-muted-foreground text-xs">
-						{detail}
+			<label
+				htmlFor={`dev-plugin-${key}`}
+				className="flex min-w-0 flex-1 items-center gap-3"
+			>
+				<PluginIcon pluginName={icon} className="size-6" />
+				<span className="flex min-w-0 flex-1 flex-col">
+					<span className="flex min-w-0 items-center gap-2">
+						<span className="truncate font-medium text-sm">{label}</span>
+						{connection === "connected" && (
+							<Badge className="shrink-0" variant="secondary">
+								<Trans>Connected</Trans>
+							</Badge>
+						)}
+						{connection === "not_connected" && (
+							<Badge className="shrink-0" variant="outline">
+								<Trans>Not connected</Trans>
+							</Badge>
+						)}
+						{connection === "reconnect" && (
+							<Badge
+								className="shrink-0 border-warning/40 text-warning"
+								variant="outline"
+							>
+								<Trans>Reconnect required</Trans>
+							</Badge>
+						)}
 					</span>
-				)}
-			</span>
+					{detail && (
+						<span className="truncate text-muted-foreground text-xs">
+							{detail}
+						</span>
+					)}
+				</span>
+			</label>
+			{(connection === "not_connected" || connection === "reconnect") && (
+				<Button
+					type="button"
+					size="sm"
+					variant="outline"
+					aria-label={
+						connection === "reconnect"
+							? t({ message: `Reconnect ${label}` })
+							: t({ message: `Connect ${label}` })
+					}
+					onClick={() => onConnect(key)}
+				>
+					{connection === "reconnect" ? (
+						<Trans>Reconnect</Trans>
+					) : (
+						<Trans>Connect</Trans>
+					)}
+				</Button>
+			)}
+			{isOn && level}
 			<Switch
 				id={`dev-plugin-${key}`}
 				checked={isOn}
 				onCheckedChange={onChange}
 			/>
-		</label>
+		</div>
 	);
 	return (
 		<Dialog open onOpenChange={onOpenChange}>
-			<DialogContent className="sm:max-w-md">
+			<DialogContent className="sm:max-w-xl">
 				<DialogHeader>
 					<DialogTitle>
 						<Trans>Plugins for {dev.name}</Trans>
@@ -154,6 +210,17 @@ export function DevPluginsDialogView({
 											? [...current, plugin.name]
 											: current.filter((name) => name !== plugin.name),
 									),
+								plugin.connection,
+								<PluginLevelSelect
+									appLabel={plugin.displayName}
+									level={pluginLevels[plugin.name] ?? "ask"}
+									onChange={(level) =>
+										setPluginLevels((current) => ({
+											...current,
+											[plugin.name]: level,
+										}))
+									}
+								/>,
 							),
 						)}
 						{!installed && (

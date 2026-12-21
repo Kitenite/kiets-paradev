@@ -34,7 +34,13 @@ import {
 	markTaskTurnEnded,
 	taskTurnText,
 } from "../tasks/task-turn";
-import { messageView, sharedFiles, toQuestion, toUser } from "../views";
+import {
+	isSkipped,
+	messageView,
+	sharedFiles,
+	toQuestion,
+	toUser,
+} from "../views";
 import { devPlugins, mayUseParadev, turnApps } from "./app-access";
 import { type BoxKeys, signBoxCredential } from "./box-tokens";
 import type { Box, BoxProvider, RunnerClient, TurnStart } from "./boxes";
@@ -209,6 +215,55 @@ export async function enqueueTurn(
 		),
 	);
 	await startRun(deps, turnId);
+}
+
+/**
+ * A person stopped a Dev's work in a group: its queued and running turns there end as a newer message would end
+ * them, with no note. A task's turn and one Dev's ask of another are left to finish.
+ */
+export async function stopTurns(
+	deps: TurnDeps,
+	target: { agentId: string; groupId: string },
+): Promise<number> {
+	const stopped = await db
+		.update(chatsTurns)
+		.set({ superseded: true })
+		.where(
+			and(
+				eq(chatsTurns.agentId, target.agentId),
+				eq(chatsTurns.groupId, target.groupId),
+				inArray(chatsTurns.status, ["queued", "running"]),
+				isNull(chatsTurns.parentTurnId),
+				isNull(chatsTurns.taskId),
+			),
+		)
+		.returning({ id: chatsTurns.id, status: chatsTurns.status });
+	await Promise.all(
+		stopped.map((turn) =>
+			turn.status === "running"
+				? deps.turnRuns.settled(turn.id)
+				: deps.turnRuns.free(turn.id),
+		),
+	);
+	return stopped.length;
+}
+
+/** Why a failed turn cannot run again; null when it can: it answered a person's message, and its Dev is still in the chat. */
+export async function retryRefusal(turn: TurnRow): Promise<string | null> {
+	if (turn.status !== "ended" || !turn.error) return "That reply did not fail";
+	if (!turn.messageId || turn.parentTurnId) {
+		return "Only a reply to a message can be tried again";
+	}
+	const [link] = await db
+		.select({ id: chatsGroupAgents.agentId })
+		.from(chatsGroupAgents)
+		.where(
+			and(
+				eq(chatsGroupAgents.groupId, turn.groupId),
+				eq(chatsGroupAgents.agentId, turn.agentId),
+			),
+		);
+	return link ? null : "That Dev is no longer in this chat";
 }
 
 /** A turn got no run, and was ended with a note saying so. */
@@ -964,8 +1019,9 @@ export async function enqueueAnswerTurn(
 		["From", by.name],
 		["Time", formatTime(question.answeredAt ?? question.createdAt)],
 	])}\n${REPLY_HINT}`;
-	const said =
-		question.kind === "form"
+	const said = isSkipped(question)
+		? `You asked: ${question.title}\n${by.name} skipped the question without an answer.`
+		: question.kind === "form"
 			? `${by.name} answered your questions:\n${formAnswered(question)}`
 			: `You asked: ${question.title}\n${
 					question.kind === "confirm"
@@ -1427,14 +1483,18 @@ export async function finishTurn(
 	return outcomeOf(await findTurn(turnId));
 }
 
-/** A line with no author, which clients show as a centred note. */
+/**
+ * A line with no author that names the failed turn: newer clients draw it in the Dev's row with "Try again",
+ * older ones as a centred note.
+ */
 const postNote = (turn: TurnRow, error: string) =>
-	postDevNote(turn, `couldn't reply: ${error}`);
+	postDevNote(turn, `couldn't reply: ${error}`, { turnId: turn.id });
 
 /** A line about a Dev, shown as a note in its chat: no author, centred. */
 export async function postDevNote(
 	turn: { agentId: string; groupId: string },
 	said: string,
+	opts: { turnId?: string } = {},
 ) {
 	const [agent] = await db
 		.select({ name: chatsAgents.name })
@@ -1445,6 +1505,7 @@ export async function postDevNote(
 		.values({
 			groupId: turn.groupId,
 			text: `${agent?.name ?? "The Dev"} ${said}`,
+			turnId: opts.turnId,
 		})
 		.returning();
 	if (!note) return;

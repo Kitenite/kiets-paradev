@@ -2,6 +2,7 @@ import type { SessionUpdate } from "@agentclientprotocol/sdk";
 import type {
 	CallRecord,
 	McpServer,
+	PluginLevel,
 	Question,
 	RepeatDraft,
 	ReplyQuote,
@@ -12,6 +13,7 @@ import type {
 	TaskRepeat,
 	TaskStatus,
 	TaskViewSpec,
+	TurnFailure,
 	VoiceNote,
 } from "@superset/chats-core";
 
@@ -65,6 +67,8 @@ export interface ApiDev {
 	paradevAccess?: boolean;
 	/** The owner's plugins it may use, by name; only for the owner. */
 	plugins?: string[];
+	/** Core's `Dev.pluginLevels`; only for the owner, absent from servers before approvals. */
+	pluginLevels?: Record<string, PluginLevel>;
 	/** Its chosen look (core's `DEV_LOOK_IDS`), null when dressed by its words; absent from servers before looks. */
 	look?: string | null;
 	/** Its voice (core's `DEV_VOICES`), null for the default; absent from servers before voices. */
@@ -93,6 +97,8 @@ export interface ApiMessage {
 	turnId?: string | null;
 	/** Set on a Dev's question; the message renders as its card. */
 	question?: ApiQuestion;
+	/** Set on the note about a failed Dev turn; absent from older servers and older notes. */
+	failure?: TurnFailure;
 	/** Set when the message shares a file; the API sends core's `SharedFile` as is. */
 	file?: SharedFile;
 	/** Set on a reply: the quoted message, as core's `ReplyQuote`; absent from servers older than replies. */

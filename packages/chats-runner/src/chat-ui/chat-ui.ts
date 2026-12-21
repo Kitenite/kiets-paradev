@@ -69,6 +69,8 @@ export type QuestionStatus =
 			answer: string;
 			typed: boolean;
 			answers?: FormAnswer[] | null;
+			/** The person skipped it; absent from APIs that predate skipping. */
+			skipped?: boolean;
 	  }
 	| { status: "expired" | "cancelled" };
 
@@ -193,9 +195,11 @@ export function createChatUi(opts: {
 		});
 		const settle = (result: Settled) => {
 			const text =
-				result.status === "answered"
-					? `Answer: ${result.answer}`
-					: SETTLED_TEXT[result.status];
+				result.status !== "answered"
+					? SETTLED_TEXT[result.status]
+					: result.skipped
+						? "Skipped"
+						: `Answer: ${result.answer}`;
 			opts.onUpdate({
 				sessionUpdate: "tool_call_update",
 				toolCallId,
@@ -271,6 +275,8 @@ export function createChatUi(opts: {
 				{ kind: "confirm", title, body: message },
 				dialog,
 			);
+			if (result.status === "answered" && result.skipped)
+				throw new QuestionSkippedError(title);
 			return result.status === "answered" && result.answer === "yes";
 		},
 		async input(title, placeholder, dialog) {
@@ -339,6 +345,15 @@ export function createChatUi(opts: {
 		getToolsExpanded: () => false,
 		setToolsExpanded() {},
 	};
+}
+
+/** A yes/no question the person skipped: pi's confirm has only true or false, and a skip is neither. */
+export class QuestionSkippedError extends Error {
+	constructor(title: string) {
+		super(
+			`They skipped the question "${title}" without answering yes or no. Don't take it as a no; don't ask it again.`,
+		);
+	}
 }
 
 /** An API error with its status, so the dialog can tell a refusal from a dropped connection. */

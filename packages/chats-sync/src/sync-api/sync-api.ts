@@ -1,6 +1,7 @@
 import type {
 	FolderEntry,
 	McpServer,
+	PluginLevel,
 	QuestionPartAnswer,
 	RegistryCard,
 	RegistryListing,
@@ -99,6 +100,8 @@ export interface DevPatch {
 	voice?: string | null;
 	paradevAccess?: boolean;
 	plugins?: string[];
+	/** Replaces the whole map; see core's `Dev.pluginLevels`. */
+	pluginLevels?: Record<string, PluginLevel>;
 }
 
 /** A send is repeated with its clientId when it times out, so a dead connection is given up on well before iOS's 60 s. */
@@ -165,7 +168,8 @@ export function createSyncApi(baseUrl: string, token: string) {
 			questionId: string,
 			body:
 				| { answer: string; typed: boolean }
-				| { answers: QuestionPartAnswer[] },
+				| { answers: QuestionPartAnswer[] }
+				| { skip: true },
 		) =>
 			call<{ question: ApiQuestion }>(`/questions/${questionId}/answer`, {
 				method: "POST",

@@ -1,4 +1,5 @@
 import {
+	type AppApproval,
 	describeDev,
 	ownedByGroup,
 	parseMentionTokens,
@@ -6,6 +7,7 @@ import {
 	type ReplyQuote,
 	renderMentions,
 	type SharedFile,
+	type TurnFailure,
 } from "@superset/chats-core";
 import type {
 	ApiDev,
@@ -17,20 +19,23 @@ import type {
 import { db } from "@superset/db/client";
 import {
 	chatsAgents,
+	type chatsAppApprovals,
 	type chatsGroupAgents,
 	chatsMessages,
 	chatsQuestions,
+	chatsTurns,
 	files,
 	tasks,
 	users,
 } from "@superset/db/schema";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNotNull } from "drizzle-orm";
 
 type UserRow = Pick<typeof users.$inferSelect, "id" | "email" | "name">;
 type AgentRow = typeof chatsAgents.$inferSelect;
 type MessageRow = typeof chatsMessages.$inferSelect;
 type FileRow = typeof files.$inferSelect;
 type QuestionRow = typeof chatsQuestions.$inferSelect;
+type ApprovalRow = typeof chatsAppApprovals.$inferSelect;
 
 export const toUser = (user: UserRow): ApiUser => ({
 	id: user.id,
@@ -65,7 +70,11 @@ export function agentView(
 			? { descriptionText: agent.description }
 			: {}),
 		...(reader.owner && agent.ownerUserId
-			? { paradevAccess: agent.paradevAccess, plugins: agent.plugins }
+			? {
+					paradevAccess: agent.paradevAccess,
+					plugins: agent.plugins,
+					pluginLevels: agent.pluginLevels,
+				}
 			: {}),
 	};
 }
@@ -78,7 +87,31 @@ export const toGroupAgent = (
 	addedBy: link.addedBy,
 });
 
-export const toQuestion = (question: QuestionRow): ApiQuestion => ({
+export const toApproval = (approval: ApprovalRow): AppApproval => ({
+	id: approval.id,
+	app: approval.app,
+	tool: approval.tool,
+	toolTitle: approval.toolTitle,
+	arguments: approval.arguments,
+	status: approval.status,
+	always: approval.always,
+	ownerUserId: approval.ownerUserId,
+	decidedBy: approval.decidedBy,
+	decidedAt: approval.decidedAt?.toISOString() ?? null,
+	expiresAt: approval.expiresAt.toISOString(),
+});
+
+/** A skip is stored as an empty list of answers, which no real answer has. */
+export const isSkipped = (question: QuestionRow) =>
+	question.answers?.length === 0;
+
+/** The answer text of a skipped question, for the Dev and for clients that predate `skipped`. */
+export const SKIPPED_ANSWER = "skipped";
+
+export const toQuestion = (
+	question: QuestionRow,
+	approval?: ApprovalRow | null,
+): ApiQuestion => ({
 	id: question.id,
 	devId: question.agentId,
 	taskId: question.taskId,
@@ -92,11 +125,14 @@ export const toQuestion = (question: QuestionRow): ApiQuestion => ({
 	forUserId: question.forUserId,
 	status: question.status,
 	answer: question.answer,
-	answers: question.answers,
+	answers: isSkipped(question) ? null : question.answers,
 	typed: question.typed,
 	answeredBy: question.answeredBy,
 	answeredAt: question.answeredAt?.toISOString() ?? null,
 	expiresAt: question.expiresAt.toISOString(),
+	...(approval ? { approval: toApproval(approval) } : {}),
+	turnWaiting: question.turnWaiting,
+	...(isSkipped(question) ? { skipped: true } : {}),
 });
 
 const toSharedFile = (message: MessageRow, file: FileRow): SharedFile => ({
@@ -125,11 +161,44 @@ export async function sharedFiles(
 	return new Map(found.map((file) => [file.id, file]));
 }
 
+/** The failed turn each note names, by the note's turn id. Only a note (no author) about an ended turn with an error. */
+export async function turnFailures(
+	rows: Pick<MessageRow, "authorId" | "authorAgentId" | "turnId">[],
+): Promise<Map<string, TurnFailure>> {
+	const ids = rows.flatMap((row) =>
+		row.turnId && !row.authorId && !row.authorAgentId ? [row.turnId] : [],
+	);
+	if (ids.length === 0) return new Map();
+	const failed = await db
+		.select({
+			id: chatsTurns.id,
+			agentId: chatsTurns.agentId,
+			error: chatsTurns.error,
+			messageId: chatsTurns.messageId,
+			parentTurnId: chatsTurns.parentTurnId,
+		})
+		.from(chatsTurns)
+		.where(and(inArray(chatsTurns.id, ids), isNotNull(chatsTurns.error)));
+	return new Map(
+		failed.map((turn) => [
+			turn.id,
+			{
+				devId: turn.agentId,
+				turnId: turn.id,
+				error: turn.error ?? "",
+				canRetry: turn.messageId !== null && turn.parentTurnId === null,
+			},
+		]),
+	);
+}
+
 export const toMessage = (
 	message: MessageRow,
 	question?: QuestionRow | null,
 	quote?: ReplyQuote,
 	file?: FileRow,
+	failure?: TurnFailure,
+	approval?: ApprovalRow | null,
 ): ApiMessage => ({
 	id: message.id,
 	groupId: message.groupId,
@@ -138,7 +207,8 @@ export const toMessage = (
 	text: message.text,
 	taskId: message.taskId,
 	turnId: message.turnId,
-	...(question ? { question: toQuestion(question) } : {}),
+	...(question ? { question: toQuestion(question, approval) } : {}),
+	...(failure ? { failure } : {}),
 	...(message.replyToId ? { replyTo: quote ?? null } : {}),
 	...(file ? { file: toSharedFile(message, file) } : {}),
 	...(message.editedAt ? { editedAt: message.editedAt.toISOString() } : {}),
@@ -238,6 +308,15 @@ export async function messageView(message: MessageRow): Promise<ApiMessage> {
 	const quote = message.replyToId
 		? (await replyQuotes([message.replyToId])).get(message.replyToId)
 		: undefined;
-	const file = (await sharedFiles([message])).get(message.fileId ?? "");
-	return toMessage(message, null, quote, file);
+	const [files, failures] = await Promise.all([
+		sharedFiles([message]),
+		turnFailures([message]),
+	]);
+	return toMessage(
+		message,
+		null,
+		quote,
+		files.get(message.fileId ?? ""),
+		failures.get(message.turnId ?? ""),
+	);
 }

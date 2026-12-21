@@ -823,6 +823,15 @@ msgstr "{agentLabel} tidak mengizinkan Anda mengirim pesan ke subagennya."
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} memerlukan akun sebelum dapat berjalan di cloud."
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} sekarang bisa memakai {displayName}."
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} perlu {waitingFor} menyiapkan {displayName} lebih dulu."
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} melanjutkan dari tempat ia berhenti."
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Sesi {agents} dilanjutkan saat Anda membuka workspace-nya."
 
@@ -1067,6 +1076,12 @@ msgstr "{daysRemaining, plural, one {Akun Anda dinonaktifkan dan akan dihapus pe
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} tidak dapat menyelesaikan balasan ini."
+
+msgid "{devName} is waiting"
+msgstr "{devName} sedang menunggu"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} mulai sekarang dan mengingatkan Anda saat itu"
 
@@ -1078,6 +1093,12 @@ msgstr "{displayName} terhubung"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} siap"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} sudah disiapkan, tetapi {agentName} belum bisa memakainya. Aktifkan untuk {agentName}."
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} sudah disiapkan. Lanjutkan dari tempat kamu berhenti."
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} dinonaktifkan. Aktifkan agar agen dapat menggunakannya."
@@ -1433,6 +1454,9 @@ msgstr "{plugin} belum memiliki klien OAuth yang dikonfigurasi di deployment ini
 
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} sudah tidak terpasang."
+
+msgid "{position} of {total}"
+msgstr "{position} dari {total}"
 
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
@@ -2878,8 +2902,14 @@ msgstr "Semua workspace"
 msgid "Allow"
 msgstr "Izinkan"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "Izinkan {devName} untuk {action} di {appLabel}?"
+
 msgid "Allow access through the relay"
 msgstr "Izinkan akses lewat relay"
+
+msgid "Allow all"
+msgstr "Izinkan semua"
 
 msgid "Allow for session"
 msgstr "Izinkan untuk sesi ini"
@@ -2955,6 +2985,15 @@ msgstr "Juga: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Juga: @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "Selalu izinkan"
+
+msgid "Always allow for {appLabel}"
+msgstr "Selalu izinkan untuk {appLabel}"
+
+msgid "Always allowed"
+msgstr "Selalu diizinkan"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Selalu tahu agen mana yang membutuhkan Anda, dengan notifikasi yang langsung menuju agen yang terhambat."
@@ -3039,6 +3078,12 @@ msgstr "perangkat lain"
 
 msgid "Another row already uses this name."
 msgstr "Baris lain sudah memakai nama ini."
+
+msgid "Answer “{part}”"
+msgstr "Jawab “{part}”"
+
+msgid "Answer all {count} questions"
+msgstr "Jawab semua {count} pertanyaan"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Jawab pertanyaan di terminal di bawah, misalnya kata sandi."
@@ -3285,6 +3330,10 @@ msgstr "Review disetujui"
 msgid "Apps"
 msgstr "Aplikasi"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "Aplikasi"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3428,6 +3477,9 @@ msgstr "Minta agen untuk memublikasikan satu dari aplikasi desktop."
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Tanyakan sebelum menutup terminal, tab, atau port yang masih menjalankan proses"
 
+msgid "Ask first"
+msgstr "Tanya dulu"
+
 msgid "Ask for approval"
 msgstr "Minta persetujuan"
 
@@ -3457,6 +3509,9 @@ msgstr "Tanyakan apa yang sedang dikerjakan agenmu, atau beri tahu salah satunya
 
 msgid "Asked <0>{name}</0>"
 msgstr "Bertanya kepada <0>{name}</0>"
+
+msgid "Asked again"
+msgstr "Diminta lagi"
 
 msgid "Asked for a code?"
 msgstr "Diminta kode?"
@@ -4522,6 +4577,9 @@ msgstr "Changelog"
 msgid "Changes"
 msgstr "Perubahan"
 
+msgid "Changes in {appLabel}"
+msgstr "Perubahan di {appLabel}"
+
 msgid "Changes load when the workspace wakes up"
 msgstr "Perubahan dimuat saat workspace bangun"
 
@@ -4703,6 +4761,9 @@ msgstr "Memeriksa pull request di {what}"
 
 msgid "Checking the download…"
 msgstr "Memeriksa unduhan…"
+
+msgid "Checking with {asked}…"
+msgstr "Memeriksa dengan {asked}…"
 
 msgid "Checking with the provider."
 msgstr "Memeriksa ke penyedia."
@@ -5619,6 +5680,9 @@ msgstr "Hubungkan {account}"
 msgid "Connect {displayName}"
 msgstr "Hubungkan {displayName}"
 
+msgid "Connect {label}"
+msgstr "Hubungkan {label}"
+
 msgid "Connect {name}"
 msgstr "Hubungkan {name}"
 
@@ -5794,6 +5858,10 @@ msgstr "Menghubungkan ke {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Menghubungkan ke desktop…"
 
+msgid "Connecting…"
+msgstr "Menghubungkan…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "Menghubungkan…"
 
@@ -6846,6 +6914,9 @@ msgstr "Tidak bisa mengirim balasan"
 msgid "Couldn't send to agent"
 msgstr "Tidak bisa mengirim ke agen"
 
+msgid "Couldn't send your answer"
+msgstr "Tidak dapat mengirim jawaban Anda"
+
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "Pesan Anda tidak dapat dikirim. Pesan sudah kembali di kolom penulisan."
 
@@ -6888,6 +6959,9 @@ msgstr "Tidak bisa memulai workspace"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Tidak bisa menghentikan penerusan port {portNumber}"
 
+msgid "Couldn't stop it"
+msgstr "Tidak dapat menghentikannya"
+
 msgid "Couldn't stop the background task"
 msgstr "Tidak dapat menghentikan tugas latar belakang"
 
@@ -6908,6 +6982,9 @@ msgstr "Gagal menyinkronkan nama tab ke perangkat lain"
 
 msgid "Couldn't take a screenshot"
 msgstr "Gagal mengambil tangkapan layar"
+
+msgid "Couldn't try again"
+msgstr "Tidak dapat mencoba lagi"
 
 msgid "Couldn't try the move again"
 msgstr "Tidak dapat mencoba memindahkan lagi"
@@ -7866,6 +7943,10 @@ msgstr "Destructive"
 msgid "Detached"
 msgstr "Terlepas"
 
+msgid "Details"
+msgstr "Detail"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "Detail"
 
@@ -9585,6 +9666,10 @@ msgstr "File dihapus di disk. Anda masih punya perubahan yang belum disimpan."
 msgid "Files"
 msgstr "File"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "File"
+
 msgid "Files & Editor"
 msgstr "File & Editor"
 
@@ -9701,6 +9786,9 @@ msgstr "Cari di chat ini"
 
 msgid "Find is not available for this page"
 msgstr "Pencarian tidak tersedia untuk halaman ini"
+
+msgid "find the right tool"
+msgstr "menemukan alat yang tepat"
 
 msgid "Finder"
 msgstr "Finder"
@@ -10574,6 +10662,9 @@ msgstr "Sembunyikan terminal"
 
 msgid "Hide text"
 msgstr "Sembunyikan teks"
+
+msgid "Hide the full request"
+msgstr "Sembunyikan permintaan lengkap"
 
 msgid "Hide workspace activity"
 msgstr "Sembunyikan aktivitas workspace"
@@ -11548,6 +11639,12 @@ msgstr "Hanya butuh beberapa menit, dan Anda bisa tetap memasang T3 Code selama 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Hanya butuh beberapa menit. Memakai Conductor Cloud? Mulai dengan <0>panduan cloud</0>."
 
+msgid "It took too long and was stopped."
+msgstr "Terlalu lama dan dihentikan."
+
+msgid "It was busy with other work for too long."
+msgstr "Terlalu lama sibuk dengan pekerjaan lain."
+
 msgid "It will open once the connection is back."
 msgstr "Akan terbuka saat koneksi kembali."
 
@@ -11569,6 +11666,9 @@ msgstr "Chat-nya tidak dipindahkan dan masih ada di workspace asli. Buka workspa
 msgid "Its comments and history go with it."
 msgstr "Komentar dan riwayatnya ikut terhapus."
 
+msgid "Its computer didn't start."
+msgstr "Komputernya tidak menyala."
+
 msgid "Its connected accounts were disconnected."
 msgstr "Akun yang terhubung telah diputuskan."
 
@@ -11583,6 +11683,9 @@ msgstr "Catatannya belum dapat dibaca di sini."
 
 msgid "Its own branch and copy of the files"
 msgstr "Branch dan salinan file tersendiri"
+
+msgid "its owner"
+msgstr "pemiliknya"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Plugin-pluginnya muncul setelah sinkronisasi selesai."
@@ -13611,6 +13714,9 @@ msgstr "Halaman berikutnya"
 msgid "Next question"
 msgstr "Pertanyaan berikutnya"
 
+msgid "Next request"
+msgstr "Permintaan berikutnya"
+
 msgid "Next Right Sidebar Tab"
 msgstr "Tab Sidebar Kanan Berikutnya"
 
@@ -14546,6 +14652,9 @@ msgstr "Tidak ada yang perlu dicoba ulang"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Belum ada yang dipublikasikan dalam 30 hari terakhir. Peringkat Anda muncul setelah penggunaan dari mesin ini tersinkron, dipublikasikan sebagai <0>{handle}</0>."
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "Tidak ada yang dijalankan sampai Anda menjawab. {devName} menunggu hingga {waitsUntil}."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Tidak ada yang perlu dihubungkan: ia bekerja sendiri."
 
@@ -14649,6 +14758,10 @@ msgstr "Kuota resmi · disegarkan tiap 5 menit"
 msgid "offline"
 msgstr "offline"
 
+msgid "Offline"
+msgstr "Offline"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "Offline"
 
@@ -14772,6 +14885,9 @@ msgstr "Online Sekarang"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Hanya admin {organizationName} yang dapat mengundang orang baru"
+
+msgid "Only {ownerName} can answer this"
+msgstr "Hanya {ownerName} yang dapat menjawab"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Hanya pemilik organisasi yang bisa mengubah paket."
@@ -15389,6 +15505,9 @@ msgstr "Buka tautan ini?"
 
 msgid "Open this run's workspace"
 msgstr "Buka workspace run ini"
+
+msgid "Open until {until}"
+msgstr "Terbuka hingga {until}"
 
 msgid "Open workspace"
 msgstr "Buka workspace"
@@ -16260,6 +16379,12 @@ msgstr "Pilih berapa pun"
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Pilih satu di aplikasi Paradev. Tersimpan di akun Anda."
 
+msgid "Pick one of the options for “{part}”"
+msgstr "Pilih salah satu opsi untuk “{part}”"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "Pilih hanya satu jawaban untuk “{part}”"
+
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Pilih repositori. Agen lalu memasang dan menjalankannya di cloud."
 
@@ -16629,6 +16754,9 @@ msgstr "Prompt sebelumnya"
 
 msgid "Previous question"
 msgstr "Pertanyaan sebelumnya"
+
+msgid "Previous request"
+msgstr "Permintaan sebelumnya"
 
 msgid "Previous Right Sidebar Tab"
 msgstr "Tab Sidebar Kanan Sebelumnya"
@@ -17230,6 +17358,9 @@ msgstr "Baca di ponsel Anda"
 msgid "Read MCP servers again"
 msgstr "Baca ulang server MCP"
 
+msgid "Read only"
+msgstr "Hanya baca"
+
 msgctxt "Paradev tool"
 msgid "Read page"
 msgstr "Halaman dibaca"
@@ -17462,6 +17593,9 @@ msgstr "Hubungkan ulang {account}"
 
 msgid "Reconnect {displayName}"
 msgstr "Hubungkan ulang {displayName}"
+
+msgid "Reconnect {label}"
+msgstr "Hubungkan ulang {label}"
 
 msgid "Reconnect {name}"
 msgstr "Hubungkan ulang {name}"
@@ -18632,6 +18766,9 @@ msgstr "Jalankan lebih dari 10 agen pemrograman secara paralel di perangkat Anda
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Jalankan 10+ agen coding paralel di mesin Anda."
 
+msgid "run a command"
+msgstr "menjalankan perintah"
+
 msgid "Run again"
 msgstr "Jalankan lagi"
 
@@ -19034,6 +19171,9 @@ msgstr "Gulir ke Bawah"
 
 msgid "SDK & public API"
 msgstr "SDK & API publik"
+
+msgid "search"
+msgstr "cari"
 
 msgid "Search"
 msgstr "Cari"
@@ -20424,6 +20564,10 @@ msgstr "Ukuran"
 msgid "Skeleton"
 msgstr "Skeleton"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "Sketsa"
+
 msgid "Skill"
 msgstr "Skill"
 
@@ -20598,6 +20742,9 @@ msgstr "Terjadi kesalahan"
 
 msgid "Something went wrong during the move."
 msgstr "Terjadi kesalahan saat pemindahan."
+
+msgid "Something went wrong on its side."
+msgstr "Ada yang salah di sisinya."
 
 msgid "Something went wrong."
 msgstr "Terjadi kesalahan."
@@ -21047,6 +21194,10 @@ msgstr "Masih berjalan — repo besar bisa makan beberapa menit. Anda boleh kelu
 msgid "Stop"
 msgstr "Hentikan"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "Hentikan"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "Hentikan {0}"
@@ -21117,6 +21268,9 @@ msgstr "Sedang menghentikan pemantauan halaman"
 
 msgid "Stopping the agent in {what}"
 msgstr "Menghentikan agen di {what}"
+
+msgid "Stopping…"
+msgstr "Menghentikan…"
 
 msgid "Stops the agent and sends this now"
 msgstr "Menghentikan agen dan mengirim ini sekarang"
@@ -21618,6 +21772,10 @@ msgstr "terminal"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgctxt "a Dev's tool"
+msgid "Terminal"
+msgstr "Terminal"
+
 msgid "Terminal agent launch configuration"
 msgstr "Konfigurasi peluncuran agen terminal"
 
@@ -21740,6 +21898,9 @@ msgstr "ID host itu dicadangkan untuk workspace cloud."
 
 msgid "That invitation is no longer pending"
 msgstr "Undangan itu sudah tidak tertunda"
+
+msgid "That isn't one of the options for “{part}”"
+msgstr "Itu bukan salah satu opsi untuk “{part}”"
 
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "Issue Linear itu tidak ada atau Anda tidak dapat melihatnya."
@@ -22885,6 +23046,9 @@ msgstr "Upaya penalaran menyeluruh"
 msgid "Thought for a few seconds"
 msgstr "Berpikir beberapa detik"
 
+msgid "Thought for a moment"
+msgstr "Berpikir sejenak"
+
 msgid "Thread not found"
 msgstr "Thread tidak ditemukan"
 
@@ -23237,6 +23401,9 @@ msgstr "Coba sekarang"
 msgid "Try saying"
 msgstr "Coba katakan"
 
+msgid "Trying again…"
+msgstr "Mencoba lagi…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23261,8 +23428,14 @@ msgstr "Aktifkan “Izinkan akses jarak jauh ke perangkat ini melalui relay”"
 msgid "Turn on {displayName}"
 msgstr "Aktifkan {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "Aktifkan {displayName} untuk {agentName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Aktifkan Desain dan klik bagian halaman yang ingin Anda ubah."
+
+msgid "Turn on for {agentName}"
+msgstr "Aktifkan untuk {agentName}"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Ubah percakapan Slack menjadi tugas, jalankan agen dari workspace Anda, dan libatkan rekan tim di tempat pekerjaan dimulai."
@@ -23278,6 +23451,9 @@ msgstr "Mengaktifkan"
 
 msgid "Turning on {displayName}"
 msgstr "Mengaktifkan {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "Mengaktifkan {displayName} untuk {agentName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -23762,6 +23938,10 @@ msgstr "Sedang memperbarui workspace"
 msgid "Updating…"
 msgstr "Memperbarui…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "Memperbarui…"
+
 msgid "Upgrade"
 msgstr "Upgrade"
 
@@ -23983,6 +24163,9 @@ msgstr "Menggunakan paket ChatGPT Anda. Anda menyetujui kode singkat."
 msgid "Uses your plan's limits."
 msgstr "Menggunakan batas paket Anda."
 
+msgid "Using {app}…"
+msgstr "Menggunakan {app}…"
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId tidak cocok dengan proyek workspace"
 
@@ -24131,6 +24314,9 @@ msgstr "Lihat stack {stackNumber}, pull request {position} dari {size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "Lihat stack, pull request {position} dari {size}"
 
+msgid "View the full request"
+msgstr "Lihat permintaan lengkap"
+
 msgid "View usage"
 msgstr "Lihat penggunaan"
 
@@ -24197,6 +24383,12 @@ msgstr "Menunggu {account}"
 msgid "Waiting for {name}…"
 msgstr "Menunggu {name}…"
 
+msgid "Waiting for {ownerName} to answer"
+msgstr "Menunggu jawaban {ownerName}"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Menunggu {waitingFor}"
+
 msgid "Waiting for a free slot…"
 msgstr "Menunggu slot kosong…"
 
@@ -24206,6 +24398,9 @@ msgstr "Menunggu data aktivitas"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Sedang menunggu agen"
+
+msgid "Waiting for an answer…"
+msgstr "Menunggu jawaban…"
 
 msgid "Waiting for approval…"
 msgstr "Menunggu persetujuan…"
@@ -24858,6 +25053,9 @@ msgctxt "shell intent"
 msgid "Writing"
 msgstr "Menulis"
 
+msgid "Writing a reply…"
+msgstr "Menulis balasan…"
+
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "Menulis kode bukan lagi tempat jam kerja engineer habis. Membacanya yang jadi tempatnya. Tim yang mengadopsi agen paralel pada 2025 lebih dulu menabrak tembok ini: sepuluh agen bisa menghasilkan lebih banyak diff sebelum makan siang daripada yang bisa direview jujur oleh satu tim sampai hari Jumat."
 
@@ -25166,6 +25364,9 @@ msgstr "Langganan dan kunci agen Anda"
 msgid "Your answer"
 msgstr "Jawaban Anda"
 
+msgid "Your answer will start a new reply"
+msgstr "Jawaban Anda akan memulai balasan baru"
+
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Langganan AWS Marketplace Anda aktif"
 
@@ -25183,6 +25384,9 @@ msgstr "Penggunaan cloud Anda"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "Workspace cloud Anda tidak akan bisa lagi menjangkau host ini."
+
+msgid "Your Dev"
+msgstr "Dev Anda"
 
 msgid "Your download starts automatically."
 msgstr "Unduhan Anda dimulai secara otomatis."

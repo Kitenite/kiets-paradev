@@ -16,6 +16,7 @@ import {
 import { LuLoader } from "react-icons/lu";
 import { type MessageActions, MessageItem } from "../MessageItem";
 import { ThreadTime } from "../ThreadTime";
+import { TurnConnectCards } from "./components/TurnConnectCards";
 import { WorkingRow } from "./components/WorkingRow";
 
 const NEAR_BOTTOM_PX = 120;
@@ -34,6 +35,8 @@ interface ChatThreadProps {
 	working: LiveTurn[];
 	/** Every Dev's turn in flight, for the turns nested in the ones shown. */
 	live: LiveTurns;
+	/** Stops a Dev's work in this chat. */
+	onStop?: (turn: LiveTurn) => Promise<unknown>;
 }
 
 /**
@@ -52,6 +55,7 @@ export function ChatThread({
 	intro,
 	working,
 	live,
+	onStop,
 }: ChatThreadProps) {
 	const messages = useMemo(() => messagesOf(state, chatId), [state, chatId]);
 	const items = useMemo(() => toThreadItems(messages), [messages]);
@@ -169,6 +173,12 @@ export function ChatThread({
 						/>
 					);
 				})}
+				<TurnConnectCards
+					state={state}
+					last={messages.at(-1)}
+					working={working}
+					isGroup={isGroup}
+				/>
 				{working.map((turn) => (
 					<WorkingRow
 						key={turn.devId}
@@ -176,6 +186,7 @@ export function ChatThread({
 						live={live}
 						turn={turn}
 						isGroup={isGroup}
+						onStop={onStop}
 					/>
 				))}
 			</div>

@@ -5,6 +5,7 @@ import {
 	chatsGroupAgents,
 } from "@superset/db/schema";
 import { and, eq } from "drizzle-orm";
+import { HELD_CALL_TIMEOUT_S } from "../approvals/policy";
 import { BoxRequestError, boxTurn } from "./box-auth";
 import type { BoxKeys } from "./box-tokens";
 
@@ -18,6 +19,8 @@ export interface AppCaller {
 	ownerUserId: string;
 	askedByUserId: string | null;
 	groupId: string;
+	/** The turn the call is part of. */
+	turnId: string;
 	/** `paradev`, or the name of one of the owner's plugins. */
 	app: string;
 }
@@ -30,6 +33,8 @@ export interface TurnApp {
 	/** Where the app's tools are served, under the API's routes for boxes. */
 	path: string;
 	accounts: string[];
+	/** How long the box waits on one call, in seconds; absent: its default. A write may wait for the owner. */
+	callTimeoutS?: number;
 }
 
 type AgentRow = typeof chatsAgents.$inferSelect;
@@ -73,6 +78,7 @@ export function turnApps(
 		description: `your owner's ${titled(plugin)}, through their Paradev plugin. Everything you do there is done as your owner.`,
 		path: `apps/plugins/${encodeURIComponent(plugin)}/mcp`,
 		accounts,
+		callTimeoutS: HELD_CALL_TIMEOUT_S,
 	}));
 	if (!mayUseParadev(agent)) return plugins;
 	return [
@@ -142,6 +148,7 @@ export async function appCaller(
 		ownerUserId: agent.ownerUserId,
 		askedByUserId: claims.userId,
 		groupId: claims.groupId,
+		turnId: claims.turnId,
 		app,
 	};
 }

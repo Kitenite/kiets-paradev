@@ -823,6 +823,15 @@ msgstr "{agentLabel} 不允許你傳送訊息給其子代理程式。"
 msgid "{agentLabel} needs an account before it can run in the cloud."
 msgstr "{agentLabel} 需要帳號才能在雲端執行。"
 
+msgid "{agentName} can use {displayName} now."
+msgstr "{agentName} 現在可以使用 {displayName} 了。"
+
+msgid "{agentName} needs {waitingFor} to set up {displayName} first."
+msgstr "{agentName} 需要 {waitingFor} 先設定 {displayName}。"
+
+msgid "{agentName} picked up where it stopped."
+msgstr "{agentName} 已從中斷處繼續。"
+
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "開啟對應工作區時，{agents} 工作階段會恢復。"
 
@@ -1067,6 +1076,12 @@ msgstr "{daysRemaining, plural, one {你的帳戶已停用，將在#天後被永
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} 無法完成這則回覆。"
+
+msgid "{devName} is waiting"
+msgstr "{devName} 正在等待"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} 現在開始,並在那時提醒你"
 
@@ -1078,6 +1093,12 @@ msgstr "{displayName} 已連線"
 
 msgid "{displayName} is ready"
 msgstr "{displayName} 已就緒"
+
+msgid "{displayName} is set up, but {agentName} can't use it yet. Turn it on for {agentName}."
+msgstr "{displayName} 已設定好，但 {agentName} 還不能使用它。請為 {agentName} 開啟它。"
+
+msgid "{displayName} is set up. Go on where you stopped."
+msgstr "{displayName} 已設定好。請從中斷處繼續。"
 
 msgid "{displayName} is turned off. Turn it on so the agent can use it."
 msgstr "{displayName} 已關閉。請將其開啟，讓代理程式可以使用。"
@@ -1433,6 +1454,9 @@ msgstr "此部署尚未為 {plugin} 設定 OAuth 用戶端。"
 
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} 已不再安裝。"
+
+msgid "{position} of {total}"
+msgstr "第 {position} 個，共 {total} 個"
 
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
@@ -2878,8 +2902,14 @@ msgstr "全部工作區"
 msgid "Allow"
 msgstr "允許"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "允許 {devName} 在 {appLabel} 中{action}嗎？"
+
 msgid "Allow access through the relay"
 msgstr "允許通過中繼存取"
+
+msgid "Allow all"
+msgstr "全部允許"
 
 msgid "Allow for session"
 msgstr "本次會話內允許"
@@ -2955,6 +2985,15 @@ msgstr "另有：@superset/ui/radio-group、@superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "另有：@superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "一律允許"
+
+msgid "Always allow for {appLabel}"
+msgstr "在 {appLabel} 中一律允許"
+
+msgid "Always allowed"
+msgstr "已一律允許"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "隨時知道哪個代理程式需要你，通知可直接跳轉到被阻塞的代理程式。"
@@ -3039,6 +3078,12 @@ msgstr "另一臺裝置"
 
 msgid "Another row already uses this name."
 msgstr "其他列已使用此名稱。"
+
+msgid "Answer “{part}”"
+msgstr "請回答「{part}」"
+
+msgid "Answer all {count} questions"
+msgstr "請回答全部 {count} 個問題"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "請在下方終端機中回答問題，例如輸入密碼。"
@@ -3285,6 +3330,10 @@ msgstr "審查已批准"
 msgid "Apps"
 msgstr "應用程式"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "應用程式"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3428,6 +3477,9 @@ msgstr "請代理程式從桌面應用程式發佈一個頁面。"
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "關閉仍有程序在執行的終端機、分頁或連接埠前先詢問"
 
+msgid "Ask first"
+msgstr "每次詢問"
+
 msgid "Ask for approval"
 msgstr "要求批准"
 
@@ -3457,6 +3509,9 @@ msgstr "問問代理程式在做什麼，或告訴它下一步該做什麼。"
 
 msgid "Asked <0>{name}</0>"
 msgstr "已詢問 <0>{name}</0>"
+
+msgid "Asked again"
+msgstr "已重新請求"
 
 msgid "Asked for a code?"
 msgstr "需要輸入代碼？"
@@ -4522,6 +4577,9 @@ msgstr "更新日誌"
 msgid "Changes"
 msgstr "更改"
 
+msgid "Changes in {appLabel}"
+msgstr "{appLabel} 中的變更"
+
 msgid "Changes load when the workspace wakes up"
 msgstr "工作區喚醒後將載入更改"
 
@@ -4703,6 +4761,9 @@ msgstr "正在檢查 {what} 的拉取請求"
 
 msgid "Checking the download…"
 msgstr "正在驗證下載…"
+
+msgid "Checking with {asked}…"
+msgstr "正在向 {asked} 確認…"
 
 msgid "Checking with the provider."
 msgstr "正在向供應商驗證。"
@@ -5619,6 +5680,9 @@ msgstr "連線 {account}"
 msgid "Connect {displayName}"
 msgstr "連線 {displayName}"
 
+msgid "Connect {label}"
+msgstr "連結 {label}"
+
 msgid "Connect {name}"
 msgstr "連線 {name}"
 
@@ -5794,6 +5858,10 @@ msgstr "正在連線至 {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "正在連線至桌面…"
 
+msgid "Connecting…"
+msgstr "正在連線…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "正在連線…"
 
@@ -6846,6 +6914,9 @@ msgstr "無法傳送回覆"
 msgid "Couldn't send to agent"
 msgstr "無法傳送給代理程式"
 
+msgid "Couldn't send your answer"
+msgstr "無法傳送你的回答"
+
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "無法傳送你的訊息。訊息已放回輸入框。"
 
@@ -6888,6 +6959,9 @@ msgstr "無法啟動工作區"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "無法停止轉送連接埠 {portNumber}"
 
+msgid "Couldn't stop it"
+msgstr "無法停止"
+
 msgid "Couldn't stop the background task"
 msgstr "無法停止背景工作"
 
@@ -6908,6 +6982,9 @@ msgstr "無法將分頁名稱同步到其他裝置"
 
 msgid "Couldn't take a screenshot"
 msgstr "無法擷取螢幕畫面"
+
+msgid "Couldn't try again"
+msgstr "無法重試"
 
 msgid "Couldn't try the move again"
 msgstr "無法重試移動"
@@ -7868,6 +7945,10 @@ msgstr "已分離"
 
 msgid "Details"
 msgstr "詳情"
+
+msgctxt "a failed reply's raw error"
+msgid "Details"
+msgstr "詳細資料"
 
 msgid "Details are not available here, but the link still opens."
 msgstr "此處無法顯示詳細資料，但連結仍可開啟。"
@@ -9585,6 +9666,10 @@ msgstr "檔案已在磁碟上被刪除。你仍有未儲存的更改。"
 msgid "Files"
 msgstr "檔案"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "檔案"
+
 msgid "Files & Editor"
 msgstr "檔案與編輯器"
 
@@ -9701,6 +9786,9 @@ msgstr "在此聊天中查詢"
 
 msgid "Find is not available for this page"
 msgstr "此頁面無法使用查詢"
+
+msgid "find the right tool"
+msgstr "尋找合適的工具"
 
 msgid "Finder"
 msgstr "Finder"
@@ -10574,6 +10662,9 @@ msgstr "隱藏終端"
 
 msgid "Hide text"
 msgstr "隱藏文字"
+
+msgid "Hide the full request"
+msgstr "隱藏完整請求"
 
 msgid "Hide workspace activity"
 msgstr "隱藏工作區動態"
@@ -11548,6 +11639,12 @@ msgstr "只需幾分鐘，試用期間可以保留已安裝的 T3 Code。"
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "只需幾分鐘。在用 Conductor Cloud？請先看<0>雲端指南</0>。"
 
+msgid "It took too long and was stopped."
+msgstr "耗時過長，已停止。"
+
+msgid "It was busy with other work for too long."
+msgstr "忙於其他工作的時間過長。"
+
 msgid "It will open once the connection is back."
 msgstr "網路恢復後會自動開啟。"
 
@@ -11569,6 +11666,9 @@ msgstr "它的聊天沒有移動，仍在原工作區中。開啟新工作區查
 msgid "Its comments and history go with it."
 msgstr "其留言和歷史記錄也會一併刪除。"
 
+msgid "Its computer didn't start."
+msgstr "它的電腦未能啟動。"
+
 msgid "Its connected accounts were disconnected."
 msgstr "其已連接的帳號已中斷連線。"
 
@@ -11583,6 +11683,9 @@ msgstr "暫時無法在此讀取它的筆記。"
 
 msgid "Its own branch and copy of the files"
 msgstr "獨立的分支和檔案副本"
+
+msgid "its owner"
+msgstr "其擁有者"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "同步完成後，其外掛會顯示出來。"
@@ -13611,6 +13714,9 @@ msgstr "下一頁"
 msgid "Next question"
 msgstr "下一個問題"
 
+msgid "Next request"
+msgstr "下一個請求"
+
 msgid "Next Right Sidebar Tab"
 msgstr "右側邊欄下一個分頁"
 
@@ -14546,6 +14652,9 @@ msgstr "沒有需要重試的執行"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "最近 30 天尚未發佈任何資料。這台機器的用量同步後即會顯示你的排名，將以 <0>{handle}</0> 發佈。"
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "在你回答之前不會執行任何動作。{devName} 會等到 {waitsUntil}。"
+
 msgid "Nothing to connect: it works on its own."
 msgstr "不需要連接任何項目：它可以獨立運作。"
 
@@ -14649,6 +14758,10 @@ msgstr "官方配額 · 每5分鐘重新整理"
 msgid "offline"
 msgstr "離線"
 
+msgid "Offline"
+msgstr "離線"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "離線"
 
@@ -14772,6 +14885,9 @@ msgstr "目前線上"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "只有 {organizationName} 的管理員可以邀請新成員"
+
+msgid "Only {ownerName} can answer this"
+msgstr "只有 {ownerName} 可以回答"
 
 msgid "Only an organization owner can change the plan."
 msgstr "只有組織擁有者才能變更方案。"
@@ -15389,6 +15505,9 @@ msgstr "開啟此連結？"
 
 msgid "Open this run's workspace"
 msgstr "開啟此次執行的工作區"
+
+msgid "Open until {until}"
+msgstr "開放至 {until}"
 
 msgid "Open workspace"
 msgstr "開啟工作區"
@@ -16260,6 +16379,12 @@ msgstr "可複選"
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "在 Paradev 應用程式中選一個，它會儲存到你的帳號。"
 
+msgid "Pick one of the options for “{part}”"
+msgstr "請從「{part}」的選項中選擇一項"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "「{part}」只能選擇一個答案"
+
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "選擇儲存庫。代理程式接著會在雲端完成安裝並執行起來。"
 
@@ -16629,6 +16754,9 @@ msgstr "歷史提示詞"
 
 msgid "Previous question"
 msgstr "上一個問題"
+
+msgid "Previous request"
+msgstr "上一個請求"
 
 msgid "Previous Right Sidebar Tab"
 msgstr "右側邊欄上一個分頁"
@@ -17230,6 +17358,9 @@ msgstr "在手機上閱讀"
 msgid "Read MCP servers again"
 msgstr "重新讀取MCP伺服器"
 
+msgid "Read only"
+msgstr "唯讀"
+
 msgctxt "Paradev tool"
 msgid "Read page"
 msgstr "已讀取頁面"
@@ -17462,6 +17593,9 @@ msgstr "重新連線 {account}"
 
 msgid "Reconnect {displayName}"
 msgstr "重新連線 {displayName}"
+
+msgid "Reconnect {label}"
+msgstr "重新連結 {label}"
 
 msgid "Reconnect {name}"
 msgstr "重新連線 {name}"
@@ -18632,6 +18766,9 @@ msgstr "在您的設備上並行運行 10 多個編程代理"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "在你的機器上並行執行10個以上的編碼代理程式。"
 
+msgid "run a command"
+msgstr "執行命令"
+
 msgid "Run again"
 msgstr "重新執行"
 
@@ -19034,6 +19171,9 @@ msgstr "滾動到底部"
 
 msgid "SDK & public API"
 msgstr "SDK與公開API"
+
+msgid "search"
+msgstr "搜尋"
 
 msgid "Search"
 msgstr "搜尋"
@@ -20424,6 +20564,10 @@ msgstr "大小"
 msgid "Skeleton"
 msgstr "骨架屏"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "草圖"
+
 msgid "Skill"
 msgstr "技能"
 
@@ -20598,6 +20742,9 @@ msgstr "出了點問題"
 
 msgid "Something went wrong during the move."
 msgstr "移動過程中發生問題。"
+
+msgid "Something went wrong on its side."
+msgstr "它那邊出了問題。"
 
 msgid "Something went wrong."
 msgstr "出了點問題。"
@@ -21047,6 +21194,10 @@ msgstr "仍在處理 — 大儲存庫可能需要幾分鐘。你可以離開；�
 msgid "Stop"
 msgstr "停止"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "停止"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "停止{0}"
@@ -21117,6 +21268,9 @@ msgstr "正在停止關注頁面"
 
 msgid "Stopping the agent in {what}"
 msgstr "正在停止 {what} 中的代理程式"
+
+msgid "Stopping…"
+msgstr "正在停止…"
 
 msgid "Stops the agent and sends this now"
 msgstr "停止代理程式並立即傳送此訊息"
@@ -21618,6 +21772,10 @@ msgstr "終端"
 msgid "Terminal"
 msgstr "終端"
 
+msgctxt "a Dev's tool"
+msgid "Terminal"
+msgstr "終端機"
+
 msgid "Terminal agent launch configuration"
 msgstr "終端代理程式啟動配置"
 
@@ -21740,6 +21898,9 @@ msgstr "此主機 ID 已保留給雲端工作區。"
 
 msgid "That invitation is no longer pending"
 msgstr "該邀請已不再處於待處理狀態"
+
+msgid "That isn't one of the options for “{part}”"
+msgstr "這不是「{part}」的選項"
 
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "該 Linear 議題不存在，或你無權檢視。"
@@ -22885,6 +23046,9 @@ msgstr "深入的推理投入"
 msgid "Thought for a few seconds"
 msgstr "思考了幾秒"
 
+msgid "Thought for a moment"
+msgstr "思考了片刻"
+
 msgid "Thread not found"
 msgstr "未找到討論串"
 
@@ -23237,6 +23401,9 @@ msgstr "立即試用"
 msgid "Try saying"
 msgstr "試著說"
 
+msgid "Trying again…"
+msgstr "正在重試…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23261,8 +23428,14 @@ msgstr "開啟「允許透過中繼遠端存取此裝置」"
 msgid "Turn on {displayName}"
 msgstr "開啟 {displayName}"
 
+msgid "Turn on {displayName} for {agentName}"
+msgstr "為 {agentName} 開啟 {displayName}"
+
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "開啟「設計」，然後點擊頁面上想修改的部分。"
+
+msgid "Turn on for {agentName}"
+msgstr "為 {agentName} 開啟"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack對話變成任務，從工作區執行代理程式，讓隊友在工作開始的地方保持同步。"
@@ -23278,6 +23451,9 @@ msgstr "正在開啟"
 
 msgid "Turning on {displayName}"
 msgstr "正在開啟 {displayName}"
+
+msgid "Turning on {displayName} for {agentName}"
+msgstr "正在為 {agentName} 開啟 {displayName}"
 
 msgctxt "compare page type"
 msgid "Tutorial"
@@ -23762,6 +23938,10 @@ msgstr "正在更新工作區"
 msgid "Updating…"
 msgstr "正在更新…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "正在更新…"
+
 msgid "Upgrade"
 msgstr "升級"
 
@@ -23983,6 +24163,9 @@ msgstr "使用你的 ChatGPT 方案。你只需核准一個短代碼。"
 msgid "Uses your plan's limits."
 msgstr "使用你的方案額度。"
 
+msgid "Using {app}…"
+msgstr "正在使用 {app}…"
+
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId與該工作區的專案不匹配"
 
@@ -24131,6 +24314,9 @@ msgstr "檢視堆疊 {stackNumber}，拉取請求 {position}/{size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "檢視堆疊，拉取請求 {position}/{size}"
 
+msgid "View the full request"
+msgstr "檢視完整請求"
+
 msgid "View usage"
 msgstr "檢視用量"
 
@@ -24197,6 +24383,12 @@ msgstr "正在等待 {account}"
 msgid "Waiting for {name}…"
 msgstr "正在等待 {name}…"
 
+msgid "Waiting for {ownerName} to answer"
+msgstr "正在等待 {ownerName} 回答"
+
+msgid "Waiting for {waitingFor}"
+msgstr "正在等待 {waitingFor}"
+
 msgid "Waiting for a free slot…"
 msgstr "正在等待空位…"
 
@@ -24206,6 +24398,9 @@ msgstr "正在等待活動資料"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "正在等待代理程式"
+
+msgid "Waiting for an answer…"
+msgstr "正在等待回答…"
 
 msgid "Waiting for approval…"
 msgstr "正在等待核准…"
@@ -24858,6 +25053,9 @@ msgctxt "shell intent"
 msgid "Writing"
 msgstr "寫入中"
 
+msgid "Writing a reply…"
+msgstr "正在撰寫回覆…"
+
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "工程師的時間不再花在寫程式碼上，而是花在讀程式碼上。2025年就用上並行代理程式的團隊最先撞牆：十個代理程式在午飯前產出的差異，一個團隊到週五也認真審不完。"
 
@@ -25166,6 +25364,9 @@ msgstr "你的代理程式訂閱和金鑰"
 msgid "Your answer"
 msgstr "你的回答"
 
+msgid "Your answer will start a new reply"
+msgstr "你的回答將開始新的回覆"
+
 msgid "Your AWS Marketplace subscription is active"
 msgstr "你的 AWS Marketplace 訂閱已生效"
 
@@ -25183,6 +25384,9 @@ msgstr "你的雲端用量"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "你的雲端工作區將無法再存取此主機。"
+
+msgid "Your Dev"
+msgstr "你的 Dev"
 
 msgid "Your download starts automatically."
 msgstr "下載會自動開始。"

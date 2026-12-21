@@ -1,4 +1,4 @@
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import {
 	answeredSummary,
 	type ChatState,
@@ -7,14 +7,21 @@ import {
 	type Question,
 	type QuestionPartAnswer,
 	questionCardState,
+	questionsAwaiting,
 } from "@superset/chats-core";
+import { formatDateTime } from "@superset/i18n/format";
+import { Button } from "@superset/ui/button";
+import { cn } from "@superset/ui/utils";
 import { useState } from "react";
 import {
 	LuChevronRight,
 	LuCircleCheck,
 	LuCircleSlash,
 	LuClock,
+	LuHourglass,
 	LuMessageCircleQuestion,
+	LuReply,
+	LuSkipForward,
 } from "react-icons/lu";
 import { QuestionAnswerForm } from "./components/QuestionAnswerForm";
 import { QuestionFormAnswer } from "./components/QuestionFormAnswer";
@@ -25,7 +32,13 @@ interface QuestionCardProps {
 	question: Question;
 	onAnswer: (questionId: string, answer: string, typed: boolean) => void;
 	onAnswerForm: (questionId: string, answers: QuestionPartAnswer[]) => void;
+	onSkip: (questionId: string) => void;
 }
+
+const CLOCK: Intl.DateTimeFormatOptions = {
+	hour: "numeric",
+	minute: "2-digit",
+};
 
 /**
  * A Dev's question in the thread: the options to answer it with while it is
@@ -38,6 +51,7 @@ export function QuestionCard({
 	question,
 	onAnswer,
 	onAnswerForm,
+	onSkip,
 }: QuestionCardProps) {
 	const { t } = useLingui();
 	const card = questionCardState(state, chatId, question);
@@ -45,6 +59,13 @@ export function QuestionCard({
 		emptyFormAnswers(question.parts ?? []),
 	);
 	const [isUnfolded, setUnfolded] = useState(false);
+	const isLatestAsk =
+		card.kind === "ask" &&
+		questionsAwaiting(state, chatId).at(-1)?.question?.id === question.id;
+	const devName =
+		(question.devId && state.devs[question.devId]?.name) ||
+		t({ message: "The Dev" });
+	const until = formatDateTime(new Date(question.expiresAt), CLOCK);
 	const audience = !question.forUserId
 		? t({ message: "Asking anyone here" })
 		: question.forUserId === state.meId
@@ -57,6 +78,7 @@ export function QuestionCard({
 			<QuestionFormAnswer
 				question={question}
 				isReadOnly={isReadOnly}
+				hasKeys={isLatestAsk}
 				answers={draft}
 				onChange={setDraft}
 				onAnswer={(answers) => onAnswerForm(question.id, answers)}
@@ -65,12 +87,18 @@ export function QuestionCard({
 			<QuestionAnswerForm
 				question={question}
 				isReadOnly={isReadOnly}
+				hasKeys={isLatestAsk}
 				onAnswer={(answer, typed) => onAnswer(question.id, answer, typed)}
 			/>
 		);
 	const isSeveral =
 		question.kind === "form" && (question.parts?.length ?? 0) > 1;
-	const answerLines = isSeveral ? formAnswerLines(question) : [];
+	const answerLines =
+		isSeveral && !question.skipped ? formAnswerLines(question) : [];
+	const SettledIcon = question.skipped ? LuSkipForward : LuCircleCheck;
+	const settledIconClass = question.skipped
+		? "text-muted-foreground"
+		: "text-highlight";
 	const answered = (line: string, canFold?: boolean) => (
 		<div className="flex flex-col gap-1">
 			{canFold ? (
@@ -80,13 +108,13 @@ export function QuestionCard({
 					onClick={() => setUnfolded(false)}
 					className="flex items-center gap-1.5 text-left text-sm"
 				>
-					<LuCircleCheck className="size-3.5 shrink-0 text-highlight" />
+					<SettledIcon className={cn("size-3.5 shrink-0", settledIconClass)} />
 					{line}
 					<LuChevronRight className="size-3 shrink-0 rotate-90 opacity-60" />
 				</button>
 			) : (
 				<span className="flex items-center gap-1.5 text-sm">
-					<LuCircleCheck className="size-3.5 shrink-0 text-highlight" />
+					<SettledIcon className={cn("size-3.5 shrink-0", settledIconClass)} />
 					{line}
 				</span>
 			)}
@@ -110,15 +138,18 @@ export function QuestionCard({
 				type="button"
 				aria-expanded={false}
 				onClick={() => setUnfolded(true)}
-				className="flex w-fit min-w-0 max-w-full items-center gap-1.5 text-left text-muted-foreground text-xs hover:text-foreground"
+				className="flex w-fit min-w-0 max-w-full items-center gap-1.5 rounded-md bg-muted/60 px-2 py-1 text-left text-sm hover:bg-muted"
 			>
-				<LuCircleCheck className="size-3.5 shrink-0 text-highlight" />
+				<SettledIcon className={cn("size-3.5 shrink-0", settledIconClass)} />
 				{asked && (
-					<span className="min-w-0 shrink truncate font-medium text-foreground">
-						{asked}
-					</span>
+					<span className="min-w-0 shrink truncate font-medium">{asked}</span>
 				)}
-				<span className="min-w-0 shrink-[2] truncate">
+				<span
+					className={cn(
+						"min-w-0 shrink-[2] truncate",
+						asked && "text-muted-foreground",
+					)}
+				>
 					{asked ? `· ${line}` : line}
 				</span>
 				<LuChevronRight className="size-3 shrink-0 opacity-60" />
@@ -134,7 +165,12 @@ export function QuestionCard({
 					{audience}
 				</span>
 				{!isSeveral && (
-					<p className="whitespace-pre-wrap font-medium text-[15px] leading-snug">
+					<p
+						className={cn(
+							"whitespace-pre-wrap font-medium text-[15px] leading-snug",
+							card.kind === "cancelled" && "text-muted-foreground",
+						)}
+					>
 						{question.title}
 					</p>
 				)}
@@ -144,17 +180,49 @@ export function QuestionCard({
 					</p>
 				)}
 			</div>
-			{card.kind === "ask" && controls()}
+			{card.kind === "ask" && (
+				<>
+					{controls()}
+					<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+						<Button
+							size="sm"
+							variant="ghost"
+							className="h-7 gap-1.5 px-2 text-muted-foreground"
+							onClick={() => onSkip(question.id)}
+						>
+							<LuSkipForward className="size-3.5" />
+							<Trans>Skip</Trans>
+						</Button>
+						<span className="flex items-center gap-1.5 text-muted-foreground text-xs">
+							{question.turnWaiting === false ? (
+								<>
+									<LuReply className="size-3.5 shrink-0" />
+									<Trans>Your answer will start a new reply</Trans>
+								</>
+							) : (
+								<>
+									<LuHourglass className="size-3.5 shrink-0" />
+									<Trans>{devName} is waiting</Trans>
+								</>
+							)}
+							<span aria-hidden>·</span>
+							<Trans>Open until {until}</Trans>
+						</span>
+					</div>
+				</>
+			)}
 			{card.kind === "waiting" && (
 				<>
 					{controls(true)}
-					<span className="text-muted-foreground text-xs">{card.line}</span>
+					<span className="text-muted-foreground text-xs">
+						{card.line} · <Trans>Open until {until}</Trans>
+					</span>
 				</>
 			)}
 			{card.kind === "answered" && answered(card.line, true)}
 			{card.kind === "expired" && (
 				<>
-					<span className="flex items-center gap-1.5 text-muted-foreground text-sm">
+					<span className="flex w-fit items-center gap-1.5 rounded-md bg-warning/10 px-2 py-1 text-sm text-warning">
 						<LuClock className="size-3.5 shrink-0" />
 						{card.line}
 					</span>
@@ -163,7 +231,7 @@ export function QuestionCard({
 				</>
 			)}
 			{card.kind === "cancelled" && (
-				<span className="flex items-center gap-1.5 text-muted-foreground text-sm">
+				<span className="flex w-fit items-center gap-1.5 rounded-md border border-border border-dashed px-2 py-1 text-muted-foreground text-sm">
 					<LuCircleSlash className="size-3.5 shrink-0" />
 					{card.line}
 				</span>

@@ -20,6 +20,24 @@ const TOOL_META = "dev/tool";
  */
 const OPEN_EARLY = new Set(["sketch"]);
 
+/** `_meta` key on a tool's result: the plugin connect request it carried (`paradevConnectRequest`), so a chat can draw a connect card. */
+const CONNECT_META = "dev/connect";
+const CONNECT_KEY = "paradevConnectRequest";
+
+/**
+ * The connect request in a tool's result. pi keeps an MCP tool's whole result as its `structuredContent`, so the
+ * server's own `structuredContent` is one level down. The chat checks its shape.
+ */
+function connectRequest(result: unknown): Record<string, unknown> | null {
+	const outer = (result as { structuredContent?: unknown } | undefined)
+		?.structuredContent as Record<string, unknown> | undefined;
+	const inner = outer?.structuredContent as Record<string, unknown> | undefined;
+	const request = inner?.[CONNECT_KEY] ?? outer?.[CONNECT_KEY];
+	return request && typeof request === "object"
+		? { [CONNECT_KEY]: request }
+		: null;
+}
+
 /** Long enough to recognise a command in a collapsed tool row, short enough to keep the row one line. */
 const TITLE_MAX = 120;
 
@@ -116,6 +134,7 @@ export function toAcpUpdates(event: AgentSessionEvent): SessionUpdate[] {
 			];
 		case "tool_execution_end": {
 			const text = resultText(event.result);
+			const connect = connectRequest(event.result);
 			return [
 				{
 					sessionUpdate: "tool_call_update",
@@ -127,6 +146,7 @@ export function toAcpUpdates(event: AgentSessionEvent): SessionUpdate[] {
 							}
 						: {}),
 					rawOutput: event.result,
+					...(connect ? { _meta: { [CONNECT_META]: connect } } : {}),
 				},
 			];
 		}

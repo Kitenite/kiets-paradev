@@ -258,7 +258,8 @@ export function createChatDispatch({
 				return;
 			}
 			case "answer-question":
-			case "answer-form": {
+			case "answer-form":
+			case "skip-question": {
 				const before = current.messages.find(
 					(m) => m.question?.id === action.questionId,
 				)?.question;
@@ -268,7 +269,9 @@ export function createChatDispatch({
 				const body =
 					action.type === "answer-form"
 						? { answers: action.answers }
-						: { answer: action.answer, typed: action.typed };
+						: action.type === "skip-question"
+							? ({ skip: true } as const)
+							: { answer: action.answer, typed: action.typed };
 				retryOnNetworkError(
 					() => (tries++, api.answerQuestion(action.questionId, body)),
 					retryDelaysMs,

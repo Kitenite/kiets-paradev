@@ -23,17 +23,24 @@ import {
 } from "react-icons/lu";
 import { DevFace } from "renderer/routes/_authenticated/_dashboard/chats/components/DevFace";
 import { PersonFace } from "renderer/routes/_authenticated/_dashboard/chats/components/PersonFace";
+import { AppProblemAction } from "./components/AppProblemAction";
+import { DevApprovalCard } from "./components/DevApprovalCard";
 import { MessageFile } from "./components/MessageFile";
 import { MessageLink } from "./components/MessageLink";
 import { QuestionCard } from "./components/QuestionCard";
 import { TaskCard } from "./components/TaskCard";
+import { TurnFailureRow } from "./components/TurnFailureRow";
 import { MessageAuthorDevProvider } from "./providers/MessageAuthorDevProvider";
+import { appProblemNote } from "./utils/appProblemNote";
+import { isStackedBehind } from "./utils/approvalStack";
 import { mentionMarkdown } from "./utils/mentionMarkdown";
 
 const MINE =
 	"bg-[color-mix(in_oklab,var(--color-highlight)_22%,var(--color-background))] rounded-br-md";
 const THEIRS = "bg-fill-selected rounded-bl-md";
 const MARKDOWN_COMPONENTS = { a: MessageLink };
+/** A table row or a code fence: a Dev's message with one gets the thread's width. */
+const WIDE_CONTENT = /^\s*(```|\|.*\|\s*$)/m;
 const ACTION =
 	"flex size-6 items-center justify-center rounded-md text-muted-foreground hover:bg-fill-hover hover:text-foreground";
 
@@ -43,10 +50,13 @@ export interface MessageActions {
 	copy: (message: Message) => void;
 	remove: (message: Message) => void;
 	retry: (message: Message) => void;
+	/** Runs a Dev's failed reply again, from the note about it. */
+	retryTurn: (message: Message) => Promise<unknown>;
 	discard: (message: Message) => void;
 	jumpTo: (messageId: string) => void;
 	answerQuestion: (questionId: string, answer: string, typed: boolean) => void;
 	answerForm: (questionId: string, answers: QuestionPartAnswer[]) => void;
+	skipQuestion: (questionId: string) => void;
 	/** Shows what the Dev did to write the message. */
 	details: (message: Message) => void;
 	turnIntoTask: (message: Message) => void;
@@ -105,7 +115,22 @@ export const MessageItem = memo(function MessageItem({
 		/>
 	);
 
+	if (isStackedBehind(state, message)) return null;
+
 	if (message.authorId === null && !message.authorDevId) {
+		if (message.failure) {
+			return (
+				<TurnFailureRow
+					failure={message.failure}
+					devName={
+						state.devs[message.failure.devId]?.name ?? t({ message: "The Dev" })
+					}
+					isGroup={isGroup}
+					onRetry={() => actions.retryTurn(message)}
+				/>
+			);
+		}
+		const appProblem = appProblemNote(message.text);
 		if (card) {
 			return (
 				<div className="flex justify-center px-4 py-1.5">
@@ -122,6 +147,7 @@ export const MessageItem = memo(function MessageItem({
 			<div className="flex items-center justify-center gap-1.5 px-8 py-2 text-center text-xs text-muted-foreground">
 				<LuInfo className="size-3 shrink-0" />
 				{renderMentions(message.text, nameOf)}
+				{appProblem && <AppProblemAction state={state} note={appProblem} />}
 			</div>
 		);
 	}
@@ -135,6 +161,7 @@ export const MessageItem = memo(function MessageItem({
 	const sentAt = new Date(message.at);
 	const failed = message.upload?.error;
 	const isSending = message.id.startsWith("local-") && !failed;
+	const isWide = Boolean(agent) && WIDE_CONTENT.test(message.text);
 
 	return (
 		<div
@@ -157,7 +184,8 @@ export const MessageItem = memo(function MessageItem({
 			)}
 			<div
 				className={cn(
-					"relative flex max-w-[70%] min-w-0 flex-col",
+					"relative flex min-w-0 flex-col",
+					isWide ? "max-w-[calc(100%-2rem)]" : "max-w-[70%]",
 					mine ? "items-end" : "items-start",
 				)}
 			>
@@ -201,14 +229,23 @@ export const MessageItem = memo(function MessageItem({
 							/>
 						</div>
 					)}
-					{message.question && (
-						<QuestionCard
+					{message.question?.approval ? (
+						<DevApprovalCard
 							state={state}
-							chatId={message.chatId}
-							question={message.question}
-							onAnswer={actions.answerQuestion}
-							onAnswerForm={actions.answerForm}
+							message={message}
+							approval={message.question.approval}
 						/>
+					) : (
+						message.question && (
+							<QuestionCard
+								state={state}
+								chatId={message.chatId}
+								question={message.question}
+								onAnswer={actions.answerQuestion}
+								onAnswerForm={actions.answerForm}
+								onSkip={actions.skipQuestion}
+							/>
+						)
 					)}
 					{card}
 					{message.text && !message.question && !card && (

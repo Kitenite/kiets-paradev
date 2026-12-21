@@ -194,6 +194,19 @@ describe("a turn's stream", () => {
 		]);
 	});
 
+	test("a result's plugin connect request stays on its call", () => {
+		const connect = { paradevConnectRequest: { plugin: "gmail" } };
+		const stream = run([
+			prompt("turn-2"),
+			call("c1", "auth"),
+			{
+				...result("c1", "failed", "Connect Gmail"),
+				_meta: { "dev/connect": connect },
+			} as SessionUpdate,
+		]);
+		expect(stream.blocks[0]).toMatchObject({ status: "failed", connect });
+	});
+
 	test("a stored trace's tool calls keep when they started and ended", () => {
 		const at = (u: SessionUpdate, ms: number) =>
 			({ ...u, _meta: { "dev/at": ms } }) as SessionUpdate;

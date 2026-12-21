@@ -19,6 +19,7 @@ import {
 	chatsAgentReads,
 	chatsAgentSeedFiles,
 	chatsAgents,
+	chatsAppApprovals,
 	chatsAppCalls,
 	chatsBriefs,
 	chatsGroupAgents,
@@ -61,6 +62,12 @@ import { env } from "../../env";
 import { anchorAttachments } from "../../lib/attachments/attachments";
 import { detachAll, reapOrphanFiles } from "../../lib/files";
 import { presignedGetUrl } from "../../lib/r2";
+import {
+	ApprovalError,
+	answerApproval,
+	approvalForQuestion,
+} from "./approvals/approvals";
+import { PLUGIN_LEVELS } from "./approvals/policy";
 import { publishChats } from "./publish";
 import {
 	allListings,
@@ -93,7 +100,13 @@ import {
 	watchTicket,
 } from "./turns";
 import { destroyDevs, devsAtWorkIn, releaseChat } from "./turns/cleanup";
-import { enqueueHelloTurn, enqueueInstalledTurn } from "./turns/engine";
+import {
+	enqueueHelloTurn,
+	enqueueInstalledTurn,
+	enqueueTurn,
+	retryRefusal,
+	stopTurns,
+} from "./turns/engine";
 import { answerQuestion, answerSchema, QuestionError } from "./turns/questions";
 import { chatsProcedure } from "./utils/chatsProcedure";
 import {
@@ -105,6 +118,7 @@ import {
 	toMessage,
 	toQuestion,
 	toUser,
+	turnFailures,
 } from "./views";
 
 const RECENT_MESSAGES = 200;
@@ -360,27 +374,73 @@ async function visibleAgents(
 	);
 }
 
+/** Answers an approval as `userId`, after checking they are in its chat. */
+async function approvalAnswer(
+	userId: string,
+	approvalId: string,
+	decision: "allow" | "always" | "deny",
+) {
+	const [approval] = await db
+		.select({ groupId: chatsAppApprovals.groupId })
+		.from(chatsAppApprovals)
+		.where(eq(chatsAppApprovals.id, approvalId));
+	if (!approval) throw notFound("Approval not found");
+	await assertMember(userId, approval.groupId);
+	try {
+		const { approval: answered, question } = await answerApproval(
+			{ id: userId },
+			approvalId,
+			decision,
+		);
+		if (!question) throw notFound("Question not found");
+		return toQuestion(question, answered);
+	} catch (error) {
+		if (!(error instanceof ApprovalError)) throw error;
+		throw new TRPCError({
+			code:
+				error.status === 403
+					? "FORBIDDEN"
+					: error.status === 404
+						? "NOT_FOUND"
+						: "CONFLICT",
+			message: error.message,
+		});
+	}
+}
+
 async function withCards(rows: (typeof chatsMessages.$inferSelect)[]) {
 	const questionIds = rows.flatMap((row) =>
 		row.questionId ? [row.questionId] : [],
 	);
-	const [questions, quotes, fileById] = await Promise.all([
+	const [questions, approvals, quotes, fileById, failures] = await Promise.all([
 		questionIds.length
 			? db
 					.select()
 					.from(chatsQuestions)
 					.where(inArray(chatsQuestions.id, questionIds))
 			: [],
+		questionIds.length
+			? db
+					.select()
+					.from(chatsAppApprovals)
+					.where(inArray(chatsAppApprovals.questionId, questionIds))
+			: [],
 		replyQuotes(rows.map((row) => row.replyToId)),
 		sharedFiles(rows),
+		turnFailures(rows),
 	]);
 	const questionById = new Map(questions.map((q) => [q.id, q]));
+	const approvalByQuestion = new Map(
+		approvals.map((approval) => [approval.questionId, approval]),
+	);
 	return rows.map((row) =>
 		toMessage(
 			row,
 			row.questionId ? questionById.get(row.questionId) : null,
 			quotes.get(row.replyToId ?? ""),
 			fileById.get(row.fileId ?? ""),
+			failures.get(row.turnId ?? ""),
+			row.questionId ? approvalByQuestion.get(row.questionId) : null,
 		),
 	);
 }
@@ -989,6 +1049,14 @@ export const chatsRouter = {
 				.where(eq(chatsQuestions.id, input.questionId));
 			if (!question) throw notFound("Question not found");
 			await assertMember(user.id, question.groupId);
+			const approval = await approvalForQuestion(question.id);
+			if (approval) {
+				const decision =
+					"answer" in input && input.answer === "yes" ? "allow" : "deny";
+				return {
+					question: await approvalAnswer(user.id, approval.id, decision),
+				};
+			}
 			const [person] = await db
 				.select()
 				.from(users)
@@ -1015,6 +1083,26 @@ export const chatsRouter = {
 				});
 			}
 		}),
+
+	/**
+	 * The Dev's owner answers a held app call: allow it once, allow every
+	 * change in that plugin from now on, or deny it. Returns its question,
+	 * which carries the approval.
+	 */
+	answerApproval: chatsProcedure
+		.input(
+			z.object({
+				approvalId: z.string().uuid(),
+				decision: z.enum(["allow", "always", "deny"]),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => ({
+			question: await approvalAnswer(
+				ctx.session.user.id,
+				input.approvalId,
+				input.decision,
+			),
+		})),
 
 	/** A message with the turn that wrote it and the turns that turn asked other Devs for. */
 	messageDetails: chatsProcedure
@@ -1049,6 +1137,45 @@ export const chatsRouter = {
 				turn: turn ? toTurnDetails(turn) : null,
 				asks: asks.map(toTurnDetails),
 			};
+		}),
+
+	/** Stops what a Dev is doing in a chat now, as a newer message would, with no note. Answers how many turns it stopped. */
+	stopTurn: chatsProcedure
+		.input(groupInput.extend({ devId: z.string().uuid() }))
+		.mutation(async ({ ctx, input }) => {
+			await assertMember(ctx.session.user.id, input.groupId);
+			const runtime = chatsTurnRuntime();
+			if (!runtime) return { stopped: 0 };
+			return {
+				stopped: await stopTurns(runtime, {
+					agentId: input.devId,
+					groupId: input.groupId,
+				}),
+			};
+		}),
+
+	/** Runs a Dev's failed reply again, for the same message. */
+	retryTurn: chatsProcedure
+		.input(z.object({ turnId: z.string().uuid() }))
+		.mutation(async ({ ctx, input }) => {
+			const [turn] = await db
+				.select()
+				.from(chatsTurns)
+				.where(eq(chatsTurns.id, input.turnId));
+			if (!turn) throw notFound("Turn not found");
+			await assertMember(ctx.session.user.id, turn.groupId).catch(() => {
+				throw notFound("Turn not found");
+			});
+			const refusal = await retryRefusal(turn);
+			if (refusal) throw invalid(refusal);
+			const runtime = chatsTurnRuntime();
+			if (!runtime) throw invalid("Devs can't run here");
+			await enqueueTurn(runtime, {
+				agentId: turn.agentId,
+				groupId: turn.groupId,
+				messageId: turn.messageId as string,
+			});
+			return { ok: true as const };
 		}),
 
 	/** A short-lived link to a file shared in a chat the person is in. A mutation, because the link is a credential. */
@@ -1896,6 +2023,10 @@ export const chatsRouter = {
 				description: z.string().trim().max(2_000).optional(),
 				paradevAccess: z.boolean().optional(),
 				plugins: z.array(z.string().min(1).max(100)).max(50).optional(),
+				/** What it may change in each plugin without asking; replaces the whole map. */
+				pluginLevels: z
+					.record(z.string().min(1).max(100), z.enum(PLUGIN_LEVELS))
+					.optional(),
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
@@ -1903,7 +2034,9 @@ export const chatsRouter = {
 			const { devId, ...patch } = input;
 			const existing = await editableAgent(user.id, devId);
 			if (
-				(patch.paradevAccess !== undefined || patch.plugins !== undefined) &&
+				(patch.paradevAccess !== undefined ||
+					patch.plugins !== undefined ||
+					patch.pluginLevels !== undefined) &&
 				existing.ownerUserId !== user.id
 			) {
 				throw invalid("Only a Dev's owner can choose what it may use");
