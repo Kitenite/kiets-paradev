@@ -1078,6 +1078,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} nedokázal dokončit tuto odpověď."
+
 msgid "{devName} is waiting"
 msgstr "{devName} čeká"
 
@@ -23433,11 +23434,8 @@ msgstr "Zapnout {displayName} pro {agentName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zapněte Design a klikněte na část stránky, kterou chcete změnit."
 
-msgid "Turn on Sentry"
-msgstr "Zapnout Sentry"
 msgid "Turn on for {agentName}"
 msgstr "Zapnout pro {agentName}"
-msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Proměňte konverzace ve Slacku v úkoly, spouštějte agenty ze svého pracovního prostoru a držte kolegy v obraze tam, kde práce začíná."
@@ -24385,10 +24383,11 @@ msgstr "Čeká se na {account}"
 msgid "Waiting for {name}…"
 msgstr "Čeká se na {name}…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "Čeká se na {waitingFor}"
 msgid "Waiting for {ownerName} to answer"
 msgstr "Čeká se na odpověď od {ownerName}"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Čeká se na {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Čeká se na volné místo…"

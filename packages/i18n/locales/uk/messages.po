@@ -1072,6 +1072,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} не вдалося завершити цю відповідь."
+
 msgid "{devName} is waiting"
 msgstr "{devName} чекає"
 
@@ -11678,7 +11679,6 @@ msgid "Its own branch and copy of the files"
 msgstr "Власна гілка й власна копія файлів"
 
 msgid "its owner"
-msgstr "власник"
 msgstr "його власник"
 
 msgid "Its plugins appear when the sync finishes."
@@ -23428,11 +23428,8 @@ msgstr "Увімкнути {displayName} для {agentName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Увімкніть «Дизайн» і клацніть ту частину сторінки, яку хочете змінити."
 
-msgid "Turn on Sentry"
-msgstr "Увімкнути Sentry"
 msgid "Turn on for {agentName}"
 msgstr "Увімкнути для {agentName}"
-msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Перетворюйте розмови в Slack на завдання, запускайте агентів зі свого робочого простору й тримайте колег у курсі там, де починається робота."
@@ -24380,10 +24377,11 @@ msgstr "Очікування {account}"
 msgid "Waiting for {name}…"
 msgstr "Очікування {name}…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "Чекаємо на {waitingFor}"
 msgid "Waiting for {ownerName} to answer"
 msgstr "Очікуємо відповіді від {ownerName}"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Чекаємо на {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Очікування вільного місця…"

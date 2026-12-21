@@ -1078,6 +1078,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} bu yanıtı tamamlayamadı."
+
 msgid "{devName} is waiting"
 msgstr "{devName} bekliyor"
 
@@ -23433,11 +23434,8 @@ msgstr "{agentName} için {displayName} aç"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Tasarım'ı açın ve sayfada değiştirmek istediğiniz bölüme tıklayın."
 
-msgid "Turn on Sentry"
-msgstr "Sentry'yi aç"
 msgid "Turn on for {agentName}"
 msgstr "{agentName} için aç"
-msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack konuşmalarını göreve dönüştürün, çalışma alanınızdan ajan çalıştırın ve takım arkadaşlarınızı işin başladığı yerde haberdar edin."
@@ -24385,10 +24383,11 @@ msgstr "{account} bekleniyor"
 msgid "Waiting for {name}…"
 msgstr "{name} bekleniyor…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "{waitingFor} bekleniyor"
 msgid "Waiting for {ownerName} to answer"
 msgstr "{ownerName} yanıtı bekleniyor"
+
+msgid "Waiting for {waitingFor}"
+msgstr "{waitingFor} bekleniyor"
 
 msgid "Waiting for a free slot…"
 msgstr "Boş yer bekleniyor…"

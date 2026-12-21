@@ -1078,6 +1078,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} non è riuscito a completare questa risposta."
+
 msgid "{devName} is waiting"
 msgstr "{devName} è in attesa"
 
@@ -23433,11 +23434,8 @@ msgstr "Attiva {displayName} per {agentName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Attiva Design e clicca sulla parte della pagina che vuoi modificare."
 
-msgid "Turn on Sentry"
-msgstr "Attiva Sentry"
 msgid "Turn on for {agentName}"
 msgstr "Attiva per {agentName}"
-msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Trasforma le conversazioni Slack in task, esegui agenti dal tuo workspace e tieni aggiornati i colleghi dove nasce il lavoro."
@@ -24385,10 +24383,11 @@ msgstr "In attesa di {account}"
 msgid "Waiting for {name}…"
 msgstr "In attesa di {name}…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "In attesa di {waitingFor}"
 msgid "Waiting for {ownerName} to answer"
 msgstr "In attesa della risposta di {ownerName}"
+
+msgid "Waiting for {waitingFor}"
+msgstr "In attesa di {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "In attesa di uno slot libero…"

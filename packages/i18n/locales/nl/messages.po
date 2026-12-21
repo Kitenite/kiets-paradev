@@ -1078,6 +1078,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} kon dit antwoord niet afmaken."
+
 msgid "{devName} is waiting"
 msgstr "{devName} wacht"
 
@@ -23433,11 +23434,8 @@ msgstr "{displayName} aanzetten voor {agentName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zet Design aan en klik op het deel van de pagina dat je wilt wijzigen."
 
-msgid "Turn on Sentry"
-msgstr "Sentry inschakelen"
 msgid "Turn on for {agentName}"
 msgstr "Aanzetten voor {agentName}"
-msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Zet Slack-gesprekken om in taken, laat agents draaien vanuit je werkruimte en houd teamgenoten op de hoogte waar het werk begint."
@@ -24385,10 +24383,11 @@ msgstr "Wachten op {account}"
 msgid "Waiting for {name}…"
 msgstr "Wachten op {name}…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "Wachten op {waitingFor}"
 msgid "Waiting for {ownerName} to answer"
 msgstr "Wachten op antwoord van {ownerName}"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Wachten op {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Wachten op een vrije plek…"

@@ -1078,6 +1078,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} はこの返信を完了できませんでした。"
+
 msgid "{devName} is waiting"
 msgstr "{devName} が待っています"
 
@@ -23433,11 +23434,8 @@ msgstr "{agentName} の {displayName} をオンにする"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "デザインをオンにして、変更したいページの部分をクリックします。"
 
-msgid "Turn on Sentry"
-msgstr "Sentry をオンにする"
 msgid "Turn on for {agentName}"
 msgstr "{agentName} に対してオンにする"
-msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slackの会話をタスクに変え、ワークスペースからエージェントを実行し、仕事が始まる場所でチームと共有できます。"
@@ -24385,10 +24383,11 @@ msgstr "{account} を待機中"
 msgid "Waiting for {name}…"
 msgstr "{name} を待っています…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "{waitingFor} を待っています"
 msgid "Waiting for {ownerName} to answer"
 msgstr "{ownerName} の回答を待っています"
+
+msgid "Waiting for {waitingFor}"
+msgstr "{waitingFor} を待っています"
 
 msgid "Waiting for a free slot…"
 msgstr "空きを待っています…"

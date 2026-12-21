@@ -1078,6 +1078,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} 無法完成這則回覆。"
+
 msgid "{devName} is waiting"
 msgstr "{devName} 正在等待"
 
@@ -11684,7 +11685,6 @@ msgid "Its own branch and copy of the files"
 msgstr "獨立的分支和檔案副本"
 
 msgid "its owner"
-msgstr "它的擁有者"
 msgstr "其擁有者"
 
 msgid "Its plugins appear when the sync finishes."
@@ -23434,11 +23434,8 @@ msgstr "為 {agentName} 開啟 {displayName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "開啟「設計」，然後點擊頁面上想修改的部分。"
 
-msgid "Turn on Sentry"
-msgstr "開啟 Sentry"
 msgid "Turn on for {agentName}"
 msgstr "為 {agentName} 開啟"
-msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack對話變成任務，從工作區執行代理程式，讓隊友在工作開始的地方保持同步。"
@@ -24386,10 +24383,11 @@ msgstr "正在等待 {account}"
 msgid "Waiting for {name}…"
 msgstr "正在等待 {name}…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "正在等待 {waitingFor}"
 msgid "Waiting for {ownerName} to answer"
 msgstr "正在等待 {ownerName} 回答"
+
+msgid "Waiting for {waitingFor}"
+msgstr "正在等待 {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "正在等待空位…"

@@ -1078,6 +1078,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} couldn't finish this reply."
+
 msgid "{devName} is waiting"
 msgstr "{devName} is waiting"
 
@@ -23433,8 +23434,6 @@ msgstr "Turn on {displayName} for {agentName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Turn on Design and click the part of the page you want to change."
 
-msgid "Turn on Sentry"
-msgstr "Turn on Sentry"
 msgid "Turn on for {agentName}"
 msgstr "Turn on for {agentName}"
 
@@ -24384,10 +24383,11 @@ msgstr "Waiting for {account}"
 msgid "Waiting for {name}…"
 msgstr "Waiting for {name}…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "Waiting for {waitingFor}"
 msgid "Waiting for {ownerName} to answer"
 msgstr "Waiting for {ownerName} to answer"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Waiting for {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Waiting for a free slot…"

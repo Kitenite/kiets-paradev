@@ -1078,6 +1078,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} không thể hoàn thành câu trả lời này."
+
 msgid "{devName} is waiting"
 msgstr "{devName} đang chờ"
 
@@ -23433,11 +23434,8 @@ msgstr "Bật {displayName} cho {agentName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Bật Thiết kế và nhấp vào phần của trang mà bạn muốn thay đổi."
 
-msgid "Turn on Sentry"
-msgstr "Bật Sentry"
 msgid "Turn on for {agentName}"
 msgstr "Bật cho {agentName}"
-msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Biến hội thoại Slack thành tác vụ, chạy agent từ workspace của bạn và giữ đồng đội nắm thông tin ngay nơi công việc bắt đầu."
@@ -24385,10 +24383,11 @@ msgstr "Đang chờ {account}"
 msgid "Waiting for {name}…"
 msgstr "Đang chờ {name}…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "Đang chờ {waitingFor}"
 msgid "Waiting for {ownerName} to answer"
 msgstr "Đang chờ {ownerName} trả lời"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Đang chờ {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Đang chờ chỗ trống…"

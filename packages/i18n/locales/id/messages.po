@@ -1078,6 +1078,7 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} tidak dapat menyelesaikan balasan ini."
+
 msgid "{devName} is waiting"
 msgstr "{devName} sedang menunggu"
 
@@ -23433,11 +23434,8 @@ msgstr "Aktifkan {displayName} untuk {agentName}"
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Aktifkan Desain dan klik bagian halaman yang ingin Anda ubah."
 
-msgid "Turn on Sentry"
-msgstr "Aktifkan Sentry"
 msgid "Turn on for {agentName}"
 msgstr "Aktifkan untuk {agentName}"
-msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Ubah percakapan Slack menjadi tugas, jalankan agen dari workspace Anda, dan libatkan rekan tim di tempat pekerjaan dimulai."
@@ -24385,10 +24383,11 @@ msgstr "Menunggu {account}"
 msgid "Waiting for {name}…"
 msgstr "Menunggu {name}…"
 
-msgid "Waiting for {waitingFor}"
-msgstr "Menunggu {waitingFor}"
 msgid "Waiting for {ownerName} to answer"
 msgstr "Menunggu jawaban {ownerName}"
+
+msgid "Waiting for {waitingFor}"
+msgstr "Menunggu {waitingFor}"
 
 msgid "Waiting for a free slot…"
 msgstr "Menunggu slot kosong…"
