@@ -25,6 +25,7 @@ export async function chatsBoxRoute(request: Request): Promise<Response> {
 }
 
 export type { AppCaller };
+export { devToolGate } from "../approvals/gate";
 export { recordAppCall };
 
 /**

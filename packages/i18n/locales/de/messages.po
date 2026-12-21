@@ -1452,6 +1452,9 @@ msgstr "Für {plugin} ist in dieser Bereitstellung noch kein OAuth-Client konfig
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} ist nicht mehr installiert."
 
+msgid "{position} of {total}"
+msgstr "{position} von {total}"
+
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
 msgstr "{previewSize} px · Zeilenhöhe {0}"
@@ -2896,8 +2899,14 @@ msgstr "Alle Arbeitsbereiche"
 msgid "Allow"
 msgstr "Erlauben"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "{devName} erlauben, in {appLabel} {action}?"
+
 msgid "Allow access through the relay"
 msgstr "Zugriff über den Relay erlauben"
+
+msgid "Allow all"
+msgstr "Alle erlauben"
 
 msgid "Allow for session"
 msgstr "Für diese Sitzung erlauben"
@@ -2973,6 +2982,15 @@ msgstr "Außerdem: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Außerdem: @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "Immer erlauben"
+
+msgid "Always allow for {appLabel}"
+msgstr "In {appLabel} immer erlauben"
+
+msgid "Always allowed"
+msgstr "Immer erlaubt"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Du weißt immer, welcher Agent dich braucht — mit Benachrichtigungen, die direkt zum blockierten Agenten führen."
@@ -3449,6 +3467,9 @@ msgstr "Bitte einen Agenten, eine aus der Desktop-App zu veröffentlichen."
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Vor dem Schließen eines Terminals, Tabs oder Ports nachfragen, in dem noch ein Prozess läuft"
+
+msgid "Ask first"
+msgstr "Zuerst fragen"
 
 msgid "Ask for approval"
 msgstr "Um Freigabe bitten"
@@ -4546,6 +4567,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Änderungen"
+
+msgid "Changes in {appLabel}"
+msgstr "Änderungen in {appLabel}"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Änderungen werden geladen, sobald der Arbeitsbereich aufgewacht ist"
@@ -6880,6 +6904,9 @@ msgstr "Antwort konnte nicht gesendet werden"
 
 msgid "Couldn't send to agent"
 msgstr "Senden an den Agenten fehlgeschlagen"
+
+msgid "Couldn't send your answer"
+msgstr "Deine Antwort konnte nicht gesendet werden"
 
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "Deine Nachricht konnte nicht gesendet werden. Sie ist wieder im Eingabefeld."
@@ -10627,6 +10654,9 @@ msgstr "Terminal ausblenden"
 msgid "Hide text"
 msgstr "Text ausblenden"
 
+msgid "Hide the full request"
+msgstr "Vollständige Anfrage ausblenden"
+
 msgid "Hide workspace activity"
 msgstr "Arbeitsbereichsaktivität ausblenden"
 
@@ -11647,6 +11677,7 @@ msgstr "Eigener Branch und eigene Kopie der Dateien"
 
 msgid "its owner"
 msgstr "sein Besitzer"
+msgstr "sein Eigentümer"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Die Plugins erscheinen, sobald die Synchronisierung abgeschlossen ist."
@@ -13675,6 +13706,9 @@ msgstr "Nächste Seite"
 msgid "Next question"
 msgstr "Nächste Frage"
 
+msgid "Next request"
+msgstr "Nächste Anfrage"
+
 msgid "Next Right Sidebar Tab"
 msgstr "Nächster Tab der rechten Seitenleiste"
 
@@ -14610,6 +14644,9 @@ msgstr "Nichts muss erneut ausgeführt werden"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "In den letzten 30 Tagen wurde noch nichts veröffentlicht. Dein Rang erscheint, sobald die Nutzung von diesem Rechner synchronisiert wird — Veröffentlichung als <0>{handle}</0>."
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "Nichts wird ausgeführt, bis du antwortest. {devName} wartet bis {waitsUntil}."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Nichts zu verbinden: Er funktioniert allein."
 
@@ -14840,6 +14877,9 @@ msgstr "Jetzt online"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Nur Admins von {organizationName} können neue Personen einladen"
+
+msgid "Only {ownerName} can answer this"
+msgstr "Nur {ownerName} kann antworten"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Nur ein Inhaber der Organisation kann den Tarif ändern."
@@ -16698,6 +16738,9 @@ msgstr "Frühere Prompts"
 msgid "Previous question"
 msgstr "Vorherige Frage"
 
+msgid "Previous request"
+msgstr "Vorherige Anfrage"
+
 msgid "Previous Right Sidebar Tab"
 msgstr "Vorheriger Tab der rechten Seitenleiste"
 
@@ -17297,6 +17340,9 @@ msgstr "Lies sie auf dem Handy"
 
 msgid "Read MCP servers again"
 msgstr "MCP-Server neu lesen"
+
+msgid "Read only"
+msgstr "Nur lesen"
 
 msgctxt "Paradev tool"
 msgid "Read page"
@@ -24250,6 +24296,9 @@ msgstr "Stack {stackNumber} anzeigen, Pull Request {position} von {size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "Stack anzeigen, Pull Request {position} von {size}"
 
+msgid "View the full request"
+msgstr "Vollständige Anfrage anzeigen"
+
 msgid "View usage"
 msgstr "Nutzung ansehen"
 
@@ -24318,6 +24367,8 @@ msgstr "Warten auf {name}…"
 
 msgid "Waiting for {waitingFor}"
 msgstr "Warten auf {waitingFor}"
+msgid "Waiting for {ownerName} to answer"
+msgstr "Wartet auf die Antwort von {ownerName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Warten auf einen freien Platz…"
@@ -25311,6 +25362,9 @@ msgstr "Ihre Cloud-Nutzung"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "Deine Cloud-Arbeitsbereiche können nicht mehr auf diesen Host zugreifen."
+
+msgid "Your Dev"
+msgstr "Dein Dev"
 
 msgid "Your download starts automatically."
 msgstr "Dein Download startet automatisch."

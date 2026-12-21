@@ -1452,6 +1452,9 @@ msgstr "{plugin} の OAuth クライアントはこのデプロイにまだ設�
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} はインストールされていません。"
 
+msgid "{position} of {total}"
+msgstr "{position} / {total}"
+
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
 msgstr "{previewSize}px · 行の高さ {0}"
@@ -2896,8 +2899,14 @@ msgstr "すべてのワークスペース"
 msgid "Allow"
 msgstr "許可"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "{devName} が {appLabel} で {action} することを許可しますか？"
+
 msgid "Allow access through the relay"
 msgstr "リレー経由のアクセスを許可"
+
+msgid "Allow all"
+msgstr "すべて許可"
 
 msgid "Allow for session"
 msgstr "セッション中は許可"
@@ -2973,6 +2982,15 @@ msgstr "その他: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "その他: @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "常に許可"
+
+msgid "Always allow for {appLabel}"
+msgstr "{appLabel} では常に許可"
+
+msgid "Always allowed"
+msgstr "常に許可済み"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "どのエージェントがあなたを必要としているかが常に分かります。通知からブロック中のエージェントへ直接ジャンプできます。"
@@ -3449,6 +3467,9 @@ msgstr "デスクトップアプリからエージェントに公開してもら
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "プロセスが実行中のターミナル、タブ、ポートを閉じる前に確認します"
+
+msgid "Ask first"
+msgstr "毎回確認"
 
 msgid "Ask for approval"
 msgstr "承認を求める"
@@ -4546,6 +4567,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "変更"
+
+msgid "Changes in {appLabel}"
+msgstr "{appLabel} での変更"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "ワークスペースが起動すると変更が読み込まれます"
@@ -6880,6 +6904,9 @@ msgstr "返信を送信できませんでした"
 
 msgid "Couldn't send to agent"
 msgstr "エージェントに送信できませんでした"
+
+msgid "Couldn't send your answer"
+msgstr "回答を送信できませんでした"
 
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "メッセージを送信できませんでした。入力欄に戻しました。"
@@ -10627,6 +10654,9 @@ msgstr "ターミナルを隠す"
 msgid "Hide text"
 msgstr "テキストを隠す"
 
+msgid "Hide the full request"
+msgstr "リクエストの詳細を隠す"
+
 msgid "Hide workspace activity"
 msgstr "ワークスペースのアクティビティを隠す"
 
@@ -13675,6 +13705,9 @@ msgstr "次のページ"
 msgid "Next question"
 msgstr "次の質問"
 
+msgid "Next request"
+msgstr "次のリクエスト"
+
 msgid "Next Right Sidebar Tab"
 msgstr "右サイドバーの次のタブ"
 
@@ -14610,6 +14643,9 @@ msgstr "再実行が必要なものはありません"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "直近30日に公開された実績はまだありません。このマシンの利用状況が同期されるとランクが表示されます(<0>{handle}</0>として公開)。"
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "回答するまで何も実行されません。{devName} は {waitsUntil} まで待ちます。"
+
 msgid "Nothing to connect: it works on its own."
 msgstr "接続するものはありません。単独で動作します。"
 
@@ -14840,6 +14876,9 @@ msgstr "現在オンライン"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "新しいユーザーを招待できるのは{organizationName}の管理者のみです"
+
+msgid "Only {ownerName} can answer this"
+msgstr "{ownerName} だけが回答できます"
 
 msgid "Only an organization owner can change the plan."
 msgstr "プランを変更できるのは組織のオーナーのみです。"
@@ -16698,6 +16737,9 @@ msgstr "以前のプロンプト"
 msgid "Previous question"
 msgstr "前の質問"
 
+msgid "Previous request"
+msgstr "前のリクエスト"
+
 msgid "Previous Right Sidebar Tab"
 msgstr "右サイドバーの前のタブ"
 
@@ -17297,6 +17339,9 @@ msgstr "スマートフォンで読める"
 
 msgid "Read MCP servers again"
 msgstr "MCPサーバーを再読み込み"
+
+msgid "Read only"
+msgstr "読み取りのみ"
 
 msgctxt "Paradev tool"
 msgid "Read page"
@@ -24250,6 +24295,9 @@ msgstr "スタック {stackNumber} を表示、プルリクエスト {position}/
 msgid "View stack, pull request {position} of {size}"
 msgstr "スタックを表示、プルリクエスト {position}/{size}"
 
+msgid "View the full request"
+msgstr "リクエストの詳細を表示"
+
 msgid "View usage"
 msgstr "使用量を表示"
 
@@ -24318,6 +24366,8 @@ msgstr "{name} を待っています…"
 
 msgid "Waiting for {waitingFor}"
 msgstr "{waitingFor} を待っています"
+msgid "Waiting for {ownerName} to answer"
+msgstr "{ownerName} の回答を待っています"
 
 msgid "Waiting for a free slot…"
 msgstr "空きを待っています…"
@@ -25311,6 +25361,9 @@ msgstr "あなたのクラウド使用量"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "クラウドワークスペースからこのホストにアクセスできなくなります。"
+
+msgid "Your Dev"
+msgstr "あなたの Dev"
 
 msgid "Your download starts automatically."
 msgstr "ダウンロードは自動的に始まります。"

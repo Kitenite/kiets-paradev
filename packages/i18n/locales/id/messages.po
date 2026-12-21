@@ -1452,6 +1452,9 @@ msgstr "{plugin} belum memiliki klien OAuth yang dikonfigurasi di deployment ini
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} sudah tidak terpasang."
 
+msgid "{position} of {total}"
+msgstr "{position} dari {total}"
+
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
 msgstr "{previewSize}px · tinggi baris {0}"
@@ -2896,8 +2899,14 @@ msgstr "Semua workspace"
 msgid "Allow"
 msgstr "Izinkan"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "Izinkan {devName} untuk {action} di {appLabel}?"
+
 msgid "Allow access through the relay"
 msgstr "Izinkan akses lewat relay"
+
+msgid "Allow all"
+msgstr "Izinkan semua"
 
 msgid "Allow for session"
 msgstr "Izinkan untuk sesi ini"
@@ -2973,6 +2982,15 @@ msgstr "Juga: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Juga: @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "Selalu izinkan"
+
+msgid "Always allow for {appLabel}"
+msgstr "Selalu izinkan untuk {appLabel}"
+
+msgid "Always allowed"
+msgstr "Selalu diizinkan"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Selalu tahu agen mana yang membutuhkan Anda, dengan notifikasi yang langsung menuju agen yang terhambat."
@@ -3449,6 +3467,9 @@ msgstr "Minta agen untuk memublikasikan satu dari aplikasi desktop."
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Tanyakan sebelum menutup terminal, tab, atau port yang masih menjalankan proses"
+
+msgid "Ask first"
+msgstr "Tanya dulu"
 
 msgid "Ask for approval"
 msgstr "Minta persetujuan"
@@ -4546,6 +4567,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Perubahan"
+
+msgid "Changes in {appLabel}"
+msgstr "Perubahan di {appLabel}"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Perubahan dimuat saat workspace bangun"
@@ -6880,6 +6904,9 @@ msgstr "Tidak bisa mengirim balasan"
 
 msgid "Couldn't send to agent"
 msgstr "Tidak bisa mengirim ke agen"
+
+msgid "Couldn't send your answer"
+msgstr "Tidak dapat mengirim jawaban Anda"
 
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "Pesan Anda tidak dapat dikirim. Pesan sudah kembali di kolom penulisan."
@@ -10627,6 +10654,9 @@ msgstr "Sembunyikan terminal"
 msgid "Hide text"
 msgstr "Sembunyikan teks"
 
+msgid "Hide the full request"
+msgstr "Sembunyikan permintaan lengkap"
+
 msgid "Hide workspace activity"
 msgstr "Sembunyikan aktivitas workspace"
 
@@ -13675,6 +13705,9 @@ msgstr "Halaman berikutnya"
 msgid "Next question"
 msgstr "Pertanyaan berikutnya"
 
+msgid "Next request"
+msgstr "Permintaan berikutnya"
+
 msgid "Next Right Sidebar Tab"
 msgstr "Tab Sidebar Kanan Berikutnya"
 
@@ -14610,6 +14643,9 @@ msgstr "Tidak ada yang perlu dicoba ulang"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Belum ada yang dipublikasikan dalam 30 hari terakhir. Peringkat Anda muncul setelah penggunaan dari mesin ini tersinkron, dipublikasikan sebagai <0>{handle}</0>."
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "Tidak ada yang dijalankan sampai Anda menjawab. {devName} menunggu hingga {waitsUntil}."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Tidak ada yang perlu dihubungkan: ia bekerja sendiri."
 
@@ -14840,6 +14876,9 @@ msgstr "Online Sekarang"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Hanya admin {organizationName} yang dapat mengundang orang baru"
+
+msgid "Only {ownerName} can answer this"
+msgstr "Hanya {ownerName} yang dapat menjawab"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Hanya pemilik organisasi yang bisa mengubah paket."
@@ -16698,6 +16737,9 @@ msgstr "Prompt sebelumnya"
 msgid "Previous question"
 msgstr "Pertanyaan sebelumnya"
 
+msgid "Previous request"
+msgstr "Permintaan sebelumnya"
+
 msgid "Previous Right Sidebar Tab"
 msgstr "Tab Sidebar Kanan Sebelumnya"
 
@@ -17297,6 +17339,9 @@ msgstr "Baca di ponsel Anda"
 
 msgid "Read MCP servers again"
 msgstr "Baca ulang server MCP"
+
+msgid "Read only"
+msgstr "Hanya baca"
 
 msgctxt "Paradev tool"
 msgid "Read page"
@@ -24250,6 +24295,9 @@ msgstr "Lihat stack {stackNumber}, pull request {position} dari {size}"
 msgid "View stack, pull request {position} of {size}"
 msgstr "Lihat stack, pull request {position} dari {size}"
 
+msgid "View the full request"
+msgstr "Lihat permintaan lengkap"
+
 msgid "View usage"
 msgstr "Lihat penggunaan"
 
@@ -24318,6 +24366,8 @@ msgstr "Menunggu {name}…"
 
 msgid "Waiting for {waitingFor}"
 msgstr "Menunggu {waitingFor}"
+msgid "Waiting for {ownerName} to answer"
+msgstr "Menunggu jawaban {ownerName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Menunggu slot kosong…"
@@ -25311,6 +25361,9 @@ msgstr "Penggunaan cloud Anda"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "Workspace cloud Anda tidak akan bisa lagi menjangkau host ini."
+
+msgid "Your Dev"
+msgstr "Dev Anda"
 
 msgid "Your download starts automatically."
 msgstr "Unduhan Anda dimulai secara otomatis."

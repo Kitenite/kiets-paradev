@@ -1452,6 +1452,9 @@ msgstr "Для {plugin} в этом развёртывании ещё не на�
 msgid "{plugin} is no longer installed."
 msgstr "{plugin} больше не установлен."
 
+msgid "{position} of {total}"
+msgstr "{position} из {total}"
+
 #. placeholder {0}: Number(previewLineHeight.toFixed(2))
 msgid "{previewSize}px · {0} line height"
 msgstr "{previewSize}px · высота строки {0}"
@@ -2896,8 +2899,14 @@ msgstr "Все рабочие области"
 msgid "Allow"
 msgstr "Разрешить"
 
+msgid "Allow {devName} to {action} in {appLabel}?"
+msgstr "Разрешить {devName} выполнить «{action}» в {appLabel}?"
+
 msgid "Allow access through the relay"
 msgstr "Разрешите доступ через реле"
+
+msgid "Allow all"
+msgstr "Разрешить все"
 
 msgid "Allow for session"
 msgstr "Разрешить на сессию"
@@ -2973,6 +2982,15 @@ msgstr "Также: @superset/ui/radio-group, @superset/ui/switch"
 
 msgid "Also: @superset/ui/spinner"
 msgstr "Также: @superset/ui/spinner"
+
+msgid "Always allow"
+msgstr "Всегда разрешать"
+
+msgid "Always allow for {appLabel}"
+msgstr "Всегда разрешать в {appLabel}"
+
+msgid "Always allowed"
+msgstr "Всегда разрешено"
 
 msgid "Always know which agent needs you, with notifications that deep-link straight to the blocked agent."
 msgstr "Всегда знайте, какому агенту вы нужны: уведомления ведут прямо к заблокированному агенту."
@@ -3449,6 +3467,9 @@ msgstr "Попросите агента опубликовать её из де�
 
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Спрашивать перед закрытием терминала, вкладки или порта, в котором ещё работает процесс"
+
+msgid "Ask first"
+msgstr "Сначала спрашивать"
 
 msgid "Ask for approval"
 msgstr "Запрашивать одобрение"
@@ -4546,6 +4567,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Изменения"
+
+msgid "Changes in {appLabel}"
+msgstr "Изменения в {appLabel}"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Изменения загрузятся, когда рабочая область проснётся"
@@ -6880,6 +6904,9 @@ msgstr "Не удалось отправить ответ"
 
 msgid "Couldn't send to agent"
 msgstr "Не удалось отправить агенту"
+
+msgid "Couldn't send your answer"
+msgstr "Не удалось отправить ваш ответ"
 
 msgid "Couldn't send your message. It's back in the composer."
 msgstr "Не удалось отправить сообщение. Оно снова в поле ввода."
@@ -10627,6 +10654,9 @@ msgstr "Скрыть терминал"
 msgid "Hide text"
 msgstr "Скрыть текст"
 
+msgid "Hide the full request"
+msgstr "Скрыть полный запрос"
+
 msgid "Hide workspace activity"
 msgstr "Скрыть активность рабочего пространства"
 
@@ -11647,6 +11677,7 @@ msgstr "Собственная ветка и собственная копия �
 
 msgid "its owner"
 msgstr "владелец"
+msgstr "его владелец"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Его плагины появятся после завершения синхронизации."
@@ -13675,6 +13706,9 @@ msgstr "Следующая страница"
 msgid "Next question"
 msgstr "Следующий вопрос"
 
+msgid "Next request"
+msgstr "Следующий запрос"
+
 msgid "Next Right Sidebar Tab"
 msgstr "Следующая вкладка правой боковой панели"
 
@@ -14610,6 +14644,9 @@ msgstr "Повторять нечего"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "За последние 30 дней ещё ничего не опубликовано. Ваше место появится, как только синхронизируется использование с этой машины; публикация как <0>{handle}</0>."
 
+msgid "Nothing runs until you answer. {devName} waits until {waitsUntil}."
+msgstr "Ничего не выполняется, пока вы не ответите. {devName} ждёт до {waitsUntil}."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Подключать нечего: он работает сам."
 
@@ -14840,6 +14877,9 @@ msgstr "Сейчас в сети"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Приглашать новых людей могут только администраторы {organizationName}"
+
+msgid "Only {ownerName} can answer this"
+msgstr "Ответить может только {ownerName}"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Менять тариф может только владелец организации."
@@ -16698,6 +16738,9 @@ msgstr "Предыдущие промпты"
 msgid "Previous question"
 msgstr "Предыдущий вопрос"
 
+msgid "Previous request"
+msgstr "Предыдущий запрос"
+
 msgid "Previous Right Sidebar Tab"
 msgstr "Предыдущая вкладка правой боковой панели"
 
@@ -17297,6 +17340,9 @@ msgstr "Читайте на телефоне"
 
 msgid "Read MCP servers again"
 msgstr "Перечитать серверы MCP"
+
+msgid "Read only"
+msgstr "Только чтение"
 
 msgctxt "Paradev tool"
 msgid "Read page"
@@ -24250,6 +24296,9 @@ msgstr "Открыть стек {stackNumber}, пул-реквест {position} 
 msgid "View stack, pull request {position} of {size}"
 msgstr "Открыть стек, пул-реквест {position} из {size}"
 
+msgid "View the full request"
+msgstr "Показать полный запрос"
+
 msgid "View usage"
 msgstr "Посмотреть использование"
 
@@ -24318,6 +24367,8 @@ msgstr "Ожидание {name}…"
 
 msgid "Waiting for {waitingFor}"
 msgstr "Ждём {waitingFor}"
+msgid "Waiting for {ownerName} to answer"
+msgstr "Ожидание ответа от {ownerName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Ожидание свободного места…"
@@ -25311,6 +25362,9 @@ msgstr "Ваше использование облака"
 
 msgid "Your cloud workspaces will no longer be able to reach this host."
 msgstr "Ваши облачные рабочие области больше не смогут получить доступ к этому хосту."
+
+msgid "Your Dev"
+msgstr "Ваш Dev"
 
 msgid "Your download starts automatically."
 msgstr "Загрузка начнётся автоматически."

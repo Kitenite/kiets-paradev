@@ -1,6 +1,10 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { McpOwnerError, mcpContextForUser } from "@superset/mcp";
-import { chatsBoxAppCaller, recordAppCall } from "@superset/trpc/chats-box";
+import {
+	chatsBoxAppCaller,
+	devToolGate,
+	recordAppCall,
+} from "@superset/trpc/chats-box";
 import { pluginToolCallObserver } from "@superset/trpc/plugin-activation";
 import {
 	AmbiguousConnectionError,
@@ -84,6 +88,7 @@ async function handle(
 			plugin,
 		});
 		server = await buildPluginServer(target, {
+			gate: await devToolGate(caller),
 			observe: pluginToolCallObserver({
 				userId: caller.ownerUserId,
 				organizationId: caller.organizationId,

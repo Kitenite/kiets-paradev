@@ -15,6 +15,7 @@ import {
 	buildPluginServer,
 	endUpstreamSessions,
 	type ObserveToolCall,
+	type ToolGate,
 } from "./plugin-server";
 import { type PluginTarget, PluginTargetError } from "./resolve-target";
 import {
@@ -87,10 +88,12 @@ async function connect(
 	rejected: string[] = [],
 	sessions?: UpstreamSessions,
 	observe?: ObserveToolCall,
+	gate?: ToolGate,
 ) {
 	const server = await buildPluginServer(target, {
 		sessions,
 		observe,
+		gate,
 		recordRejection: async (connectionId) => {
 			rejected.push(connectionId);
 		},
@@ -507,6 +510,47 @@ describe("a plugin we host", () => {
 					connectionId,
 				})),
 			).toEqual([{ outcome: "ok", connectionId: "id-work" }]);
+		} finally {
+			await close();
+		}
+	});
+});
+
+describe("a gated plugin", () => {
+	test("offers what the gate lets through, and the gate decides each call", async () => {
+		const calls: Call[] = [];
+		const seen: (Tool | undefined)[] = [];
+		const gate: ToolGate = {
+			offer: (tools) => tools.filter((tool) => tool.name !== "hidden"),
+			hold: async (call) => {
+				seen.push(call.tool);
+				return call.arguments.body === "no"
+					? { content: [{ type: "text", text: "held back" }], isError: true }
+					: null;
+			},
+		};
+		const { client, close } = await connect(
+			hostedTarget("id-work", calls),
+			[],
+			undefined,
+			undefined,
+			gate,
+		);
+		try {
+			expect((await client.listTools()).tools.map((tool) => tool.name)).toEqual(
+				["send_email"],
+			);
+			const refused = await client.callTool({
+				name: "send_email",
+				arguments: { body: "no" },
+			});
+			expect(refused.content).toEqual([{ type: "text", text: "held back" }]);
+			await client.callTool({ name: "send_email", arguments: { body: "yes" } });
+			expect(calls.map((call) => call.args)).toEqual([{ body: "yes" }]);
+			expect(seen.map((tool) => tool?.name)).toEqual([
+				"send_email",
+				"send_email",
+			]);
 		} finally {
 			await close();
 		}

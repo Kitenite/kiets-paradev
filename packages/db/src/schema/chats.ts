@@ -90,6 +90,9 @@ export const chatsAgentStatus = chatsSchema.enum("agent_status", [
  * with a group and owned by its members; `custom`: one a person made;
  * `added`: one a member added to a group, owned by the group like its own.
  */
+/** `always`: writes run; `ask`: each write waits for the owner; `never`: writes are refused. Reads always run. */
+export type ChatsPluginLevel = "always" | "ask" | "never";
+
 export const chatsAgents = chatsSchema.table(
 	"agents",
 	{
@@ -116,6 +119,11 @@ export const chatsAgents = chatsSchema.table(
 		paradevAccess: boolean("paradev_access").notNull().default(false),
 		/** The owner's plugins it may use, by plugin name. */
 		plugins: jsonb("plugins").$type<string[]>().notNull().default([]),
+		/** What it may change in each plugin without asking its owner, by plugin name; absent means `ask`. */
+		pluginLevels: jsonb("plugin_levels")
+			.$type<Record<string, ChatsPluginLevel>>()
+			.notNull()
+			.default({}),
 		/** The sandbox serving its turns; a new id at every wake. */
 		boxId: text("box_id"),
 		lastActiveAt: timestamp("last_active_at", { withTimezone: true }),
@@ -519,6 +527,70 @@ export const chatsAppCalls = chatsSchema.table(
 			.where(sql`${t.workspaceId} is not null`),
 		index("app_calls_owner_created_idx").on(t.ownerUserId, t.createdAt),
 		index("app_calls_agent_created_idx").on(t.agentId, t.createdAt),
+	],
+);
+
+export const chatsAppApprovalStatus = chatsSchema.enum("app_approval_status", [
+	"pending",
+	"approved",
+	"denied",
+	"expired",
+]);
+
+/**
+ * A Dev's call that changes something in one of its owner's plugins, held
+ * until the owner answers or `expiresAt` passes. Shown in the chat as the
+ * card of `questionId`, a yes/no question for the owner.
+ */
+export const chatsAppApprovals = chatsSchema.table(
+	"app_approvals",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		organizationId: uuid("organization_id")
+			.notNull()
+			.references(() => organizations.id, { onDelete: "cascade" }),
+		groupId: uuid("group_id")
+			.notNull()
+			.references(() => chatsGroups.id, { onDelete: "cascade" }),
+		agentId: uuid("agent_id")
+			.notNull()
+			.references(() => chatsAgents.id, { onDelete: "cascade" }),
+		/** The only person who may answer. */
+		ownerUserId: uuid("owner_user_id")
+			.notNull()
+			.references(() => users.id, { onDelete: "cascade" }),
+		askedByUserId: uuid("asked_by_user_id").references(() => users.id, {
+			onDelete: "set null",
+		}),
+		turnId: uuid("turn_id").references((): AnyPgColumn => chatsTurns.id, {
+			onDelete: "set null",
+		}),
+		questionId: uuid("question_id").references(() => chatsQuestions.id, {
+			onDelete: "set null",
+		}),
+		app: text("app").notNull(),
+		tool: text("tool").notNull(),
+		toolTitle: text("tool_title"),
+		arguments: jsonb("arguments")
+			.$type<Record<string, unknown>>()
+			.notNull()
+			.default({}),
+		status: chatsAppApprovalStatus("status").notNull().default("pending"),
+		/** Answered with "Always allow", which also set the plugin's level. */
+		always: boolean("always").notNull().default(false),
+		decidedBy: uuid("decided_by").references(() => users.id, {
+			onDelete: "set null",
+		}),
+		decidedAt: timestamp("decided_at", { withTimezone: true }),
+		expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+		createdAt: createdAt(),
+	},
+	(t) => [
+		uniqueIndex("app_approvals_question_idx")
+			.on(t.questionId)
+			.where(sql`${t.questionId} is not null`),
+		index("app_approvals_agent_status_idx").on(t.agentId, t.status),
+		index("app_approvals_group_idx").on(t.groupId),
 	],
 );
 

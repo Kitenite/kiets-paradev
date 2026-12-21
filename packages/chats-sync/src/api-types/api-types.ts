@@ -2,6 +2,7 @@ import type { SessionUpdate } from "@agentclientprotocol/sdk";
 import type {
 	CallRecord,
 	McpServer,
+	PluginLevel,
 	Question,
 	RepeatDraft,
 	ReplyQuote,
@@ -66,6 +67,8 @@ export interface ApiDev {
 	paradevAccess?: boolean;
 	/** The owner's plugins it may use, by name; only for the owner. */
 	plugins?: string[];
+	/** Core's `Dev.pluginLevels`; only for the owner, absent from servers before approvals. */
+	pluginLevels?: Record<string, PluginLevel>;
 	/** Its chosen look (core's `DEV_LOOK_IDS`), null when dressed by its words; absent from servers before looks. */
 	look?: string | null;
 	/** Its voice (core's `DEV_VOICES`), null for the default; absent from servers before voices. */

@@ -21,6 +21,8 @@ export interface TurnPlugin {
 	path?: string;
 	/** The accounts its tools act as (`me@x.com`; with several, `me@x.com (ca_1)`, the id saying which to pass). */
 	accounts?: string[];
+	/** How long one call may take, in seconds; a write can wait for the owner's approval. Absent: pi's default. */
+	callTimeoutS?: number;
 }
 
 /** How long a turn waits for a new or changed server's tools, like pi's own wait for servers at startup. */
@@ -178,6 +180,7 @@ export function createSessionMcp(opts: {
 					url: `${api}${app.path.replace(/^\/+/, "")}`,
 					exposure: "deferred",
 					description: app.description,
+					...(app.callTimeoutS ? { timeout: app.callTimeoutS } : {}),
 				} as McpServerEntry["config"]);
 			}
 			const changed = [...registered.keys()].filter(

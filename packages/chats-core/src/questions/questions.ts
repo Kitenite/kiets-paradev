@@ -292,7 +292,15 @@ export function withQuestion(state: ChatState, question: Question): ChatState {
 	return {
 		...state,
 		messages: state.messages.map((m) =>
-			m.question?.id === question.id ? { ...m, question } : m,
+			m.question?.id === question.id
+				? {
+						...m,
+						question:
+							question.approval || !m.question.approval
+								? question
+								: { ...question, approval: m.question.approval },
+					}
+				: m,
 		),
 	};
 }

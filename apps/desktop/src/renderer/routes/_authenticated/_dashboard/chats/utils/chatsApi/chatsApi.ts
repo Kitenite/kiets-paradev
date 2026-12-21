@@ -249,6 +249,7 @@ export function createChatsApi(
 					description: patch.description,
 					paradevAccess: patch.paradevAccess,
 					plugins: patch.plugins,
+					pluginLevels: patch.pluginLevels,
 				}),
 			),
 		deleteDev: async (devId) => {

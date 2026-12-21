@@ -53,6 +53,8 @@ export interface Dev {
 	paradevAccess?: boolean;
 	/** The owner's plugins it may use, by name; only shown to the owner. */
 	plugins?: string[];
+	/** What it may change in each plugin without asking, by plugin name (absent: `ask`); only shown to the owner. */
+	pluginLevels?: Record<string, PluginLevel>;
 	/** Its chosen look (core's `DEV_LOOK_IDS`: a character's id, or "plain"); null or absent: dressed by its words. */
 	look?: string | null;
 	/** The voice it speaks in (core's `DEV_VOICES` id); null or absent: the server's default voice. */
@@ -295,6 +297,35 @@ export interface Question {
 	typed: boolean;
 	answeredBy: string | null;
 	answeredAt: string | null;
+	expiresAt: string;
+	/** Set when the question is a held app call waiting for the Dev's owner; absent from servers before approvals. */
+	approval?: AppApproval;
+}
+
+/** `always`: the Dev's writes in a plugin run; `ask`: each waits for its owner; `never`: they are refused. */
+export type PluginLevel = "always" | "ask" | "never";
+
+/**
+ * A Dev's call that changes something in one of its owner's plugins, held until the owner answers. Its question is a
+ * yes/no for the owner, so an app that predates approvals still shows it as a question card.
+ */
+export interface AppApproval {
+	id: string;
+	/** The plugin's name, e.g. `gmail`. */
+	app: string;
+	/** The tool's real name, as the plugin serves it. */
+	tool: string;
+	/** The tool's title, when the plugin gives one. */
+	toolTitle: string | null;
+	/** The call's real arguments. */
+	arguments: Record<string, unknown>;
+	status: "pending" | "approved" | "denied" | "expired";
+	/** Answered with "Always allow", which set the plugin's level to `always`. */
+	always: boolean;
+	/** The only person who may answer: the Dev's owner. */
+	ownerUserId: string;
+	decidedBy: string | null;
+	decidedAt: string | null;
 	expiresAt: string;
 }
 

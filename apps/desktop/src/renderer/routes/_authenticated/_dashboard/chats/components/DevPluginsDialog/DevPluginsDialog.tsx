@@ -1,4 +1,4 @@
-import type { Dev } from "@superset/chats-core";
+import type { Dev, PluginLevel } from "@superset/chats-core";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { ConnectConnectorDialog } from "renderer/components/ConnectorSection/components/ConnectConnectorDialog";
@@ -16,6 +16,7 @@ interface DevPluginsDialogProps {
 	onSave: (patch: {
 		paradevAccess: boolean;
 		plugins: string[];
+		pluginLevels: Record<string, PluginLevel>;
 	}) => Promise<boolean>;
 }
 

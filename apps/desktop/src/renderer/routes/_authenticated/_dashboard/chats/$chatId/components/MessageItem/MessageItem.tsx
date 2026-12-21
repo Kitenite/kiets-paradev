@@ -24,6 +24,7 @@ import {
 import { DevFace } from "renderer/routes/_authenticated/_dashboard/chats/components/DevFace";
 import { PersonFace } from "renderer/routes/_authenticated/_dashboard/chats/components/PersonFace";
 import { AppProblemAction } from "./components/AppProblemAction";
+import { DevApprovalCard } from "./components/DevApprovalCard";
 import { MessageFile } from "./components/MessageFile";
 import { MessageLink } from "./components/MessageLink";
 import { QuestionCard } from "./components/QuestionCard";
@@ -31,6 +32,7 @@ import { TaskCard } from "./components/TaskCard";
 import { TurnFailureRow } from "./components/TurnFailureRow";
 import { MessageAuthorDevProvider } from "./providers/MessageAuthorDevProvider";
 import { appProblemNote } from "./utils/appProblemNote";
+import { isStackedBehind } from "./utils/approvalStack";
 import { mentionMarkdown } from "./utils/mentionMarkdown";
 
 const MINE =
@@ -111,6 +113,8 @@ export const MessageItem = memo(function MessageItem({
 			onToggle={() => actions.toggleTask(task.id)}
 		/>
 	);
+
+	if (isStackedBehind(state, message)) return null;
 
 	if (message.authorId === null && !message.authorDevId) {
 		if (message.failure) {
@@ -224,14 +228,22 @@ export const MessageItem = memo(function MessageItem({
 							/>
 						</div>
 					)}
-					{message.question && (
-						<QuestionCard
+					{message.question?.approval ? (
+						<DevApprovalCard
 							state={state}
-							chatId={message.chatId}
-							question={message.question}
-							onAnswer={actions.answerQuestion}
-							onAnswerForm={actions.answerForm}
+							message={message}
+							approval={message.question.approval}
 						/>
+					) : (
+						message.question && (
+							<QuestionCard
+								state={state}
+								chatId={message.chatId}
+								question={message.question}
+								onAnswer={actions.answerQuestion}
+								onAnswerForm={actions.answerForm}
+							/>
+						)
 					)}
 					{card}
 					{message.text && !message.question && !card && (

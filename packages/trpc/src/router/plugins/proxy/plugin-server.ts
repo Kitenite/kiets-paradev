@@ -55,6 +55,38 @@ function bare(name: string, version: string): Server {
 	return new Server({ name, version }, { capabilities: { tools: {} } });
 }
 
+/**
+ * What a caller may do with a plugin's tools: which it is offered, and
+ * whether a call runs. `hold` resolves to null to run the call, or to the
+ * result that stands in for it; it may wait, for example for a person.
+ */
+export interface ToolGate {
+	offer(tools: Tool[]): Tool[];
+	hold(
+		call: {
+			name: string;
+			arguments: Record<string, unknown>;
+			tool: Tool | undefined;
+		},
+		signal: AbortSignal,
+	): Promise<CallToolResult | null>;
+}
+
+interface Gated {
+	gate: ToolGate;
+	/** The plugin's tools, to look up the called one's annotations. */
+	tools: () => Promise<Tool[]>;
+}
+
+const gated = (
+	gate: ToolGate | undefined,
+	tools: () => Promise<Tool[]>,
+): Gated | null => (gate ? { gate, tools } : null);
+
+function offered(gate: ToolGate | undefined, tools: Tool[]): Tool[] {
+	return gate ? gate.offer(tools) : tools;
+}
+
 export type ObserveToolCall = (call: {
 	tool: string;
 	outcome: PluginToolOutcome;
@@ -75,8 +107,23 @@ type CallToolHandler = (
 function handleToolCalls(
 	server: Server,
 	observe: ObserveToolCall | undefined,
+	gate: Gated | null,
 	handler: CallToolHandler,
 ): void {
+	const run: CallToolHandler = gate
+		? async (request, extra, runsUnder) => {
+				const tools = await gate.tools().catch(() => [] as Tool[]);
+				const held = await gate.gate.hold(
+					{
+						name: request.params.name,
+						arguments: request.params.arguments ?? {},
+						tool: tools.find((tool) => tool.name === request.params.name),
+					},
+					extra.signal,
+				);
+				return held ?? handler(request, extra, runsUnder);
+			}
+		: handler;
 	server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
 		const tool = request.params.name;
 		const startedAt = performance.now();
@@ -91,7 +138,7 @@ function handleToolCalls(
 			});
 		let result: CallToolResult;
 		try {
-			result = await handler(request, extra, (id) => {
+			result = await run(request, extra, (id) => {
 				connectionId = id;
 			});
 		} catch (error) {
@@ -144,7 +191,7 @@ function needsAuthServer(
 	server.setRequestHandler(ListToolsRequestSchema, async () => ({
 		tools: [tool],
 	}));
-	handleToolCalls(server, observe, async (request, _extra, runsUnder) => {
+	handleToolCalls(server, observe, null, async (request, _, runsUnder) => {
 		if (target.account) runsUnder(target.account.connectionId);
 		return connectRequiredResult(
 			request.params.name,
@@ -174,13 +221,15 @@ function firstPartyServer(
 	target: Extract<PluginTarget, { kind: "first-party" }>,
 	recordRejection: RecordRejection,
 	observe: ObserveToolCall | undefined,
+	gate: ToolGate | undefined,
 ): Server {
 	const server = bare(target.plugin, target.version);
 
 	server.setRequestHandler(ListToolsRequestSchema, async () => ({
-		tools: target.build.getTools(),
+		tools: offered(gate, target.build.getTools()),
 	}));
-	handleToolCalls(server, observe, async (request, _extra, runsUnder) => {
+	const tools = gated(gate, async () => target.build.getTools());
+	handleToolCalls(server, observe, tools, async (request, _, runsUnder) => {
 		runsUnder(target.connectionId);
 		const checked = withoutStaleAccountArgument(
 			request.params.arguments ?? {},
@@ -212,6 +261,7 @@ function remoteServer(
 	recordRejection: RecordRejection,
 	sessions: UpstreamSessions | undefined,
 	observe: ObserveToolCall | undefined,
+	gate: ToolGate | undefined,
 ): Server {
 	const server = bare(target.plugin, target.version);
 
@@ -221,10 +271,16 @@ function remoteServer(
 	// make the call.
 	server.setRequestHandler(ListToolsRequestSchema, async () =>
 		withRenewal(target, recordRejection, async (held) => ({
-			tools: await upstreamTools(held.connectionId, held.plugin, held),
+			tools: offered(
+				gate,
+				await upstreamTools(held.connectionId, held.plugin, held),
+			),
 		})),
 	);
-	handleToolCalls(server, observe, async (request, extra, runsUnder) => {
+	const tools = gated(gate, () =>
+		upstreamTools(target.connectionId, target.plugin, target),
+	);
+	handleToolCalls(server, observe, tools, async (request, extra, runsUnder) => {
 		runsUnder(target.connectionId);
 		const args = request.params.arguments ?? {};
 		const checked = withoutStaleAccountArgument(
@@ -263,6 +319,7 @@ const LAYOUT_TTL_MS = 5 * 60_000;
 interface AccountLayout {
 	argName: string;
 	accountsByTool: Map<string, string[]>;
+	tools: Tool[];
 	at: number;
 }
 
@@ -283,6 +340,7 @@ function rememberLayout(
 	target: Extract<PluginTarget, { kind: "multi" }>,
 	argName: string,
 	accountsByTool: ReadonlyMap<string, readonly AccountRef[]>,
+	tools: Tool[],
 ): AccountLayout {
 	const now = Date.now();
 	for (const [key, layout] of layouts) {
@@ -296,6 +354,7 @@ function rememberLayout(
 				accounts.map((account) => account.connectionId),
 			]),
 		),
+		tools,
 		at: now,
 	};
 	layouts.set(layoutKey(target), layout);
@@ -393,6 +452,7 @@ function multiServer(
 	recordRejection: RecordRejection,
 	sessions: UpstreamSessions | undefined,
 	observe: ObserveToolCall | undefined,
+	gate: ToolGate | undefined,
 ): Server {
 	const server = new Server(
 		{ name: target.plugin, version: target.version },
@@ -522,8 +582,10 @@ function multiServer(
 	server.setRequestHandler(ListToolsRequestSchema, async () => {
 		const { tools, accountsByTool } = await gather();
 		const argName = accountArgName(tools);
-		rememberLayout(target, argName, accountsByTool);
-		return { tools: withAccountArgument(tools, accountsByTool, argName) };
+		rememberLayout(target, argName, accountsByTool, tools);
+		return {
+			tools: offered(gate, withAccountArgument(tools, accountsByTool, argName)),
+		};
 	});
 
 	const layoutForCall = async (): Promise<AccountLayout | null> => {
@@ -531,13 +593,23 @@ function multiServer(
 		if (cached) return cached;
 		try {
 			const { tools, accountsByTool } = await gather();
-			return rememberLayout(target, accountArgName(tools), accountsByTool);
+			return rememberLayout(
+				target,
+				accountArgName(tools),
+				accountsByTool,
+				tools,
+			);
 		} catch {
 			return null;
 		}
 	};
 
-	handleToolCalls(server, observe, async (request, extra, runsUnder) => {
+	const tools = gated(
+		gate,
+		async () =>
+			target.hosted?.getTools() ?? (await layoutForCall())?.tools ?? [],
+	);
+	handleToolCalls(server, observe, tools, async (request, extra, runsUnder) => {
 		const layout = await layoutForCall();
 		if (
 			layout?.accountsByTool.size === 0 &&
@@ -671,21 +743,24 @@ export async function buildPluginServer(
 		sessions,
 		recordRejection = markRejected,
 		observe,
+		gate,
 	}: {
 		sessions?: UpstreamSessions;
 		recordRejection?: RecordRejection;
 		observe?: ObserveToolCall;
+		/** Which tools the caller sees and whether each call runs; absent: all of them, always. */
+		gate?: ToolGate;
 	} = {},
 ): Promise<Server> {
 	switch (target.kind) {
 		case "needs-auth":
 			return needsAuthServer(target, observe);
 		case "first-party":
-			return firstPartyServer(target, recordRejection, observe);
+			return firstPartyServer(target, recordRejection, observe, gate);
 		case "remote":
-			return remoteServer(target, recordRejection, sessions, observe);
+			return remoteServer(target, recordRejection, sessions, observe, gate);
 		case "multi":
-			return multiServer(target, recordRejection, sessions, observe);
+			return multiServer(target, recordRejection, sessions, observe, gate);
 	}
 }
 
