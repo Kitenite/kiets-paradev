@@ -364,7 +364,7 @@ describe("forms: several questions, and several answers to one", () => {
 		});
 		expect(
 			checkFormAnswers([dates, food], [{ picked: ["October"], typed: null }]),
-		).toEqual({ problem: "Answer all 2 questions" });
+		).toMatchObject({ problem: "Answer all 2 questions" });
 		expect(
 			checkFormAnswers(
 				[dates, food],
@@ -373,25 +373,25 @@ describe("forms: several questions, and several answers to one", () => {
 					{ picked: [], typed: "  " },
 				],
 			),
-		).toEqual({ problem: "Answer “Food”" });
+		).toMatchObject({ problem: "Answer “Food”" });
 		expect(
 			checkFormAnswers(
 				[dates],
 				[{ picked: ["October", "November"], typed: null }],
 			),
-		).toEqual({ problem: "Pick only one answer for “Dates”" });
+		).toMatchObject({ problem: "Pick only one answer for “Dates”" });
 		expect(
 			checkFormAnswers([dates], [{ picked: ["October"], typed: "Soon" }]),
-		).toEqual({ problem: "Pick only one answer for “Dates”" });
+		).toMatchObject({ problem: "Pick only one answer for “Dates”" });
 		expect(
 			checkFormAnswers([dates], [{ picked: ["March"], typed: null }]),
-		).toEqual({ problem: "That isn't one of the options for “Dates”" });
+		).toMatchObject({ problem: "That isn't one of the options for “Dates”" });
 		expect(
 			checkFormAnswers(
 				[{ ...dates, allowOther: false }],
 				[{ picked: [], typed: "Soon" }],
 			),
-		).toEqual({ problem: "Pick one of the options for “Dates”" });
+		).toMatchObject({ problem: "Pick one of the options for “Dates”" });
 	});
 
 	test("the answer reads as one line for one part, a line per part for several", () => {
@@ -477,6 +477,27 @@ describe("an answered question folded to a line", () => {
 		expect(answeredSummary(state(several), several)).toEqual({
 			asked: null,
 			line: "Bob answered 2 questions",
+		});
+	});
+});
+
+describe("a skipped question", () => {
+	test("skipping marks it answered as skipped, and its line says so", () => {
+		const open = question();
+		const skipped = reduce(
+			state(open),
+			{ type: "skip-question", questionId: "q1" },
+			{ now: () => new Date("2026-10-12T09:01:00.000Z"), id: () => "x" },
+		).messages[0]!.question!;
+		expect(skipped).toMatchObject({
+			status: "answered",
+			skipped: true,
+			answer: "skipped",
+			answeredBy: "alice",
+		});
+		expect(answeredSummary(state(skipped), skipped)).toEqual({
+			asked: "Which cuisine?",
+			line: "You skipped it",
 		});
 	});
 });

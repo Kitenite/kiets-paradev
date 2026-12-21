@@ -34,7 +34,13 @@ import {
 	markTaskTurnEnded,
 	taskTurnText,
 } from "../tasks/task-turn";
-import { messageView, sharedFiles, toQuestion, toUser } from "../views";
+import {
+	isSkipped,
+	messageView,
+	sharedFiles,
+	toQuestion,
+	toUser,
+} from "../views";
 import { devPlugins, mayUseParadev, turnApps } from "./app-access";
 import { type BoxKeys, signBoxCredential } from "./box-tokens";
 import type { Box, BoxProvider, RunnerClient, TurnStart } from "./boxes";
@@ -1013,8 +1019,9 @@ export async function enqueueAnswerTurn(
 		["From", by.name],
 		["Time", formatTime(question.answeredAt ?? question.createdAt)],
 	])}\n${REPLY_HINT}`;
-	const said =
-		question.kind === "form"
+	const said = isSkipped(question)
+		? `You asked: ${question.title}\n${by.name} skipped the question without an answer.`
+		: question.kind === "form"
 			? `${by.name} answered your questions:\n${formAnswered(question)}`
 			: `You asked: ${question.title}\n${
 					question.kind === "confirm"

@@ -1078,6 +1078,8 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} 無法完成這則回覆。"
+msgid "{devName} is waiting"
+msgstr "{devName} 正在等待"
 
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} 現在開始,並在那時提醒你"
@@ -3075,6 +3077,12 @@ msgstr "另一臺裝置"
 
 msgid "Another row already uses this name."
 msgstr "其他列已使用此名稱。"
+
+msgid "Answer “{part}”"
+msgstr "請回答「{part}」"
+
+msgid "Answer all {count} questions"
+msgstr "請回答全部 {count} 個問題"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "請在下方終端機中回答問題，例如輸入密碼。"
@@ -15498,6 +15506,9 @@ msgstr "開啟此連結？"
 msgid "Open this run's workspace"
 msgstr "開啟此次執行的工作區"
 
+msgid "Open until {until}"
+msgstr "開放至 {until}"
+
 msgid "Open workspace"
 msgstr "開啟工作區"
 
@@ -16367,6 +16378,12 @@ msgstr "可複選"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "在 Paradev 應用程式中選一個，它會儲存到你的帳號。"
+
+msgid "Pick one of the options for “{part}”"
+msgstr "請從「{part}」的選項中選擇一項"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "「{part}」只能選擇一個答案"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "選擇儲存庫。代理程式接著會在雲端完成安裝並執行起來。"
@@ -21882,6 +21899,9 @@ msgstr "此主機 ID 已保留給雲端工作區。"
 msgid "That invitation is no longer pending"
 msgstr "該邀請已不再處於待處理狀態"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "這不是「{part}」的選項"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "該 Linear 議題不存在，或你無權檢視。"
 
@@ -23418,6 +23438,7 @@ msgid "Turn on Sentry"
 msgstr "開啟 Sentry"
 msgid "Turn on for {agentName}"
 msgstr "為 {agentName} 開啟"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack對話變成任務，從工作區執行代理程式，讓隊友在工作開始的地方保持同步。"
@@ -25344,6 +25365,9 @@ msgstr "你的代理程式訂閱和金鑰"
 
 msgid "Your answer"
 msgstr "你的回答"
+
+msgid "Your answer will start a new reply"
+msgstr "你的回答將開始新的回覆"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "你的 AWS Marketplace 訂閱已生效"

@@ -1078,6 +1078,8 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName}이(가) 이 답장을 끝내지 못했습니다."
+msgid "{devName} is waiting"
+msgstr "{devName}이(가) 기다리는 중"
 
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName}이(가) 지금 시작하고 그때 알려 줍니다"
@@ -3075,6 +3077,12 @@ msgstr "다른 기기"
 
 msgid "Another row already uses this name."
 msgstr "다른 행에서 이미 이 이름을 사용합니다."
+
+msgid "Answer “{part}”"
+msgstr "“{part}”에 답하세요"
+
+msgid "Answer all {count} questions"
+msgstr "질문 {count}개에 모두 답하세요"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "아래 터미널에서 비밀번호 등 질문에 답하세요."
@@ -15497,6 +15505,9 @@ msgstr "이 링크를 열까요?"
 msgid "Open this run's workspace"
 msgstr "이 실행의 워크스페이스 열기"
 
+msgid "Open until {until}"
+msgstr "{until}까지 열려 있음"
+
 msgid "Open workspace"
 msgstr "워크스페이스 열기"
 
@@ -16366,6 +16377,12 @@ msgstr "원하는 만큼 선택"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Paradev 앱에서 하나를 고르세요. 계정에 저장됩니다."
+
+msgid "Pick one of the options for “{part}”"
+msgstr "“{part}”의 옵션 중 하나를 고르세요"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "“{part}”에는 답을 하나만 고르세요"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "리포지토리를 선택하세요. 그러면 에이전트가 클라우드에서 설치하고 실행합니다."
@@ -21881,6 +21898,9 @@ msgstr "이 호스트 ID는 클라우드 워크스페이스용으로 예약되�
 msgid "That invitation is no longer pending"
 msgstr "더 이상 대기 중인 초대가 아닙니다"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "“{part}”의 옵션이 아닙니다"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "해당 Linear 이슈가 없거나 볼 수 있는 권한이 없습니다."
 
@@ -23417,6 +23437,7 @@ msgid "Turn on Sentry"
 msgstr "Sentry 켜기"
 msgid "Turn on for {agentName}"
 msgstr "{agentName}에 대해 켜기"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack 대화를 작업으로 바꾸고, 워크스페이스에서 에이전트를 실행하고, 일이 시작되는 곳에서 팀원과 상황을 공유하세요."
@@ -25343,6 +25364,9 @@ msgstr "에이전트 구독과 키"
 
 msgid "Your answer"
 msgstr "내 답변"
+
+msgid "Your answer will start a new reply"
+msgstr "답하면 새 응답이 시작됩니다"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "AWS Marketplace 구독이 활성화되었습니다"

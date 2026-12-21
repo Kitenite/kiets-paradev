@@ -1078,6 +1078,8 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} tidak dapat menyelesaikan balasan ini."
+msgid "{devName} is waiting"
+msgstr "{devName} sedang menunggu"
 
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} mulai sekarang dan mengingatkan Anda saat itu"
@@ -3075,6 +3077,12 @@ msgstr "perangkat lain"
 
 msgid "Another row already uses this name."
 msgstr "Baris lain sudah memakai nama ini."
+
+msgid "Answer “{part}”"
+msgstr "Jawab “{part}”"
+
+msgid "Answer all {count} questions"
+msgstr "Jawab semua {count} pertanyaan"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Jawab pertanyaan di terminal di bawah, misalnya kata sandi."
@@ -15497,6 +15505,9 @@ msgstr "Buka tautan ini?"
 msgid "Open this run's workspace"
 msgstr "Buka workspace run ini"
 
+msgid "Open until {until}"
+msgstr "Terbuka hingga {until}"
+
 msgid "Open workspace"
 msgstr "Buka workspace"
 
@@ -16366,6 +16377,12 @@ msgstr "Pilih berapa pun"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Pilih satu di aplikasi Paradev. Tersimpan di akun Anda."
+
+msgid "Pick one of the options for “{part}”"
+msgstr "Pilih salah satu opsi untuk “{part}”"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "Pilih hanya satu jawaban untuk “{part}”"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Pilih repositori. Agen lalu memasang dan menjalankannya di cloud."
@@ -21881,6 +21898,9 @@ msgstr "ID host itu dicadangkan untuk workspace cloud."
 msgid "That invitation is no longer pending"
 msgstr "Undangan itu sudah tidak tertunda"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "Itu bukan salah satu opsi untuk “{part}”"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "Issue Linear itu tidak ada atau Anda tidak dapat melihatnya."
 
@@ -23417,6 +23437,7 @@ msgid "Turn on Sentry"
 msgstr "Aktifkan Sentry"
 msgid "Turn on for {agentName}"
 msgstr "Aktifkan untuk {agentName}"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Ubah percakapan Slack menjadi tugas, jalankan agen dari workspace Anda, dan libatkan rekan tim di tempat pekerjaan dimulai."
@@ -25343,6 +25364,9 @@ msgstr "Langganan dan kunci agen Anda"
 
 msgid "Your answer"
 msgstr "Jawaban Anda"
+
+msgid "Your answer will start a new reply"
+msgstr "Jawaban Anda akan memulai balasan baru"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Langganan AWS Marketplace Anda aktif"

@@ -617,4 +617,35 @@ describe("chat dispatch", () => {
 		await settle();
 		expect(sent).toEqual([{ questionId: "q1", answers }]);
 	});
+
+	test("skips a question at once and sends the skip", async () => {
+		const sent: unknown[] = [];
+		const { dispatch, state } = setup(
+			{
+				answerQuestion: async (questionId, body) => {
+					sent.push({ questionId, ...body });
+					return new Promise(() => {});
+				},
+			},
+			bootstrap({
+				messages: [
+					apiMessage({
+						id: "mq",
+						authorId: null,
+						authorDevId: "m-me",
+						text: "Pick one",
+						question: apiQuestion({ kind: "confirm", options: [] }),
+					}),
+				],
+			}),
+		);
+		dispatch({ type: "skip-question", questionId: "q1" });
+		expect(state().messages[0]!.question).toMatchObject({
+			status: "answered",
+			skipped: true,
+			answer: "skipped",
+		});
+		await settle();
+		expect(sent).toEqual([{ questionId: "q1", skip: true }]);
+	});
 });

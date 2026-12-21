@@ -300,6 +300,10 @@ export interface Question {
 	expiresAt: string;
 	/** Set when the question is a held app call waiting for the Dev's owner; absent from servers before approvals. */
 	approval?: AppApproval;
+	/** The person skipped it: `answer` is `skipped`. */
+	skipped?: boolean;
+	/** False once the asking turn stopped waiting: an answer then starts a new turn. Absent from older APIs. */
+	turnWaiting?: boolean;
 }
 
 /** `always`: the Dev's writes in a plugin run; `ask`: each waits for its owner; `never`: they are refused. */

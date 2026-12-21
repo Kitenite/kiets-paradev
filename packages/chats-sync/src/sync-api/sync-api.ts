@@ -168,7 +168,8 @@ export function createSyncApi(baseUrl: string, token: string) {
 			questionId: string,
 			body:
 				| { answer: string; typed: boolean }
-				| { answers: QuestionPartAnswer[] },
+				| { answers: QuestionPartAnswer[] }
+				| { skip: true },
 		) =>
 			call<{ question: ApiQuestion }>(`/questions/${questionId}/answer`, {
 				method: "POST",

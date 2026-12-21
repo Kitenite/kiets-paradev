@@ -103,6 +103,13 @@ export function setTyped(
 	return { ...answer, typed };
 }
 
+/** What is wrong with a form's answers: `problem` in English, and `reason` with the `part` it is about, to word it. */
+export interface FormProblem {
+	problem: string;
+	reason: "count" | "not_an_option" | "no_other" | "missing" | "too_many";
+	part: string;
+}
+
 /**
  * Checks a form's answers against its parts: one answer per part, each with at least one pick or a typed answer
  * (exactly one in a single-choice part), picks among its options, typing only where it takes "Other…". Returns the
@@ -111,24 +118,42 @@ export function setTyped(
 export function checkFormAnswers(
 	parts: QuestionPart[],
 	answers: QuestionPartAnswer[],
-): { answers: QuestionPartAnswer[] } | { problem: string } {
+): { answers: QuestionPartAnswer[] } | FormProblem {
 	if (answers.length !== parts.length)
-		return { problem: `Answer all ${parts.length} questions` };
+		return {
+			problem: `Answer all ${parts.length} questions`,
+			reason: "count",
+			part: "",
+		};
 	const checked: QuestionPartAnswer[] = [];
 	for (const [i, part] of parts.entries()) {
-		const name = `“${part.header || part.title}”`;
+		const label = part.header || part.title;
+		const name = `“${label}”`;
 		const typed = answers[i]!.typed?.trim() || null;
 		const picked = new Set(answers[i]!.picked);
 		if (
 			[...picked].some((label) => !part.options.some((o) => o.label === label))
 		)
-			return { problem: `That isn't one of the options for ${name}` };
+			return {
+				problem: `That isn't one of the options for ${name}`,
+				reason: "not_an_option",
+				part: label,
+			};
 		if (typed !== null && !part.allowOther)
-			return { problem: `Pick one of the options for ${name}` };
+			return {
+				problem: `Pick one of the options for ${name}`,
+				reason: "no_other",
+				part: label,
+			};
 		const count = picked.size + (typed === null ? 0 : 1);
-		if (count === 0) return { problem: `Answer ${name}` };
+		if (count === 0)
+			return { problem: `Answer ${name}`, reason: "missing", part: label };
 		if (count > 1 && !part.multiSelect)
-			return { problem: `Pick only one answer for ${name}` };
+			return {
+				problem: `Pick only one answer for ${name}`,
+				reason: "too_many",
+				part: label,
+			};
 		checked.push({
 			picked: part.options
 				.map((o) => o.label)
@@ -142,6 +167,7 @@ export function checkFormAnswers(
 /** How an answer reads: "You chose Italian", "Bob said no", "You answered “Thai, but mild”"; a form's "You answered". */
 export function answerLine(state: ChatState, question: Question): string {
 	const who = personName(state, question.answeredBy);
+	if (question.skipped) return `${who} skipped it`;
 	if (question.kind === "form") {
 		const answers = question.answers ?? [];
 		if (question.parts?.length !== 1 || answers.length !== 1)
@@ -166,7 +192,7 @@ export function answeredSummary(
 	question: Question,
 ): { asked: string | null; line: string } {
 	const count = question.parts?.length ?? 0;
-	if (question.kind === "form" && count > 1)
+	if (question.kind === "form" && count > 1 && !question.skipped)
 		return {
 			asked: null,
 			line: `${personName(state, question.answeredBy)} answered ${count} questions`,

@@ -80,7 +80,8 @@ export type ChatAction =
 			typed: boolean;
 	  }
 	/** A form's answers, one per part, sent together (see `checkFormAnswers`). */
-	| { type: "answer-form"; questionId: string; answers: QuestionPartAnswer[] };
+	| { type: "answer-form"; questionId: string; answers: QuestionPartAnswer[] }
+	| { type: "skip-question"; questionId: string };
 
 /** Ids and clock are injected so the reducer stays pure and testable. */
 export interface Env {
@@ -144,6 +145,13 @@ export function reduce(
 				env,
 			);
 		}
+		case "skip-question":
+			return answerQuestion(
+				state,
+				action.questionId,
+				{ answer: "skipped", typed: true, answers: null, skipped: true },
+				env,
+			);
 	}
 }
 
@@ -154,7 +162,12 @@ export function reduce(
 function answerQuestion(
 	state: ChatState,
 	questionId: string,
-	given: { answer: string; typed: boolean; answers?: QuestionPartAnswer[] },
+	given: {
+		answer: string;
+		typed: boolean;
+		answers?: QuestionPartAnswer[] | null;
+		skipped?: boolean;
+	},
 	env: Env,
 ): ChatState {
 	const question = state.messages.find(

@@ -18,7 +18,13 @@ import { chatsGroupChannel } from "@superset/shared/chats-realtime";
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { publishChats } from "../publish";
-import { toMessage, toQuestion, toUser } from "../views";
+import {
+	isSkipped,
+	SKIPPED_ANSWER,
+	toMessage,
+	toQuestion,
+	toUser,
+} from "../views";
 import type { BoxClaims } from "./box-auth";
 import { enqueueAnswerTurn, type TurnDeps } from "./engine";
 
@@ -119,6 +125,7 @@ export const answerSchema = z.union([
 			.min(1)
 			.max(MAX_PARTS),
 	}),
+	z.object({ skip: z.literal(true) }),
 ]);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -321,13 +328,22 @@ export async function waitForAnswer(
 		const question = await expireIfDue(row, options);
 		if (question.status !== "open" || Date.now() >= deadline) {
 			const answered = question.status === "answered";
+			const skipped = answered && isSkipped(question);
 			return {
 				status: question.status,
 				answer: answered ? question.answer : null,
 				typed: answered && question.typed,
 				...(answered && question.kind === "form"
-					? { answers: question.answers }
+					? {
+							answers: skipped
+								? question.parts.map(() => ({
+										picked: [],
+										typed: SKIPPED_ANSWER,
+									}))
+								: question.answers,
+						}
 					: {}),
+				...(skipped ? { skipped: true } : {}),
 			};
 		}
 		await new Promise((resolve) =>
@@ -361,8 +377,11 @@ export async function releaseQuestion(
 		.update(chatsQuestions)
 		.set({ turnWaiting: false })
 		.where(ownOpenQuestion(claims, questionId))
-		.returning({ id: chatsQuestions.id });
-	if (released) return { status: "open" as const, answer: null, typed: false };
+		.returning();
+	if (released) {
+		publishQuestion("question.closed", released);
+		return { status: "open" as const, answer: null, typed: false };
+	}
 	return waitForAnswer(claims, questionId, 0, options);
 }
 
@@ -402,6 +421,8 @@ function checkAnswer(
 	question: QuestionRow,
 	input: z.output<typeof answerSchema>,
 ): { answer: string; typed: boolean; answers: QuestionPartAnswer[] | null } {
+	if ("skip" in input)
+		return { answer: SKIPPED_ANSWER, typed: true, answers: [] };
 	if (question.kind === "form") {
 		if (!("answers" in input)) {
 			throw new QuestionError(400, "invalid", "Answer each of the questions");

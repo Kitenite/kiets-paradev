@@ -1078,6 +1078,8 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} couldn't finish this reply."
+msgid "{devName} is waiting"
+msgstr "{devName} is waiting"
 
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} starts now and reminds you then"
@@ -3075,6 +3077,12 @@ msgstr "another device"
 
 msgid "Another row already uses this name."
 msgstr "Another row already uses this name."
+
+msgid "Answer “{part}”"
+msgstr "Answer “{part}”"
+
+msgid "Answer all {count} questions"
+msgstr "Answer all {count} questions"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Answer any questions in the terminal below, such as a password."
@@ -15497,6 +15505,9 @@ msgstr "Open this link?"
 msgid "Open this run's workspace"
 msgstr "Open this run's workspace"
 
+msgid "Open until {until}"
+msgstr "Open until {until}"
+
 msgid "Open workspace"
 msgstr "Open workspace"
 
@@ -16366,6 +16377,12 @@ msgstr "Pick any"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Pick one in the Paradev app. It's saved to your account."
+
+msgid "Pick one of the options for “{part}”"
+msgstr "Pick one of the options for “{part}”"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "Pick only one answer for “{part}”"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Pick repositories. An agent then gets them installed and running in the cloud."
@@ -21881,6 +21898,9 @@ msgstr "That host id is reserved for cloud workspaces."
 msgid "That invitation is no longer pending"
 msgstr "That invitation is no longer pending"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "That isn't one of the options for “{part}”"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "That Linear issue doesn't exist or you can't see it."
 
@@ -25343,6 +25363,9 @@ msgstr "Your agent subscriptions and keys"
 
 msgid "Your answer"
 msgstr "Your answer"
+
+msgid "Your answer will start a new reply"
+msgstr "Your answer will start a new reply"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Your AWS Marketplace subscription is active"

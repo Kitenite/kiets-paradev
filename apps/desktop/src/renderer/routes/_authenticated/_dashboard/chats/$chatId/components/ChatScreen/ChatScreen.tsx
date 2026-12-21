@@ -166,6 +166,8 @@ export function ChatScreen({ chatId, initialTaskId }: ChatScreenProps) {
 				dispatch?.({ type: "answer-question", questionId, answer, typed }),
 			answerForm: (questionId, answers) =>
 				dispatch?.({ type: "answer-form", questionId, answers }),
+			skipQuestion: (questionId) =>
+				dispatch?.({ type: "skip-question", questionId }),
 			details: (message) => setPanel({ kind: "message", id: message.id }),
 			turnIntoTask: (message) => {
 				const current = stateRef.current;

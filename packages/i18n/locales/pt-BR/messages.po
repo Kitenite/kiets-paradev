@@ -1078,6 +1078,8 @@ msgstr "{developerCount}+"
 
 msgid "{devName} couldn't finish this reply."
 msgstr "{devName} não conseguiu terminar esta resposta."
+msgid "{devName} is waiting"
+msgstr "{devName} está esperando"
 
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} começa agora e lembra você nesse horário"
@@ -3075,6 +3077,12 @@ msgstr "outro dispositivo"
 
 msgid "Another row already uses this name."
 msgstr "Outra linha já usa este nome."
+
+msgid "Answer “{part}”"
+msgstr "Responda “{part}”"
+
+msgid "Answer all {count} questions"
+msgstr "Responda às {count} perguntas"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Responda às perguntas no terminal abaixo, como uma senha."
@@ -15498,6 +15506,9 @@ msgstr "Abrir este link?"
 msgid "Open this run's workspace"
 msgstr "Abrir a área de trabalho desta execução"
 
+msgid "Open until {until}"
+msgstr "Aberta até {until}"
+
 msgid "Open workspace"
 msgstr "Abrir área de trabalho"
 
@@ -16367,6 +16378,12 @@ msgstr "Escolha quantas quiser"
 
 msgid "Pick one in the Paradev app. It's saved to your account."
 msgstr "Escolha um no app do Paradev. Ele fica salvo na sua conta."
+
+msgid "Pick one of the options for “{part}”"
+msgstr "Escolha uma das opções para “{part}”"
+
+msgid "Pick only one answer for “{part}”"
+msgstr "Escolha só uma resposta para “{part}”"
 
 msgid "Pick repositories. An agent then gets them installed and running in the cloud."
 msgstr "Escolha repositórios. Depois, um agente os instala e os coloca para rodar na nuvem."
@@ -21882,6 +21899,9 @@ msgstr "Esse ID de host é reservado para áreas de trabalho na nuvem."
 msgid "That invitation is no longer pending"
 msgstr "Esse convite não está mais pendente"
 
+msgid "That isn't one of the options for “{part}”"
+msgstr "Essa não é uma das opções para “{part}”"
+
 msgid "That Linear issue doesn't exist or you can't see it."
 msgstr "Essa issue do Linear não existe ou você não tem acesso a ela."
 
@@ -23418,6 +23438,7 @@ msgid "Turn on Sentry"
 msgstr "Ativar Sentry"
 msgid "Turn on for {agentName}"
 msgstr "Ativar para {agentName}"
+msgstr ""
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Transforme conversas do Slack em tarefas, execute agentes a partir da sua área de trabalho e mantenha o time informado onde o trabalho começa."
@@ -25344,6 +25365,9 @@ msgstr "Suas assinaturas e chaves de agentes"
 
 msgid "Your answer"
 msgstr "Sua resposta"
+
+msgid "Your answer will start a new reply"
+msgstr "Sua resposta vai iniciar uma nova resposta"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Sua assinatura do AWS Marketplace está ativa"
