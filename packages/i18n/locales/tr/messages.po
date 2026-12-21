@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Hesabınız devre dışı bırakıldı ve #
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} bu yanıtı tamamlayamadı."
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} şimdi başlar ve o zaman size hatırlatır"
 
@@ -3285,6 +3288,10 @@ msgstr "Onaylanmış inceleme"
 msgid "Apps"
 msgstr "Uygulamalar"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "Uygulamalar"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "Ajanlarının ne yaptığını sor ya da birine sırada ne yapacağını
 
 msgid "Asked <0>{name}</0>"
 msgstr "<0>{name}</0> adlı Dev'e soruldu"
+
+msgid "Asked again"
+msgstr "Yeniden istendi"
 
 msgid "Asked for a code?"
 msgstr "Kod mu istendi?"
@@ -4704,6 +4714,9 @@ msgstr "{what} içindeki pull request'ler kontrol ediliyor"
 msgid "Checking the download…"
 msgstr "İndirme doğrulanıyor…"
 
+msgid "Checking with {asked}…"
+msgstr "{asked} ile kontrol ediyor…"
+
 msgid "Checking with the provider."
 msgstr "Sağlayıcıyla kontrol ediliyor."
 
@@ -5797,6 +5810,10 @@ msgstr "Masaüstüne bağlanılıyor…"
 msgid "Connecting…"
 msgstr "Bağlanılıyor…"
 
+msgctxt "chat sync status"
+msgid "Connecting…"
+msgstr "Bağlanıyor…"
+
 msgid "Connection"
 msgstr "Bağlantı"
 
@@ -6888,6 +6905,9 @@ msgstr "Çalışma alanı başlatılamadı"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "{portNumber} portunun yönlendirmesi durdurulamadı"
 
+msgid "Couldn't stop it"
+msgstr "Durdurulamadı"
+
 msgid "Couldn't stop the background task"
 msgstr "Arka plan görevi durdurulamadı"
 
@@ -6908,6 +6928,9 @@ msgstr "Sekme adı diğer cihazlarla eşitlenemedi"
 
 msgid "Couldn't take a screenshot"
 msgstr "Ekran görüntüsü alınamadı"
+
+msgid "Couldn't try again"
+msgstr "Yeniden denenemedi"
 
 msgid "Couldn't try the move again"
 msgstr "Taşıma yeniden denenemedi"
@@ -7866,6 +7889,10 @@ msgstr "Yıkıcı"
 msgid "Detached"
 msgstr "Ayrılmış"
 
+msgid "Details"
+msgstr "Ayrıntılar"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "Ayrıntılar"
 
@@ -9585,6 +9612,10 @@ msgstr "Dosya diskten silindi. Hâlâ kaydedilmemiş değişiklikleriniz var."
 msgid "Files"
 msgstr "Dosyalar"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "Dosyalar"
+
 msgid "Files & Editor"
 msgstr "Dosyalar ve Düzenleyici"
 
@@ -9701,6 +9732,9 @@ msgstr "Bu sohbette bul"
 
 msgid "Find is not available for this page"
 msgstr "Bu sayfada arama kullanılamıyor"
+
+msgid "find the right tool"
+msgstr "doğru aracı bul"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "Birkaç dakika sürer ve denerken T3 Code'u kurulu bırakabilirsiniz."
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Birkaç dakika sürer. Conductor Cloud mu kullanıyorsunuz? <0>Bulut rehberiyle</0> başlayın."
 
+msgid "It took too long and was stopped."
+msgstr "Çok uzun sürdü ve durduruldu."
+
+msgid "It was busy with other work for too long."
+msgstr "Çok uzun süre başka işlerle meşguldü."
+
 msgid "It will open once the connection is back."
 msgstr "Bağlantı geri geldiğinde açılacak."
 
@@ -11568,6 +11608,9 @@ msgstr "Sohbetleri taşınmadı ve hâlâ orijinal çalışma alanında. Nedenin
 
 msgid "Its comments and history go with it."
 msgstr "Yorumları ve geçmişi de silinir."
+
+msgid "Its computer didn't start."
+msgstr "Bilgisayarı başlamadı."
 
 msgid "Its connected accounts were disconnected."
 msgstr "Bağlı hesapların bağlantısı kesildi."
@@ -14649,6 +14692,10 @@ msgstr "Resmî kota · her 5 dakikada bir yenilenir"
 msgid "offline"
 msgstr "çevrimdışı"
 
+msgid "Offline"
+msgstr "Çevrimdışı"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "Çevrimdışı"
 
@@ -18632,6 +18679,9 @@ msgstr "Bilgisayarınızda 10'dan fazla kodlama ajanını paralel çalıştırı
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Makinenizde 10+ paralel kodlama ajanı çalıştırın."
 
+msgid "run a command"
+msgstr "bir komut çalıştır"
+
 msgid "Run again"
 msgstr "Yeniden çalıştır"
 
@@ -19034,6 +19084,9 @@ msgstr "En alta kaydır"
 
 msgid "SDK & public API"
 msgstr "SDK ve herkese açık API"
+
+msgid "search"
+msgstr "ara"
 
 msgid "Search"
 msgstr "Ara"
@@ -20424,6 +20477,10 @@ msgstr "Boyut"
 msgid "Skeleton"
 msgstr "İskelet"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "Taslak"
+
 msgid "Skill"
 msgstr "Beceri"
 
@@ -20598,6 +20655,9 @@ msgstr "Bir şeyler ters gitti"
 
 msgid "Something went wrong during the move."
 msgstr "Taşıma sırasında bir şeyler ters gitti."
+
+msgid "Something went wrong on its side."
+msgstr "Onun tarafında bir şeyler ters gitti."
 
 msgid "Something went wrong."
 msgstr "Bir şeyler ters gitti."
@@ -21047,6 +21107,10 @@ msgstr "Hâlâ çalışıyor — büyük depolar birkaç dakika sürebilir. Ayr�
 msgid "Stop"
 msgstr "Durdur"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "Durdur"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "Durdur: {0}"
@@ -21117,6 +21181,9 @@ msgstr "Sayfa izlemesi durduruluyor"
 
 msgid "Stopping the agent in {what}"
 msgstr "{what} içindeki ajan durduruluyor"
+
+msgid "Stopping…"
+msgstr "Durduruluyor…"
 
 msgid "Stops the agent and sends this now"
 msgstr "Ajanı durdurur ve bunu hemen gönderir"
@@ -21615,6 +21682,10 @@ msgstr "Her biri birleştirilmiş iş üreten on paralel iş akışı"
 msgid "terminal"
 msgstr "terminal"
 
+msgid "Terminal"
+msgstr "Terminal"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -22885,6 +22956,9 @@ msgstr "Kapsamlı akıl yürütme çabası"
 msgid "Thought for a few seconds"
 msgstr "Birkaç saniye düşündü"
 
+msgid "Thought for a moment"
+msgstr "Bir an düşündü"
+
 msgid "Thread not found"
 msgstr "Konu bulunamadı"
 
@@ -23237,6 +23311,9 @@ msgstr "Şimdi dene"
 msgid "Try saying"
 msgstr "Şunu söylemeyi deneyin"
 
+msgid "Trying again…"
+msgstr "Yeniden deneniyor…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "{displayName} aç"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Tasarım'ı açın ve sayfada değiştirmek istediğiniz bölüme tıklayın."
+
+msgid "Turn on Sentry"
+msgstr "Sentry'yi aç"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack konuşmalarını göreve dönüştürün, çalışma alanınızdan ajan çalıştırın ve takım arkadaşlarınızı işin başladığı yerde haberdar edin."
@@ -23762,6 +23842,10 @@ msgstr "Çalışma alanı güncelleniyor"
 msgid "Updating…"
 msgstr "Güncelleniyor…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "Güncelleniyor…"
+
 msgid "Upgrade"
 msgstr "Yükselt"
 
@@ -23982,6 +24066,9 @@ msgstr "ChatGPT planınızı kullanır. Kısa bir kodu onaylarsınız."
 
 msgid "Uses your plan's limits."
 msgstr "Planınızın limitlerini kullanır."
+
+msgid "Using {app}…"
+msgstr "{app} kullanıyor…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId, çalışma alanının projesiyle eşleşmiyor"
@@ -24206,6 +24293,9 @@ msgstr "Etkinlik verileri bekleniyor"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Ajan bekleniyor"
+
+msgid "Waiting for an answer…"
+msgstr "Yanıt bekleniyor…"
 
 msgid "Waiting for approval…"
 msgstr "Onay bekleniyor…"
@@ -24857,6 +24947,9 @@ msgstr "Bir kez yazın. Her ajanda çalışır."
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Yazılıyor"
+
+msgid "Writing a reply…"
+msgstr "Yanıt yazıyor…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "Mühendis saatleri artık kod yazmaya gitmiyor. Kod okumaya gidiyor. 2025'te paralel ajanları benimseyen takımlar duvara ilk çarpanlar oldu: on ajan, bir takımın cuma gününe kadar dürüstçe inceleyebileceğinden daha fazla farkı öğleden önce üretebilir."

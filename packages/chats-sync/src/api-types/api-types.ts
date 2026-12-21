@@ -12,6 +12,7 @@ import type {
 	TaskRepeat,
 	TaskStatus,
 	TaskViewSpec,
+	TurnFailure,
 	VoiceNote,
 } from "@superset/chats-core";
 
@@ -93,6 +94,8 @@ export interface ApiMessage {
 	turnId?: string | null;
 	/** Set on a Dev's question; the message renders as its card. */
 	question?: ApiQuestion;
+	/** Set on the note about a failed Dev turn; absent from older servers and older notes. */
+	failure?: TurnFailure;
 	/** Set when the message shares a file; the API sends core's `SharedFile` as is. */
 	file?: SharedFile;
 	/** Set on a reply: the quoted message, as core's `ReplyQuote`; absent from servers older than replies. */

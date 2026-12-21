@@ -86,6 +86,8 @@ export interface Message {
 	turnId?: string;
 	/** Set when a Dev asked the chat something; the message renders as the question's card. */
 	question?: Question;
+	/** Set on the note the server posts when a Dev's reply failed; it renders in the Dev's row. */
+	failure?: TurnFailure;
 	/** Set when the message shares a file; it renders as the file's card, with `text` as its caption. */
 	file?: SharedFile;
 	/** Set when the message replies to another: the original's author and first line, shown as a quote over it. */
@@ -105,6 +107,16 @@ export interface Message {
 	 * so a picture never blinks as its send is confirmed; never from the server.
 	 */
 	localUri?: string;
+}
+
+/** A Dev's turn that ended in an error, as the note about it carries it. */
+export interface TurnFailure {
+	devId: string;
+	turnId: string;
+	/** The runner's own words, for the details. */
+	error: string;
+	/** It answered a person's message, so it can run again. */
+	canRetry: boolean;
 }
 
 /**

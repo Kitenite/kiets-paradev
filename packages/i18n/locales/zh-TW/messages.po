@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {你的帳戶已停用，將在#天後被永
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} 無法完成這則回覆。"
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} 現在開始,並在那時提醒你"
 
@@ -3285,6 +3288,10 @@ msgstr "審查已批准"
 msgid "Apps"
 msgstr "應用程式"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "應用程式"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "問問代理程式在做什麼，或告訴它下一步該做什麼。"
 
 msgid "Asked <0>{name}</0>"
 msgstr "已詢問 <0>{name}</0>"
+
+msgid "Asked again"
+msgstr "已重新請求"
 
 msgid "Asked for a code?"
 msgstr "需要輸入代碼？"
@@ -4704,6 +4714,9 @@ msgstr "正在檢查 {what} 的拉取請求"
 msgid "Checking the download…"
 msgstr "正在驗證下載…"
 
+msgid "Checking with {asked}…"
+msgstr "正在向 {asked} 確認…"
+
 msgid "Checking with the provider."
 msgstr "正在向供應商驗證。"
 
@@ -5794,6 +5807,10 @@ msgstr "正在連線至 {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "正在連線至桌面…"
 
+msgid "Connecting…"
+msgstr "正在連線…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "正在連線…"
 
@@ -6888,6 +6905,9 @@ msgstr "無法啟動工作區"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "無法停止轉送連接埠 {portNumber}"
 
+msgid "Couldn't stop it"
+msgstr "無法停止"
+
 msgid "Couldn't stop the background task"
 msgstr "無法停止背景工作"
 
@@ -6908,6 +6928,9 @@ msgstr "無法將分頁名稱同步到其他裝置"
 
 msgid "Couldn't take a screenshot"
 msgstr "無法擷取螢幕畫面"
+
+msgid "Couldn't try again"
+msgstr "無法重試"
 
 msgid "Couldn't try the move again"
 msgstr "無法重試移動"
@@ -7868,6 +7891,10 @@ msgstr "已分離"
 
 msgid "Details"
 msgstr "詳情"
+
+msgctxt "a failed reply's raw error"
+msgid "Details"
+msgstr "詳細資料"
 
 msgid "Details are not available here, but the link still opens."
 msgstr "此處無法顯示詳細資料，但連結仍可開啟。"
@@ -9585,6 +9612,10 @@ msgstr "檔案已在磁碟上被刪除。你仍有未儲存的更改。"
 msgid "Files"
 msgstr "檔案"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "檔案"
+
 msgid "Files & Editor"
 msgstr "檔案與編輯器"
 
@@ -9701,6 +9732,9 @@ msgstr "在此聊天中查詢"
 
 msgid "Find is not available for this page"
 msgstr "此頁面無法使用查詢"
+
+msgid "find the right tool"
+msgstr "尋找合適的工具"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "只需幾分鐘，試用期間可以保留已安裝的 T3 Code。"
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "只需幾分鐘。在用 Conductor Cloud？請先看<0>雲端指南</0>。"
 
+msgid "It took too long and was stopped."
+msgstr "耗時過長，已停止。"
+
+msgid "It was busy with other work for too long."
+msgstr "忙於其他工作的時間過長。"
+
 msgid "It will open once the connection is back."
 msgstr "網路恢復後會自動開啟。"
 
@@ -11568,6 +11608,9 @@ msgstr "它的聊天沒有移動，仍在原工作區中。開啟新工作區查
 
 msgid "Its comments and history go with it."
 msgstr "其留言和歷史記錄也會一併刪除。"
+
+msgid "Its computer didn't start."
+msgstr "它的電腦未能啟動。"
 
 msgid "Its connected accounts were disconnected."
 msgstr "其已連接的帳號已中斷連線。"
@@ -14649,6 +14692,10 @@ msgstr "官方配額 · 每5分鐘重新整理"
 msgid "offline"
 msgstr "離線"
 
+msgid "Offline"
+msgstr "離線"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "離線"
 
@@ -18632,6 +18679,9 @@ msgstr "在您的設備上並行運行 10 多個編程代理"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "在你的機器上並行執行10個以上的編碼代理程式。"
 
+msgid "run a command"
+msgstr "執行命令"
+
 msgid "Run again"
 msgstr "重新執行"
 
@@ -19034,6 +19084,9 @@ msgstr "滾動到底部"
 
 msgid "SDK & public API"
 msgstr "SDK與公開API"
+
+msgid "search"
+msgstr "搜尋"
 
 msgid "Search"
 msgstr "搜尋"
@@ -20424,6 +20477,10 @@ msgstr "大小"
 msgid "Skeleton"
 msgstr "骨架屏"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "草圖"
+
 msgid "Skill"
 msgstr "技能"
 
@@ -20598,6 +20655,9 @@ msgstr "出了點問題"
 
 msgid "Something went wrong during the move."
 msgstr "移動過程中發生問題。"
+
+msgid "Something went wrong on its side."
+msgstr "它那邊出了問題。"
 
 msgid "Something went wrong."
 msgstr "出了點問題。"
@@ -21047,6 +21107,10 @@ msgstr "仍在處理 — 大儲存庫可能需要幾分鐘。你可以離開；�
 msgid "Stop"
 msgstr "停止"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "停止"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "停止{0}"
@@ -21117,6 +21181,9 @@ msgstr "正在停止關注頁面"
 
 msgid "Stopping the agent in {what}"
 msgstr "正在停止 {what} 中的代理程式"
+
+msgid "Stopping…"
+msgstr "正在停止…"
 
 msgid "Stops the agent and sends this now"
 msgstr "停止代理程式並立即傳送此訊息"
@@ -21617,6 +21684,10 @@ msgstr "終端"
 
 msgid "Terminal"
 msgstr "終端"
+
+msgctxt "a Dev's tool"
+msgid "Terminal"
+msgstr "終端機"
 
 msgid "Terminal agent launch configuration"
 msgstr "終端代理程式啟動配置"
@@ -22885,6 +22956,9 @@ msgstr "深入的推理投入"
 msgid "Thought for a few seconds"
 msgstr "思考了幾秒"
 
+msgid "Thought for a moment"
+msgstr "思考了片刻"
+
 msgid "Thread not found"
 msgstr "未找到討論串"
 
@@ -23237,6 +23311,9 @@ msgstr "立即試用"
 msgid "Try saying"
 msgstr "試著說"
 
+msgid "Trying again…"
+msgstr "正在重試…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "開啟 {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "開啟「設計」，然後點擊頁面上想修改的部分。"
+
+msgid "Turn on Sentry"
+msgstr "開啟 Sentry"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "把Slack對話變成任務，從工作區執行代理程式，讓隊友在工作開始的地方保持同步。"
@@ -23762,6 +23842,10 @@ msgstr "正在更新工作區"
 msgid "Updating…"
 msgstr "正在更新…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "正在更新…"
+
 msgid "Upgrade"
 msgstr "升級"
 
@@ -23982,6 +24066,9 @@ msgstr "使用你的 ChatGPT 方案。你只需核准一個短代碼。"
 
 msgid "Uses your plan's limits."
 msgstr "使用你的方案額度。"
+
+msgid "Using {app}…"
+msgstr "正在使用 {app}…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId與該工作區的專案不匹配"
@@ -24206,6 +24293,9 @@ msgstr "正在等待活動資料"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "正在等待代理程式"
+
+msgid "Waiting for an answer…"
+msgstr "正在等待回答…"
 
 msgid "Waiting for approval…"
 msgstr "正在等待核准…"
@@ -24857,6 +24947,9 @@ msgstr "撰寫一次，在每個代理程式中執行。"
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "寫入中"
+
+msgid "Writing a reply…"
+msgstr "正在撰寫回覆…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "工程師的時間不再花在寫程式碼上，而是花在讀程式碼上。2025年就用上並行代理程式的團隊最先撞牆：十個代理程式在午飯前產出的差異，一個團隊到週五也認真審不完。"

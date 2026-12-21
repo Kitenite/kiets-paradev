@@ -34,6 +34,8 @@ interface ChatThreadProps {
 	working: LiveTurn[];
 	/** Every Dev's turn in flight, for the turns nested in the ones shown. */
 	live: LiveTurns;
+	/** Stops a Dev's work in this chat. */
+	onStop?: (turn: LiveTurn) => Promise<unknown>;
 }
 
 /**
@@ -52,6 +54,7 @@ export function ChatThread({
 	intro,
 	working,
 	live,
+	onStop,
 }: ChatThreadProps) {
 	const messages = useMemo(() => messagesOf(state, chatId), [state, chatId]);
 	const items = useMemo(() => toThreadItems(messages), [messages]);
@@ -176,6 +179,7 @@ export function ChatThread({
 						live={live}
 						turn={turn}
 						isGroup={isGroup}
+						onStop={onStop}
 					/>
 				))}
 			</div>

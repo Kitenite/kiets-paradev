@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Akun Anda dinonaktifkan dan akan dihapus pe
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} tidak dapat menyelesaikan balasan ini."
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} mulai sekarang dan mengingatkan Anda saat itu"
 
@@ -3285,6 +3288,10 @@ msgstr "Review disetujui"
 msgid "Apps"
 msgstr "Aplikasi"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "Aplikasi"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "Tanyakan apa yang sedang dikerjakan agenmu, atau beri tahu salah satunya
 
 msgid "Asked <0>{name}</0>"
 msgstr "Bertanya kepada <0>{name}</0>"
+
+msgid "Asked again"
+msgstr "Diminta lagi"
 
 msgid "Asked for a code?"
 msgstr "Diminta kode?"
@@ -4704,6 +4714,9 @@ msgstr "Memeriksa pull request di {what}"
 msgid "Checking the download…"
 msgstr "Memeriksa unduhan…"
 
+msgid "Checking with {asked}…"
+msgstr "Memeriksa dengan {asked}…"
+
 msgid "Checking with the provider."
 msgstr "Memeriksa ke penyedia."
 
@@ -5794,6 +5807,10 @@ msgstr "Menghubungkan ke {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Menghubungkan ke desktop…"
 
+msgid "Connecting…"
+msgstr "Menghubungkan…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "Menghubungkan…"
 
@@ -6888,6 +6905,9 @@ msgstr "Tidak bisa memulai workspace"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Tidak bisa menghentikan penerusan port {portNumber}"
 
+msgid "Couldn't stop it"
+msgstr "Tidak dapat menghentikannya"
+
 msgid "Couldn't stop the background task"
 msgstr "Tidak dapat menghentikan tugas latar belakang"
 
@@ -6908,6 +6928,9 @@ msgstr "Gagal menyinkronkan nama tab ke perangkat lain"
 
 msgid "Couldn't take a screenshot"
 msgstr "Gagal mengambil tangkapan layar"
+
+msgid "Couldn't try again"
+msgstr "Tidak dapat mencoba lagi"
 
 msgid "Couldn't try the move again"
 msgstr "Tidak dapat mencoba memindahkan lagi"
@@ -7866,6 +7889,10 @@ msgstr "Destructive"
 msgid "Detached"
 msgstr "Terlepas"
 
+msgid "Details"
+msgstr "Detail"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "Detail"
 
@@ -9585,6 +9612,10 @@ msgstr "File dihapus di disk. Anda masih punya perubahan yang belum disimpan."
 msgid "Files"
 msgstr "File"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "File"
+
 msgid "Files & Editor"
 msgstr "File & Editor"
 
@@ -9701,6 +9732,9 @@ msgstr "Cari di chat ini"
 
 msgid "Find is not available for this page"
 msgstr "Pencarian tidak tersedia untuk halaman ini"
+
+msgid "find the right tool"
+msgstr "menemukan alat yang tepat"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "Hanya butuh beberapa menit, dan Anda bisa tetap memasang T3 Code selama 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Hanya butuh beberapa menit. Memakai Conductor Cloud? Mulai dengan <0>panduan cloud</0>."
 
+msgid "It took too long and was stopped."
+msgstr "Terlalu lama dan dihentikan."
+
+msgid "It was busy with other work for too long."
+msgstr "Terlalu lama sibuk dengan pekerjaan lain."
+
 msgid "It will open once the connection is back."
 msgstr "Akan terbuka saat koneksi kembali."
 
@@ -11568,6 +11608,9 @@ msgstr "Chat-nya tidak dipindahkan dan masih ada di workspace asli. Buka workspa
 
 msgid "Its comments and history go with it."
 msgstr "Komentar dan riwayatnya ikut terhapus."
+
+msgid "Its computer didn't start."
+msgstr "Komputernya tidak menyala."
 
 msgid "Its connected accounts were disconnected."
 msgstr "Akun yang terhubung telah diputuskan."
@@ -14649,6 +14692,10 @@ msgstr "Kuota resmi · disegarkan tiap 5 menit"
 msgid "offline"
 msgstr "offline"
 
+msgid "Offline"
+msgstr "Offline"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "Offline"
 
@@ -18632,6 +18679,9 @@ msgstr "Jalankan lebih dari 10 agen pemrograman secara paralel di perangkat Anda
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Jalankan 10+ agen coding paralel di mesin Anda."
 
+msgid "run a command"
+msgstr "menjalankan perintah"
+
 msgid "Run again"
 msgstr "Jalankan lagi"
 
@@ -19034,6 +19084,9 @@ msgstr "Gulir ke Bawah"
 
 msgid "SDK & public API"
 msgstr "SDK & API publik"
+
+msgid "search"
+msgstr "cari"
 
 msgid "Search"
 msgstr "Cari"
@@ -20424,6 +20477,10 @@ msgstr "Ukuran"
 msgid "Skeleton"
 msgstr "Skeleton"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "Sketsa"
+
 msgid "Skill"
 msgstr "Skill"
 
@@ -20598,6 +20655,9 @@ msgstr "Terjadi kesalahan"
 
 msgid "Something went wrong during the move."
 msgstr "Terjadi kesalahan saat pemindahan."
+
+msgid "Something went wrong on its side."
+msgstr "Ada yang salah di sisinya."
 
 msgid "Something went wrong."
 msgstr "Terjadi kesalahan."
@@ -21047,6 +21107,10 @@ msgstr "Masih berjalan — repo besar bisa makan beberapa menit. Anda boleh kelu
 msgid "Stop"
 msgstr "Hentikan"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "Hentikan"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "Hentikan {0}"
@@ -21117,6 +21181,9 @@ msgstr "Sedang menghentikan pemantauan halaman"
 
 msgid "Stopping the agent in {what}"
 msgstr "Menghentikan agen di {what}"
+
+msgid "Stopping…"
+msgstr "Menghentikan…"
 
 msgid "Stops the agent and sends this now"
 msgstr "Menghentikan agen dan mengirim ini sekarang"
@@ -21615,6 +21682,10 @@ msgstr "Sepuluh alur kerja paralel berjalan, masing-masing menghasilkan pekerjaa
 msgid "terminal"
 msgstr "terminal"
 
+msgid "Terminal"
+msgstr "Terminal"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -22885,6 +22956,9 @@ msgstr "Upaya penalaran menyeluruh"
 msgid "Thought for a few seconds"
 msgstr "Berpikir beberapa detik"
 
+msgid "Thought for a moment"
+msgstr "Berpikir sejenak"
+
 msgid "Thread not found"
 msgstr "Thread tidak ditemukan"
 
@@ -23237,6 +23311,9 @@ msgstr "Coba sekarang"
 msgid "Try saying"
 msgstr "Coba katakan"
 
+msgid "Trying again…"
+msgstr "Mencoba lagi…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "Aktifkan {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Aktifkan Desain dan klik bagian halaman yang ingin Anda ubah."
+
+msgid "Turn on Sentry"
+msgstr "Aktifkan Sentry"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Ubah percakapan Slack menjadi tugas, jalankan agen dari workspace Anda, dan libatkan rekan tim di tempat pekerjaan dimulai."
@@ -23762,6 +23842,10 @@ msgstr "Sedang memperbarui workspace"
 msgid "Updating…"
 msgstr "Memperbarui…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "Memperbarui…"
+
 msgid "Upgrade"
 msgstr "Upgrade"
 
@@ -23982,6 +24066,9 @@ msgstr "Menggunakan paket ChatGPT Anda. Anda menyetujui kode singkat."
 
 msgid "Uses your plan's limits."
 msgstr "Menggunakan batas paket Anda."
+
+msgid "Using {app}…"
+msgstr "Menggunakan {app}…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId tidak cocok dengan proyek workspace"
@@ -24206,6 +24293,9 @@ msgstr "Menunggu data aktivitas"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Sedang menunggu agen"
+
+msgid "Waiting for an answer…"
+msgstr "Menunggu jawaban…"
 
 msgid "Waiting for approval…"
 msgstr "Menunggu persetujuan…"
@@ -24857,6 +24947,9 @@ msgstr "Tulis sekali. Berjalan di setiap agen."
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Menulis"
+
+msgid "Writing a reply…"
+msgstr "Menulis balasan…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "Menulis kode bukan lagi tempat jam kerja engineer habis. Membacanya yang jadi tempatnya. Tim yang mengadopsi agen paralel pada 2025 lebih dulu menabrak tembok ini: sepuluh agen bisa menghasilkan lebih banyak diff sebelum makan siang daripada yang bisa direview jujur oleh satu tim sampai hari Jumat."

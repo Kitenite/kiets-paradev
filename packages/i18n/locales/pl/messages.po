@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Konto jest dezaktywowane i zostanie trwale 
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} nie udało się dokończyć tej odpowiedzi."
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} zaczyna teraz i przypomni Ci wtedy"
 
@@ -3285,6 +3288,10 @@ msgstr "Przegląd zatwierdzony"
 msgid "Apps"
 msgstr "Aplikacje"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "Aplikacje"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "Zapytaj, co robią twoi agenci, albo powiedz jednemu, co ma zrobić dale
 
 msgid "Asked <0>{name}</0>"
 msgstr "Zapytano <0>{name}</0>"
+
+msgid "Asked again"
+msgstr "Poproszono ponownie"
 
 msgid "Asked for a code?"
 msgstr "Prośba o kod?"
@@ -4704,6 +4714,9 @@ msgstr "Sprawdzam pull requesty w {what}"
 msgid "Checking the download…"
 msgstr "Sprawdzam pobrany plik…"
 
+msgid "Checking with {asked}…"
+msgstr "Sprawdza z {asked}…"
+
 msgid "Checking with the provider."
 msgstr "Sprawdzanie u dostawcy."
 
@@ -5794,6 +5807,10 @@ msgstr "Łączenie z {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Łączenie z pulpitem…"
 
+msgid "Connecting…"
+msgstr "Łączenie…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "Łączenie…"
 
@@ -6888,6 +6905,9 @@ msgstr "Nie udało się uruchomić obszaru roboczego"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Nie udało się zatrzymać przekierowania portu {portNumber}"
 
+msgid "Couldn't stop it"
+msgstr "Nie udało się zatrzymać"
+
 msgid "Couldn't stop the background task"
 msgstr "Nie udało się zatrzymać zadania w tle"
 
@@ -6908,6 +6928,9 @@ msgstr "Nie udało się zsynchronizować nazwy karty z innymi urządzeniami"
 
 msgid "Couldn't take a screenshot"
 msgstr "Nie udało się zrobić zrzutu ekranu"
+
+msgid "Couldn't try again"
+msgstr "Nie udało się ponowić"
 
 msgid "Couldn't try the move again"
 msgstr "Nie udało się ponowić przeniesienia"
@@ -7866,6 +7889,10 @@ msgstr "Destrukcyjny"
 msgid "Detached"
 msgstr "Odłączona"
 
+msgid "Details"
+msgstr "Szczegóły"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "Szczegóły"
 
@@ -9585,6 +9612,10 @@ msgstr "Plik został usunięty z dysku. Nadal masz niezapisane zmiany."
 msgid "Files"
 msgstr "Pliki"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "Pliki"
+
 msgid "Files & Editor"
 msgstr "Pliki i edytor"
 
@@ -9701,6 +9732,9 @@ msgstr "Znajdź w tym czacie"
 
 msgid "Find is not available for this page"
 msgstr "Wyszukiwanie nie jest dostępne dla tej strony"
+
+msgid "find the right tool"
+msgstr "znaleźć właściwe narzędzie"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "To zajmuje kilka minut, a T3 Code możesz zostawić zainstalowany na cza
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "To zajmuje kilka minut. Korzystasz z Conductor Cloud? Zacznij od <0>przewodnika po chmurze</0>."
 
+msgid "It took too long and was stopped."
+msgstr "Trwało to zbyt długo i zostało zatrzymane."
+
+msgid "It was busy with other work for too long."
+msgstr "Zbyt długo było zajęte inną pracą."
+
 msgid "It will open once the connection is back."
 msgstr "Otworzy się po powrocie połączenia."
 
@@ -11568,6 +11608,9 @@ msgstr "Jego czaty nie zostały przeniesione i nadal są w pierwotnym obszarze r
 
 msgid "Its comments and history go with it."
 msgstr "Komentarze i historia też zostaną usunięte."
+
+msgid "Its computer didn't start."
+msgstr "Jego komputer się nie uruchomił."
 
 msgid "Its connected accounts were disconnected."
 msgstr "Połączone konta zostały odłączone."
@@ -14649,6 +14692,10 @@ msgstr "Oficjalny limit · odświeżany co 5 min"
 msgid "offline"
 msgstr "offline"
 
+msgid "Offline"
+msgstr "Offline"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "Offline"
 
@@ -18632,6 +18679,9 @@ msgstr "Uruchamiaj ponad 10 agentów programistycznych równolegle na swoim komp
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Uruchom 10+ równoległych agentów kodujących na swojej maszynie."
 
+msgid "run a command"
+msgstr "uruchomić polecenie"
+
 msgid "Run again"
 msgstr "Uruchom ponownie"
 
@@ -19034,6 +19084,9 @@ msgstr "Przewiń na dół"
 
 msgid "SDK & public API"
 msgstr "SDK i publiczne API"
+
+msgid "search"
+msgstr "szukać"
 
 msgid "Search"
 msgstr "Szukaj"
@@ -20424,6 +20477,10 @@ msgstr "Wielkość"
 msgid "Skeleton"
 msgstr "Skeleton"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "Szkic"
+
 msgid "Skill"
 msgstr "Umiejętność"
 
@@ -20598,6 +20655,9 @@ msgstr "Coś poszło nie tak"
 
 msgid "Something went wrong during the move."
 msgstr "Podczas przenoszenia coś poszło nie tak."
+
+msgid "Something went wrong on its side."
+msgstr "Coś poszło nie tak po jego stronie."
 
 msgid "Something went wrong."
 msgstr "Coś poszło nie tak."
@@ -21047,6 +21107,10 @@ msgstr "Wciąż trwa — duże repozytoria mogą zająć kilka minut. Możesz wy
 msgid "Stop"
 msgstr "Zatrzymaj"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "Zatrzymaj"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "Zatrzymaj {0}"
@@ -21117,6 +21181,9 @@ msgstr "Zatrzymywanie obserwacji strony"
 
 msgid "Stopping the agent in {what}"
 msgstr "Zatrzymywanie agenta w {what}"
+
+msgid "Stopping…"
+msgstr "Zatrzymywanie…"
 
 msgid "Stops the agent and sends this now"
 msgstr "Zatrzymuje agenta i wysyła to teraz"
@@ -21615,6 +21682,10 @@ msgstr "Dziesięć równoległych strumieni pracy, z których każdy dostarcza s
 msgid "terminal"
 msgstr "terminal"
 
+msgid "Terminal"
+msgstr "Terminal"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -22885,6 +22956,9 @@ msgstr "Dogłębne rozumowanie"
 msgid "Thought for a few seconds"
 msgstr "Myślał przez kilka sekund"
 
+msgid "Thought for a moment"
+msgstr "Chwilę pomyślał"
+
 msgid "Thread not found"
 msgstr "Nie znaleziono wątku"
 
@@ -23237,6 +23311,9 @@ msgstr "Wypróbuj"
 msgid "Try saying"
 msgstr "Spróbuj powiedzieć"
 
+msgid "Trying again…"
+msgstr "Ponawianie…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "Włącz {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Włącz Design i kliknij fragment strony, który chcesz zmienić."
+
+msgid "Turn on Sentry"
+msgstr "Włącz Sentry"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Zamieniaj rozmowy na Slacku w zadania, uruchamiaj agentów ze swojego obszaru roboczego i informuj zespół tam, gdzie zaczyna się praca."
@@ -23762,6 +23842,10 @@ msgstr "Aktualizowanie obszaru roboczego"
 msgid "Updating…"
 msgstr "Aktualizowanie…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "Aktualizowanie…"
+
 msgid "Upgrade"
 msgstr "Podnieś plan"
 
@@ -23982,6 +24066,9 @@ msgstr "Używa Twojego planu ChatGPT. Zatwierdzasz krótki kod."
 
 msgid "Uses your plan's limits."
 msgstr "Korzysta z limitów Twojego planu."
+
+msgid "Using {app}…"
+msgstr "Używa {app}…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId nie pasuje do projektu obszaru roboczego"
@@ -24206,6 +24293,9 @@ msgstr "Oczekiwanie na dane aktywności"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Oczekiwanie na agenta"
+
+msgid "Waiting for an answer…"
+msgstr "Czeka na odpowiedź…"
 
 msgid "Waiting for approval…"
 msgstr "Oczekiwanie na zatwierdzenie…"
@@ -24857,6 +24947,9 @@ msgstr "Napisz raz. Działa w każdym agencie."
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Zapis"
+
+msgid "Writing a reply…"
+msgstr "Pisze odpowiedź…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "Pisanie kodu przestaje pochłaniać godziny inżynierów. Pochłania je czytanie. Zespoły, które w 2025 sięgnęły po równoległych agentów, uderzyły w ścianę pierwsze: dziesięciu agentów wyprodukuje przed obiadem więcej diffów, niż zespół uczciwie przejrzy do piątku."

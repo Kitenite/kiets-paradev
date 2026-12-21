@@ -15,15 +15,23 @@ interface TurnBlocksProps {
 	state: ChatState;
 	live: LiveTurns;
 	turn: LiveTurn;
+	/** The turn is still running: its last thought is still being written. */
+	isLive?: boolean;
 }
 
 /**
  * What a Dev did in a turn, in order: its text, its thinking, its tool calls
  * (asks and helpers nested), and where its context was compacted.
  */
-export function TurnBlocks({ state, live, turn }: TurnBlocksProps) {
+export function TurnBlocks({
+	state,
+	live,
+	turn,
+	isLive = false,
+}: TurnBlocksProps) {
 	const chat = state.chats.find((candidate) => candidate.id === turn.groupId);
 	const devs = chat ? chatDevs(state, chat) : [];
+	const lastIndex = turn.stream.blocks.length - 1;
 	return (
 		<div className="flex min-w-0 flex-col gap-0.5">
 			{turn.stream.blocks.map((block, index) => {
@@ -32,8 +40,14 @@ export function TurnBlocks({ state, live, turn }: TurnBlocksProps) {
 					return <ChatMarkdown key={index}>{block.text}</ChatMarkdown>;
 				}
 				if (block.kind === "thought") {
-					// biome-ignore lint/suspicious/noArrayIndexKey: blocks only append, so the index is the block's identity
-					return <ThoughtBlock key={index} text={block.text} />;
+					return (
+						<ThoughtBlock
+							// biome-ignore lint/suspicious/noArrayIndexKey: blocks only append, so the index is the block's identity
+							key={index}
+							text={block.text}
+							isStreaming={isLive && index === lastIndex}
+						/>
+					);
 				}
 				if (block.kind === "compaction") {
 					return <CompactionItem key={block.id} block={block} />;

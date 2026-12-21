@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {계정이 비활성화되었으며 #일 후
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName}이(가) 이 답장을 끝내지 못했습니다."
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName}이(가) 지금 시작하고 그때 알려 줍니다"
 
@@ -3285,6 +3288,10 @@ msgstr "승인된 리뷰"
 msgid "Apps"
 msgstr "앱"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "앱"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "에이전트가 무엇을 하고 있는지 물어보거나, 다음에 �
 
 msgid "Asked <0>{name}</0>"
 msgstr "<0>{name}</0>에게 질문함"
+
+msgid "Asked again"
+msgstr "다시 요청함"
 
 msgid "Asked for a code?"
 msgstr "코드를 요청받으셨나요?"
@@ -4704,6 +4714,9 @@ msgstr "{what}의 풀 리퀘스트 확인 중"
 msgid "Checking the download…"
 msgstr "다운로드 확인 중…"
 
+msgid "Checking with {asked}…"
+msgstr "{asked}에게 확인하는 중…"
+
 msgid "Checking with the provider."
 msgstr "제공업체에서 확인하는 중입니다."
 
@@ -5794,6 +5807,10 @@ msgstr "{deviceName}에 연결하는 중…"
 msgid "Connecting to the desktop…"
 msgstr "데스크톱에 연결하는 중…"
 
+msgid "Connecting…"
+msgstr "연결 중…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "연결 중…"
 
@@ -6888,6 +6905,9 @@ msgstr "워크스페이스를 시작하지 못했습니다"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "포트 {portNumber} 전달을 중지하지 못했습니다"
 
+msgid "Couldn't stop it"
+msgstr "중지하지 못했습니다"
+
 msgid "Couldn't stop the background task"
 msgstr "백그라운드 작업을 중지할 수 없습니다"
 
@@ -6908,6 +6928,9 @@ msgstr "탭 이름을 다른 기기에 동기화하지 못했습니다"
 
 msgid "Couldn't take a screenshot"
 msgstr "스크린샷을 찍지 못했습니다"
+
+msgid "Couldn't try again"
+msgstr "다시 시도하지 못했습니다"
 
 msgid "Couldn't try the move again"
 msgstr "이동을 다시 시도할 수 없습니다"
@@ -7866,6 +7889,10 @@ msgstr "위험"
 msgid "Detached"
 msgstr "분리됨"
 
+msgid "Details"
+msgstr "세부 정보"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "세부 정보"
 
@@ -9585,6 +9612,10 @@ msgstr "디스크에서 파일이 삭제되었습니다. 저장하지 않은 변
 msgid "Files"
 msgstr "파일"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "파일"
+
 msgid "Files & Editor"
 msgstr "파일 및 편집기"
 
@@ -9701,6 +9732,9 @@ msgstr "이 채팅에서 찾기"
 
 msgid "Find is not available for this page"
 msgstr "이 페이지에서는 찾기를 사용할 수 없습니다"
+
+msgid "find the right tool"
+msgstr "알맞은 도구 찾기"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "몇 분이면 되고, 써 보는 동안 T3 Code를 설치된 채로 둘 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "몇 분이면 됩니다. Conductor Cloud를 사용 중이라면 <0>클라우드 가이드</0>부터 시작하세요."
 
+msgid "It took too long and was stopped."
+msgstr "시간이 너무 오래 걸려 중지되었습니다."
+
+msgid "It was busy with other work for too long."
+msgstr "다른 작업으로 너무 오래 바빴습니다."
+
 msgid "It will open once the connection is back."
 msgstr "연결이 복구되면 열립니다."
 
@@ -11568,6 +11608,9 @@ msgstr "채팅은 옮겨지지 않았으며 원래 워크스페이스에 그대�
 
 msgid "Its comments and history go with it."
 msgstr "댓글과 기록도 함께 삭제됩니다."
+
+msgid "Its computer didn't start."
+msgstr "컴퓨터가 시작되지 않았습니다."
 
 msgid "Its connected accounts were disconnected."
 msgstr "연결된 계정의 연결이 해제되었습니다."
@@ -14649,6 +14692,10 @@ msgstr "공식 할당량 · 5분마다 갱신"
 msgid "offline"
 msgstr "오프라인"
 
+msgid "Offline"
+msgstr "오프라인"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "오프라인"
 
@@ -18632,6 +18679,9 @@ msgstr "기기에서 10개 이상의 코딩 에이전트를 병렬로 실행"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "내 머신에서 10개 이상의 코딩 에이전트를 병렬로 실행합니다."
 
+msgid "run a command"
+msgstr "명령 실행"
+
 msgid "Run again"
 msgstr "다시 실행"
 
@@ -19034,6 +19084,9 @@ msgstr "맨 아래로 스크롤"
 
 msgid "SDK & public API"
 msgstr "SDK 및 공개 API"
+
+msgid "search"
+msgstr "검색"
 
 msgid "Search"
 msgstr "검색"
@@ -20424,6 +20477,10 @@ msgstr "크기"
 msgid "Skeleton"
 msgstr "스켈레톤"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "스케치"
+
 msgid "Skill"
 msgstr "스킬"
 
@@ -20598,6 +20655,9 @@ msgstr "문제가 발생했습니다"
 
 msgid "Something went wrong during the move."
 msgstr "옮기는 중에 문제가 발생했습니다."
+
+msgid "Something went wrong on its side."
+msgstr "상대 쪽에서 문제가 발생했습니다."
 
 msgid "Something went wrong."
 msgstr "문제가 발생했습니다."
@@ -21047,6 +21107,10 @@ msgstr "아직 진행 중입니다 — 큰 리포지토리는 몇 분 걸릴 수
 msgid "Stop"
 msgstr "중지"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "중지"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "{0} 정지"
@@ -21117,6 +21181,9 @@ msgstr "페이지 감시 중지 중"
 
 msgid "Stopping the agent in {what}"
 msgstr "{what}의 에이전트 중지 중"
+
+msgid "Stopping…"
+msgstr "중지하는 중…"
 
 msgid "Stops the agent and sends this now"
 msgstr "에이전트를 중지하고 지금 이 메시지를 보냅니다"
@@ -21615,6 +21682,10 @@ msgstr "10개의 병렬 작업 흐름이 각각 병합된 결과를 만듭니다
 msgid "terminal"
 msgstr "터미널"
 
+msgid "Terminal"
+msgstr "터미널"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "터미널"
 
@@ -22885,6 +22956,9 @@ msgstr "철저한 추론"
 msgid "Thought for a few seconds"
 msgstr "몇 초 동안 생각함"
 
+msgid "Thought for a moment"
+msgstr "잠시 생각함"
+
 msgid "Thread not found"
 msgstr "스레드를 찾을 수 없습니다"
 
@@ -23237,6 +23311,9 @@ msgstr "사용해 보기"
 msgid "Try saying"
 msgstr "이렇게 말해 보세요"
 
+msgid "Trying again…"
+msgstr "다시 시도하는 중…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "{displayName} 켜기"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "디자인을 켜고 변경하고 싶은 페이지 부분을 클릭하세요."
+
+msgid "Turn on Sentry"
+msgstr "Sentry 켜기"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack 대화를 작업으로 바꾸고, 워크스페이스에서 에이전트를 실행하고, 일이 시작되는 곳에서 팀원과 상황을 공유하세요."
@@ -23762,6 +23842,10 @@ msgstr "워크스페이스 업데이트 중"
 msgid "Updating…"
 msgstr "업데이트하는 중…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "업데이트 중…"
+
 msgid "Upgrade"
 msgstr "업그레이드"
 
@@ -23982,6 +24066,9 @@ msgstr "ChatGPT 요금제를 사용합니다. 짧은 코드를 승인하면 됩�
 
 msgid "Uses your plan's limits."
 msgstr "요금제 한도를 사용합니다."
+
+msgid "Using {app}…"
+msgstr "{app} 사용 중…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId가 워크스페이스의 프로젝트와 일치하지 않습니다"
@@ -24206,6 +24293,9 @@ msgstr "활동 데이터 대기 중"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "에이전트 대기 중"
+
+msgid "Waiting for an answer…"
+msgstr "답변을 기다리는 중…"
 
 msgid "Waiting for approval…"
 msgstr "승인을 기다리는 중…"
@@ -24857,6 +24947,9 @@ msgstr "한 번 작성하면 모든 에이전트에서 실행됩니다."
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "쓰는 중"
+
+msgid "Writing a reply…"
+msgstr "답장을 쓰는 중…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "엔지니어의 시간은 더 이상 코드를 쓰는 데 들어가지 않습니다. 읽는 데 들어갑니다. 2025년에 병렬 에이전트를 도입한 팀들이 먼저 벽에 부딪혔습니다. 에이전트 열 개가 점심 전에 만들어 내는 차이는 한 팀이 금요일까지 제대로 리뷰할 수 있는 양을 넘습니다."

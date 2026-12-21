@@ -305,6 +305,64 @@ test("a turn that fails leaves a note saying why", async () => {
 	]);
 	const after = await owner.chats.bootstrap({ organizationId: ORG });
 	expect(after.devs.find((d) => d.id === dev.id)?.status).toBe("idle");
+	const note = after.messages.find(
+		(m) => m.groupId === group.id && !m.authorId,
+	);
+	expect(note?.failure).toEqual({
+		devId: dev.id,
+		turnId: turn.turnId,
+		error: "the model refused",
+		canRetry: true,
+	});
+});
+
+test("trying a failed reply again runs a new turn for the same message", async () => {
+	const { group } = await owner.chats.createDev({
+		organizationId: ORG,
+		name: "Retry",
+		color: COLOR,
+		description: "Tries again",
+	});
+	await owner.chats.sendMessage({ groupId: group.id, text: "plan my week" });
+	const failed = await startedTurn(1);
+	await settleTurn(deps, failed, { error: "the box went away" });
+	await runs.idle();
+	await expect(
+		owner.chats.retryTurn({ turnId: crypto.randomUUID() }),
+	).rejects.toThrow("Turn not found");
+	await owner.chats.retryTurn({ turnId: failed.turnId });
+	const again = await startedTurn(2);
+	expect(again.turnId).not.toBe(failed.turnId);
+	expect(again.text.split("\n").at(-1)).toBe("plan my week");
+	await reply(again, "here it is");
+	await runs.idle();
+	await expect(owner.chats.retryTurn({ turnId: again.turnId })).rejects.toThrow(
+		"That reply did not fail",
+	);
+	expect((await thread(group.id)).at(-1)).toBe("dev: here it is");
+});
+
+test("stopping a Dev ends its turn with no note", async () => {
+	const { group, dev } = await owner.chats.createDev({
+		organizationId: ORG,
+		name: "Stoppable",
+		color: COLOR,
+		description: "Stops when asked",
+	});
+	await owner.chats.sendMessage({ groupId: group.id, text: "write a novel" });
+	const turn = await startedTurn(1);
+	expect(
+		await owner.chats.stopTurn({ groupId: group.id, devId: dev.id }),
+	).toEqual({ stopped: 1 });
+	await runs.idle();
+	expect(cancelled).toEqual([group.id]);
+	expect(await postDevMessage(turn, { text: "late", endsTurn: true })).toBe(
+		false,
+	);
+	expect(await thread(group.id)).toEqual(["person: write a novel"]);
+	expect(
+		await owner.chats.stopTurn({ groupId: group.id, devId: dev.id }),
+	).toEqual({ stopped: 0 });
 });
 
 test("a new Dev opens its 1:1 by asking what it is for", async () => {

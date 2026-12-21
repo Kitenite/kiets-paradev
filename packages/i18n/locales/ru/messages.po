@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Аккаунт деактивирован �
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} не удалось закончить этот ответ."
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} начнёт сейчас и напомнит вам в это время"
 
@@ -3285,6 +3288,10 @@ msgstr "Одобренное ревью"
 msgid "Apps"
 msgstr "Приложения"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "Приложения"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "Спросите, чем заняты ваши агенты, или ск
 
 msgid "Asked <0>{name}</0>"
 msgstr "Спросил у <0>{name}</0>"
+
+msgid "Asked again"
+msgstr "Запрошено снова"
 
 msgid "Asked for a code?"
 msgstr "Запросили код?"
@@ -4704,6 +4714,9 @@ msgstr "Проверяю пул-реквесты в {what}"
 msgid "Checking the download…"
 msgstr "Проверка загрузки…"
 
+msgid "Checking with {asked}…"
+msgstr "Уточняет у {asked}…"
+
 msgid "Checking with the provider."
 msgstr "Проверка у провайдера."
 
@@ -5794,6 +5807,10 @@ msgstr "Подключение к {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Подключение к рабочему столу…"
 
+msgid "Connecting…"
+msgstr "Подключение…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "Подключение…"
 
@@ -6888,6 +6905,9 @@ msgstr "Не удалось запустить рабочую область"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Не удалось остановить перенаправление порта {portNumber}"
 
+msgid "Couldn't stop it"
+msgstr "Не удалось остановить"
+
 msgid "Couldn't stop the background task"
 msgstr "Не удалось остановить фоновую задачу"
 
@@ -6908,6 +6928,9 @@ msgstr "Не удалось синхронизировать название в
 
 msgid "Couldn't take a screenshot"
 msgstr "Не удалось сделать снимок экрана"
+
+msgid "Couldn't try again"
+msgstr "Не удалось повторить"
 
 msgid "Couldn't try the move again"
 msgstr "Не удалось повторить перенос"
@@ -7868,6 +7891,10 @@ msgstr "Отключена"
 
 msgid "Details"
 msgstr "Детали"
+
+msgctxt "a failed reply's raw error"
+msgid "Details"
+msgstr "Подробности"
 
 msgid "Details are not available here, but the link still opens."
 msgstr "Сведения здесь недоступны, но ссылка всё равно открывается."
@@ -9585,6 +9612,10 @@ msgstr "Файл удалён на диске. У вас остались нес
 msgid "Files"
 msgstr "Файлы"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "Файлы"
+
 msgid "Files & Editor"
 msgstr "Файлы и редактор"
 
@@ -9701,6 +9732,9 @@ msgstr "Найти в этом чате"
 
 msgid "Find is not available for this page"
 msgstr "Поиск недоступен для этой страницы"
+
+msgid "find the right tool"
+msgstr "найти нужный инструмент"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "Это займёт несколько минут, и T3 Code можно
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Это займёт несколько минут. Используете Conductor Cloud? Начните с <0>руководства по облаку</0>."
 
+msgid "It took too long and was stopped."
+msgstr "Это заняло слишком много времени и было остановлено."
+
+msgid "It was busy with other work for too long."
+msgstr "Слишком долго был занят другой работой."
+
 msgid "It will open once the connection is back."
 msgstr "Страница откроется, когда связь вернётся."
 
@@ -11568,6 +11608,9 @@ msgstr "Её чаты не перенесены и остались в исхо�
 
 msgid "Its comments and history go with it."
 msgstr "Комментарии и история тоже будут удалены."
+
+msgid "Its computer didn't start."
+msgstr "Его компьютер не запустился."
 
 msgid "Its connected accounts were disconnected."
 msgstr "Подключённые аккаунты были отключены."
@@ -14651,6 +14694,10 @@ msgstr "офлайн"
 
 msgid "Offline"
 msgstr "Офлайн"
+
+msgctxt "chat sync status"
+msgid "Offline"
+msgstr "Не в сети"
 
 msgid "Offline / local-first mode"
 msgstr "Офлайн / local-first режим"
@@ -18632,6 +18679,9 @@ msgstr "Запускайте более 10 агентов программиро
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Запускайте 10+ параллельных кодовых агентов на своей машине."
 
+msgid "run a command"
+msgstr "выполнить команду"
+
 msgid "Run again"
 msgstr "Запустить снова"
 
@@ -19034,6 +19084,9 @@ msgstr "Прокрутить вниз"
 
 msgid "SDK & public API"
 msgstr "SDK и публичный API"
+
+msgid "search"
+msgstr "поиск"
 
 msgid "Search"
 msgstr "Поиск"
@@ -20424,6 +20477,10 @@ msgstr "Размер"
 msgid "Skeleton"
 msgstr "Скелетон"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "Набросок"
+
 msgid "Skill"
 msgstr "Навык"
 
@@ -20598,6 +20655,9 @@ msgstr "Что-то пошло не так"
 
 msgid "Something went wrong during the move."
 msgstr "Во время переноса что-то пошло не так."
+
+msgid "Something went wrong on its side."
+msgstr "Что-то пошло не так на его стороне."
 
 msgid "Something went wrong."
 msgstr "Что-то пошло не так."
@@ -21047,6 +21107,10 @@ msgstr "Ещё работаем — большие репозитории мог
 msgid "Stop"
 msgstr "Остановить"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "Остановить"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "Остановить {0}"
@@ -21117,6 +21181,9 @@ msgstr "Остановка отслеживания страницы"
 
 msgid "Stopping the agent in {what}"
 msgstr "Остановка агента в {what}"
+
+msgid "Stopping…"
+msgstr "Остановка…"
 
 msgid "Stops the agent and sends this now"
 msgstr "Останавливает агента и отправляет это сейчас"
@@ -21615,6 +21682,10 @@ msgstr "Десять параллельных рабочих потоков, к�
 msgid "terminal"
 msgstr "терминал"
 
+msgid "Terminal"
+msgstr "Терминал"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "Терминал"
 
@@ -22885,6 +22956,9 @@ msgstr "Тщательные рассуждения"
 msgid "Thought for a few seconds"
 msgstr "Думал несколько секунд"
 
+msgid "Thought for a moment"
+msgstr "Немного подумал"
+
 msgid "Thread not found"
 msgstr "Ветка обсуждения не найдена"
 
@@ -23237,6 +23311,9 @@ msgstr "Попробовать"
 msgid "Try saying"
 msgstr "Попробуйте сказать"
 
+msgid "Trying again…"
+msgstr "Повторная попытка…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "Включить {displayName}"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Включите «Дизайн» и нажмите на ту часть страницы, которую хотите изменить."
+
+msgid "Turn on Sentry"
+msgstr "Включить Sentry"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Превращайте обсуждения в Slack в задачи, запускайте агентов из рабочей области и держите команду в курсе там, где начинается работа."
@@ -23762,6 +23842,10 @@ msgstr "Обновление рабочей области"
 msgid "Updating…"
 msgstr "Обновление…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "Обновление…"
+
 msgid "Upgrade"
 msgstr "Перейти"
 
@@ -23982,6 +24066,9 @@ msgstr "Используется ваш тариф ChatGPT. Вы подтвер�
 
 msgid "Uses your plan's limits."
 msgstr "Использует лимиты вашего тарифа."
+
+msgid "Using {app}…"
+msgstr "Использует {app}…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId не совпадает с проектом рабочей области"
@@ -24206,6 +24293,9 @@ msgstr "Ожидание данных об активности"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Ожидание агента"
+
+msgid "Waiting for an answer…"
+msgstr "Ждёт ответа…"
 
 msgid "Waiting for approval…"
 msgstr "Ожидание подтверждения…"
@@ -24857,6 +24947,9 @@ msgstr "Напишите один раз. Работает в любом аге�
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Запись"
+
+msgid "Writing a reply…"
+msgstr "Пишет ответ…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "Написание кода больше не там, куда уходят инженерные часы. Туда уходит чтение. Команды, перешедшие на параллельных агентов в 2025 году, упёрлись в стену первыми: десять агентов до обеда выдают больше diff, чем команда способна честно проверить до пятницы."

@@ -1067,6 +1067,9 @@ msgstr "{daysRemaining, plural, one {Je account is gedeactiveerd en wordt over #
 msgid "{developerCount}+"
 msgstr "{developerCount}+"
 
+msgid "{devName} couldn't finish this reply."
+msgstr "{devName} kon dit antwoord niet afmaken."
+
 msgid "{devName} starts now and reminds you then"
 msgstr "{devName} begint nu en herinnert je er dan aan"
 
@@ -3285,6 +3288,10 @@ msgstr "Goedgekeurde review"
 msgid "Apps"
 msgstr "Apps"
 
+msgctxt "a Dev's tool"
+msgid "Apps"
+msgstr "Apps"
+
 msgid "apps/desktop/src/renderer"
 msgstr "apps/desktop/src/renderer"
 
@@ -3457,6 +3464,9 @@ msgstr "Vraag wat je agents aan het doen zijn, of zeg er een wat hij hierna moet
 
 msgid "Asked <0>{name}</0>"
 msgstr "<0>{name}</0> gevraagd"
+
+msgid "Asked again"
+msgstr "Opnieuw gevraagd"
 
 msgid "Asked for a code?"
 msgstr "Om een code gevraagd?"
@@ -4704,6 +4714,9 @@ msgstr "Pull requests in {what} controleren"
 msgid "Checking the download…"
 msgstr "Download controleren…"
 
+msgid "Checking with {asked}…"
+msgstr "Overlegt met {asked}…"
+
 msgid "Checking with the provider."
 msgstr "Controleren bij de provider."
 
@@ -5794,6 +5807,10 @@ msgstr "Verbinden met {deviceName}…"
 msgid "Connecting to the desktop…"
 msgstr "Verbinden met het bureaublad…"
 
+msgid "Connecting…"
+msgstr "Verbinden…"
+
+msgctxt "chat sync status"
 msgid "Connecting…"
 msgstr "Verbinden…"
 
@@ -6888,6 +6905,9 @@ msgstr "Kan werkruimte niet starten"
 msgid "Couldn't stop forwarding port {portNumber}"
 msgstr "Doorsturen van poort {portNumber} kon niet worden gestopt"
 
+msgid "Couldn't stop it"
+msgstr "Kon niet stoppen"
+
 msgid "Couldn't stop the background task"
 msgstr "Kan de achtergrondtaak niet stoppen"
 
@@ -6908,6 +6928,9 @@ msgstr "Tabbladnaam synchroniseren met andere apparaten mislukt"
 
 msgid "Couldn't take a screenshot"
 msgstr "Screenshot maken mislukt"
+
+msgid "Couldn't try again"
+msgstr "Opnieuw proberen mislukt"
 
 msgid "Couldn't try the move again"
 msgstr "De verplaatsing kon niet opnieuw worden geprobeerd"
@@ -7866,6 +7889,10 @@ msgstr "Destructief"
 msgid "Detached"
 msgstr "Losgekoppeld"
 
+msgid "Details"
+msgstr "Details"
+
+msgctxt "a failed reply's raw error"
 msgid "Details"
 msgstr "Details"
 
@@ -9585,6 +9612,10 @@ msgstr "Het bestand is op schijf verwijderd. Je hebt nog niet-opgeslagen wijzigi
 msgid "Files"
 msgstr "Bestanden"
 
+msgctxt "a Dev's tool"
+msgid "Files"
+msgstr "Bestanden"
+
 msgid "Files & Editor"
 msgstr "Bestanden en editor"
 
@@ -9701,6 +9732,9 @@ msgstr "Zoeken in deze chat"
 
 msgid "Find is not available for this page"
 msgstr "Zoeken is niet beschikbaar voor deze pagina"
+
+msgid "find the right tool"
+msgstr "de juiste tool vinden"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11548,6 +11582,12 @@ msgstr "Het duurt een paar minuten, en je kunt T3 Code geïnstalleerd laten terw
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Het duurt een paar minuten. Gebruik je Conductor Cloud? Begin met de <0>cloudgids</0>."
 
+msgid "It took too long and was stopped."
+msgstr "Het duurde te lang en is gestopt."
+
+msgid "It was busy with other work for too long."
+msgstr "Het was te lang bezig met ander werk."
+
 msgid "It will open once the connection is back."
 msgstr "De pagina opent zodra de verbinding terug is."
 
@@ -11568,6 +11608,9 @@ msgstr "De chats zijn niet verplaatst en staan nog in de oorspronkelijke werkrui
 
 msgid "Its comments and history go with it."
 msgstr "De reacties en geschiedenis worden ook verwijderd."
+
+msgid "Its computer didn't start."
+msgstr "Zijn computer is niet gestart."
 
 msgid "Its connected accounts were disconnected."
 msgstr "De gekoppelde accounts zijn ontkoppeld."
@@ -14649,6 +14692,10 @@ msgstr "Officieel quotum · ververst elke 5 min"
 msgid "offline"
 msgstr "offline"
 
+msgid "Offline"
+msgstr "Offline"
+
+msgctxt "chat sync status"
 msgid "Offline"
 msgstr "Offline"
 
@@ -18632,6 +18679,9 @@ msgstr "Voer meer dan 10 programmeeragenten parallel uit op je computer"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Draai 10+ parallelle coding agents op je machine."
 
+msgid "run a command"
+msgstr "een opdracht uitvoeren"
+
 msgid "Run again"
 msgstr "Opnieuw uitvoeren"
 
@@ -19034,6 +19084,9 @@ msgstr "Naar beneden scrollen"
 
 msgid "SDK & public API"
 msgstr "SDK en publieke API"
+
+msgid "search"
+msgstr "zoeken"
 
 msgid "Search"
 msgstr "Zoeken"
@@ -20424,6 +20477,10 @@ msgstr "Grootte"
 msgid "Skeleton"
 msgstr "Skeleton"
 
+msgctxt "a Dev's tool"
+msgid "Sketch"
+msgstr "Schets"
+
 msgid "Skill"
 msgstr "Skill"
 
@@ -20598,6 +20655,9 @@ msgstr "Er is iets misgegaan"
 
 msgid "Something went wrong during the move."
 msgstr "Er ging iets mis tijdens het verplaatsen."
+
+msgid "Something went wrong on its side."
+msgstr "Er ging iets mis aan zijn kant."
 
 msgid "Something went wrong."
 msgstr "Er is iets misgegaan."
@@ -21047,6 +21107,10 @@ msgstr "Nog bezig — grote repo's kunnen een paar minuten duren. Je kunt weggaa
 msgid "Stop"
 msgstr "Stoppen"
 
+msgctxt "stop a Dev's work"
+msgid "Stop"
+msgstr "Stoppen"
+
 #. placeholder {0}: ringtone.name
 msgid "Stop {0}"
 msgstr "{0} stoppen"
@@ -21117,6 +21181,9 @@ msgstr "Pagina volgen stoppen"
 
 msgid "Stopping the agent in {what}"
 msgstr "Agent in {what} wordt gestopt"
+
+msgid "Stopping…"
+msgstr "Stoppen…"
 
 msgid "Stops the agent and sends this now"
 msgstr "Stopt de agent en verzendt dit nu"
@@ -21615,6 +21682,10 @@ msgstr "Tien parallelle werkstromen die elk samengevoegd werk opleveren"
 msgid "terminal"
 msgstr "terminal"
 
+msgid "Terminal"
+msgstr "Terminal"
+
+msgctxt "a Dev's tool"
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -22885,6 +22956,9 @@ msgstr "Grondige redeneerinspanning"
 msgid "Thought for a few seconds"
 msgstr "Een paar seconden nagedacht"
 
+msgid "Thought for a moment"
+msgstr "Even nagedacht"
+
 msgid "Thread not found"
 msgstr "Thread niet gevonden"
 
@@ -23237,6 +23311,9 @@ msgstr "Nu proberen"
 msgid "Try saying"
 msgstr "Probeer te zeggen"
 
+msgid "Trying again…"
+msgstr "Opnieuw proberen…"
+
 msgid "Tufte"
 msgstr "Tufte"
 
@@ -23263,6 +23340,9 @@ msgstr "{displayName} aanzetten"
 
 msgid "Turn on Design and click the part of the page you want to change."
 msgstr "Zet Design aan en klik op het deel van de pagina dat je wilt wijzigen."
+
+msgid "Turn on Sentry"
+msgstr "Sentry inschakelen"
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Zet Slack-gesprekken om in taken, laat agents draaien vanuit je werkruimte en houd teamgenoten op de hoogte waar het werk begint."
@@ -23762,6 +23842,10 @@ msgstr "Werkruimte bijwerken"
 msgid "Updating…"
 msgstr "Bijwerken…"
 
+msgctxt "chat sync status"
+msgid "Updating…"
+msgstr "Bijwerken…"
+
 msgid "Upgrade"
 msgstr "Upgraden"
 
@@ -23982,6 +24066,9 @@ msgstr "Gebruikt je ChatGPT-abonnement. Je keurt een korte code goed."
 
 msgid "Uses your plan's limits."
 msgstr "Gebruikt de limieten van je abonnement."
+
+msgid "Using {app}…"
+msgstr "Gebruikt {app}…"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId komt niet overeen met het project van de werkruimte"
@@ -24206,6 +24293,9 @@ msgstr "Wachten op activiteitsgegevens"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Wachten op agent"
+
+msgid "Waiting for an answer…"
+msgstr "Wacht op een antwoord…"
 
 msgid "Waiting for approval…"
 msgstr "Wachten op goedkeuring…"
@@ -24857,6 +24947,9 @@ msgstr "Eén keer schrijven. Draait in elke agent."
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Schrijven"
+
+msgid "Writing a reply…"
+msgstr "Schrijft een antwoord…"
 
 msgid "Writing code is no longer where engineer hours go. Reading it is. Teams that adopted parallel agents in 2025 hit the wall first: ten agents can produce more diffs before lunch than a team can honestly review by Friday."
 msgstr "Code schrijven is niet meer waar de uren van engineers heen gaan. Code lezen wel. Teams die in 2025 parallelle agents omarmden, liepen als eerste tegen de muur: tien agents produceren voor de lunch meer diffs dan een team eerlijk kan reviewen vóór vrijdag."

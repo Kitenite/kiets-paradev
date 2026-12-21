@@ -26,6 +26,8 @@ import {
 	LuTrash2,
 	LuWrench,
 } from "react-icons/lu";
+import { PluginIcon } from "renderer/components/PluginIcon";
+import { toolLabel } from "../../../../utils/toolLabel";
 import { ToolStatusIcon } from "../ToolStatusIcon";
 
 const KIND_ICONS: Partial<Record<ToolBlock["toolKind"], IconType>> = {
@@ -47,7 +49,7 @@ function inputText(input: unknown): string | null {
 	return JSON.stringify(input, null, 2);
 }
 
-/** One tool call: a quiet line that opens to what it was called with and what came back. */
+/** One tool call: "Gmail · search emails" on a quiet line that opens to its raw name, what it was called with and what came back. */
 export function ToolCallItem({ tool }: { tool: ToolBlock }) {
 	const { t } = useLingui();
 	const [open, setOpen] = useState(false);
@@ -55,11 +57,29 @@ export function ToolCallItem({ tool }: { tool: ToolBlock }) {
 	const running = toolRunning(tool);
 	const input = open ? inputText(tool.input) : null;
 	const took = toolDuration(tool);
+	const label = toolLabel(tool);
 	return (
 		<Collapsible open={open} onOpenChange={setOpen} className="w-full">
 			<CollapsibleTrigger className="group/tool -ml-1.5 flex w-full min-w-0 items-center gap-2 rounded-md px-1.5 py-1 text-left text-muted-foreground hover:bg-fill-hover hover:text-foreground">
-				<Icon className="size-3.5 shrink-0" />
-				<span className="min-w-0 truncate font-mono text-xs">{tool.title}</span>
+				{label.plugin ? (
+					<PluginIcon
+						pluginName={label.plugin}
+						className="size-3.5 rounded-sm"
+					/>
+				) : (
+					<Icon className="size-3.5 shrink-0" />
+				)}
+				<span className="flex min-w-0 items-center gap-1 text-xs">
+					<span className="shrink-0 font-medium">{label.app}</span>
+					{label.verb && (
+						<>
+							<span aria-hidden>·</span>
+							<span className={cn("truncate", label.isLiteral && "font-mono")}>
+								{label.verb}
+							</span>
+						</>
+					)}
+				</span>
 				<ToolStatusIcon tool={tool} />
 				{took !== null && (
 					<span className="shrink-0 text-xs tabular-nums">
@@ -77,6 +97,9 @@ export function ToolCallItem({ tool }: { tool: ToolBlock }) {
 			<CollapsibleContent>
 				{open && (
 					<div className="mt-1 mb-1.5 flex flex-col divide-y divide-border rounded-xl bg-background/50 px-3">
+						<p className="truncate py-2 font-mono text-muted-foreground text-xs">
+							{tool.name ?? tool.title}
+						</p>
 						{input && (
 							<div className="py-2.5">
 								<p className="mb-1 font-medium text-muted-foreground text-xs">

@@ -93,7 +93,13 @@ import {
 	watchTicket,
 } from "./turns";
 import { destroyDevs, devsAtWorkIn, releaseChat } from "./turns/cleanup";
-import { enqueueHelloTurn, enqueueInstalledTurn } from "./turns/engine";
+import {
+	enqueueHelloTurn,
+	enqueueInstalledTurn,
+	enqueueTurn,
+	retryRefusal,
+	stopTurns,
+} from "./turns/engine";
 import { answerQuestion, answerSchema, QuestionError } from "./turns/questions";
 import { chatsProcedure } from "./utils/chatsProcedure";
 import {
@@ -105,6 +111,7 @@ import {
 	toMessage,
 	toQuestion,
 	toUser,
+	turnFailures,
 } from "./views";
 
 const RECENT_MESSAGES = 200;
@@ -364,7 +371,7 @@ async function withCards(rows: (typeof chatsMessages.$inferSelect)[]) {
 	const questionIds = rows.flatMap((row) =>
 		row.questionId ? [row.questionId] : [],
 	);
-	const [questions, quotes, fileById] = await Promise.all([
+	const [questions, quotes, fileById, failures] = await Promise.all([
 		questionIds.length
 			? db
 					.select()
@@ -373,6 +380,7 @@ async function withCards(rows: (typeof chatsMessages.$inferSelect)[]) {
 			: [],
 		replyQuotes(rows.map((row) => row.replyToId)),
 		sharedFiles(rows),
+		turnFailures(rows),
 	]);
 	const questionById = new Map(questions.map((q) => [q.id, q]));
 	return rows.map((row) =>
@@ -381,6 +389,7 @@ async function withCards(rows: (typeof chatsMessages.$inferSelect)[]) {
 			row.questionId ? questionById.get(row.questionId) : null,
 			quotes.get(row.replyToId ?? ""),
 			fileById.get(row.fileId ?? ""),
+			failures.get(row.turnId ?? ""),
 		),
 	);
 }
@@ -1049,6 +1058,45 @@ export const chatsRouter = {
 				turn: turn ? toTurnDetails(turn) : null,
 				asks: asks.map(toTurnDetails),
 			};
+		}),
+
+	/** Stops what a Dev is doing in a chat now, as a newer message would, with no note. Answers how many turns it stopped. */
+	stopTurn: chatsProcedure
+		.input(groupInput.extend({ devId: z.string().uuid() }))
+		.mutation(async ({ ctx, input }) => {
+			await assertMember(ctx.session.user.id, input.groupId);
+			const runtime = chatsTurnRuntime();
+			if (!runtime) return { stopped: 0 };
+			return {
+				stopped: await stopTurns(runtime, {
+					agentId: input.devId,
+					groupId: input.groupId,
+				}),
+			};
+		}),
+
+	/** Runs a Dev's failed reply again, for the same message. */
+	retryTurn: chatsProcedure
+		.input(z.object({ turnId: z.string().uuid() }))
+		.mutation(async ({ ctx, input }) => {
+			const [turn] = await db
+				.select()
+				.from(chatsTurns)
+				.where(eq(chatsTurns.id, input.turnId));
+			if (!turn) throw notFound("Turn not found");
+			await assertMember(ctx.session.user.id, turn.groupId).catch(() => {
+				throw notFound("Turn not found");
+			});
+			const refusal = await retryRefusal(turn);
+			if (refusal) throw invalid(refusal);
+			const runtime = chatsTurnRuntime();
+			if (!runtime) throw invalid("Devs can't run here");
+			await enqueueTurn(runtime, {
+				agentId: turn.agentId,
+				groupId: turn.groupId,
+				messageId: turn.messageId as string,
+			});
+			return { ok: true as const };
 		}),
 
 	/** A short-lived link to a file shared in a chat the person is in. A mutation, because the link is a credential. */
