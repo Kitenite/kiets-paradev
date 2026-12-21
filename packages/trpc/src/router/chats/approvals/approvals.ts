@@ -148,7 +148,14 @@ export async function requestApproval(
 	});
 	publishChats(chatsGroupChannel(caller.groupId), {
 		type: "question.asked",
-		message: toMessage(message, question, undefined, undefined, undefined, approval),
+		message: toMessage(
+			message,
+			question,
+			undefined,
+			undefined,
+			undefined,
+			approval,
+		),
 	});
 	return approval;
 }

@@ -62,4 +62,10 @@ describe("workingActivity", () => {
 			kind: "writing",
 		});
 	});
+	test("a running app call held for its owner's answer is waiting", () => {
+		const call = tool({ name: "mcp__plugin_gmail__send_email" });
+		expect(workingActivity(running([call]), DEVS, true)).toEqual({
+			kind: "waiting",
+		});
+	});
 });

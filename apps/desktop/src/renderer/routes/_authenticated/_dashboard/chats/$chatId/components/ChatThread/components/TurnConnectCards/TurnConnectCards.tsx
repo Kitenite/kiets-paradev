@@ -13,8 +13,8 @@ interface TurnConnectCardsProps {
 
 /**
  * The connect cards of the turn that wrote the newest message, when a Dev
- * wrote it: its turn is over, so its working row is gone, but the card is
- * what the person acts on.
+ * wrote it or it is the note that the Dev's reply failed: its turn is over,
+ * so its working row is gone, but the card is what the person acts on.
  */
 export function TurnConnectCards({
 	state,
@@ -22,7 +22,7 @@ export function TurnConnectCards({
 	working,
 	isGroup,
 }: TurnConnectCardsProps) {
-	const devId = last?.authorDevId;
+	const devId = last?.authorDevId ?? last?.failure?.devId;
 	const busy = working.some((turn) => turn.devId === devId);
 	const calls = useTurnConnectCalls(
 		devId && !busy ? last : undefined,

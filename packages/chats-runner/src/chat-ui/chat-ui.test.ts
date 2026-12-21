@@ -6,6 +6,7 @@ import {
 	describeSelect,
 	type QuestionApi,
 	type QuestionCard,
+	QuestionSkippedError,
 	type QuestionStatus,
 } from "./chat-ui.ts";
 
@@ -142,6 +143,19 @@ describe("chat extension UI", () => {
 				timeoutMs: 5_000,
 			},
 		]);
+	});
+
+	test("a skipped yes/no question is told as skipped, not as no", async () => {
+		const fake = fakeApi([
+			{ status: "answered", answer: "skipped", typed: true, skipped: true },
+		]);
+		const { ui, updates } = chatUi(fake);
+		await expect(ui.confirm("Book?", "")).rejects.toBeInstanceOf(
+			QuestionSkippedError,
+		);
+		expect(updates.at(-1)).toMatchObject({
+			content: [{ content: { text: "Skipped" } }],
+		});
 	});
 
 	test("nobody answered in time: the dialog is dismissed", async () => {

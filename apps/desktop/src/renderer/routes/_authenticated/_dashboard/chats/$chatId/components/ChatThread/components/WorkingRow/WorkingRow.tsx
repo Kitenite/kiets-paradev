@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { type ChatState, chatDevs } from "@superset/chats-core";
+import { type ChatState, chatDevs, messagesOf } from "@superset/chats-core";
 import type { LiveTurn, LiveTurns } from "@superset/chats-sync";
 import { useState } from "react";
 import { LuSquare } from "react-icons/lu";
@@ -38,7 +38,13 @@ export function WorkingRow({
 	const name = state.devs[turn.devId]?.name ?? "";
 	const chat = state.chats.find((candidate) => candidate.id === turn.groupId);
 	const devs = chat ? chatDevs(state, chat) : [];
-	const activity = workingActivity(turn, devs);
+	const isHeldForAnswer =
+		turn.turnId !== null &&
+		messagesOf(state, turn.groupId).some(
+			(message) =>
+				message.turnId === turn.turnId && message.question?.status === "open",
+		);
+	const activity = workingActivity(turn, devs, isHeldForAnswer);
 	const status = t(statusLabel(activity, state));
 
 	const stop = () => {
